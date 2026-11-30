@@ -5,7 +5,7 @@ Status: **UI for approval, no app code yet.** Screens: [`preview/v3/`](preview/v
 ## What changes
 | v2 (EDS Lab Material Portal) | v3 (Lab Inventory) |
 |---|---|
-| One lab (EDS) | Lab picker: EDS, ENC (Electronics & Control), 3D Printing + 3 reserved tiles. New lab = one row in the Labs list, no code |
+| One lab (EDS) | Lab picker: EDS, E&C (Electronics & Control), 3D Printing + 3 reserved tiles. New lab = one row in the Labs list, no code |
 | Own username/password, Register, Forgot Password | None. Power Apps already knows the person (`User().Email`, name, photo) |
 | Roles typed in the Users sheet | Members list: Email + Lab + Role. Not listed = Member (view stock, raise requests). Admin/Lead/Manager per lab |
 | Dark photo theme, taglines, hex icons | Light, white cards, one accent (JCB yellow), Open Sans, status colours only where they mean something |

@@ -117,8 +117,8 @@ def topbar(user=("GS", "Gaurav Shelke", "Lab Lead · EDS"), search=True):
                icon("bell", 19), user[0], user[1], user[2], icon("chevron-down", 16, "#8A90A0")))
 
 
-LABS = {"eds": ("EDS Lab", "Electrical Development", "cable", "var(--eds)", "var(--eds-soft)"),
-        "enc": ("ENC Lab", "Electronics & Control", "cpu", "var(--enc)", "var(--enc-soft)"),
+LABS = {"eds": ("EDS Lab", "Electrical Distribution System", "cable", "var(--eds)", "var(--eds-soft)"),
+        "enc": ("E&C Lab", "Electronics & Control", "cpu", "var(--enc)", "var(--enc-soft)"),
         "tdp": ("3D Printing Lab", "Additive Manufacturing", "printer", "var(--tdp)", "var(--tdp-soft)")}
 
 
@@ -286,7 +286,7 @@ def eds_request():
     return page("New request", body, extra)
 
 
-# ----------------------------------------------------------------------------------------------- 05 ENC issue & return
+# 05 E&C issue & return
 def enc_equipment():
     extra = r"""
 .main{right:380px}
@@ -304,15 +304,15 @@ def enc_equipment():
 """
     nav = [("ov", "layout-dashboard", "Overview", ""), ("eq", "arrow-left-right", "Equipment", ""), ("stock", "package", "Consumables", ""),
            ("lic", "shield-check", "Software Licences", ""), ("cal", "calendar", "Calibration", "2"), ("buy", "shopping-cart", "Purchasing", "")]
-    eq = [("Vector VN1640A CAN interface", "ENC-0012 · CAN/LIN", "ok", "Available", "Mar 2027", "Issue"),
-          ("Keysight DSOX3024T scope", "ENC-0003 · 200 MHz, 4 ch", "info", "Rohan M. · due 2 Dec", "Jan 2027", "Return"),
-          ("PEAK PCAN-USB Pro FD", "ENC-0021 · CAN FD", "bad", "Overdue · Sneha P.", "Not needed", "Return"),
-          ("Fluke 87V multimeter", "ENC-0007 · True RMS", "warn", "Calibration due", "Due 05 Dec", "Calibrate"),
-          ("Chroma 62012P DC supply", "ENC-0015 · 600 W", "ok", "Available", "Aug 2027", "Issue")]
+    eq = [("Vector VN1640A CAN interface", "EC-0012 · CAN/LIN", "ok", "Available", "Mar 2027", "Issue"),
+          ("Keysight DSOX3024T scope", "EC-0003 · 200 MHz, 4 ch", "info", "Rohan M. · due 2 Dec", "Jan 2027", "Return"),
+          ("PEAK PCAN-USB Pro FD", "EC-0021 · CAN FD", "bad", "Overdue · Sneha P.", "Not needed", "Return"),
+          ("Fluke 87V multimeter", "EC-0007 · True RMS", "warn", "Calibration due", "Due 05 Dec", "Calibrate"),
+          ("Chroma 62012P DC supply", "EC-0015 · 600 W", "ok", "Available", "Aug 2027", "Issue")]
     rows = "".join("<tr><td><div class='eqc'><span class='thumb'>%s</span><span><b style='font-weight:600'>%s</b><span class='sub'>%s</span></span></div></td>"
                    "<td><span class='pill %s'>%s</span></td><td class='m' style='white-space:nowrap'>%s</td><td class='r'><span class='btn sm%s'>%s</span></td></tr>"
                    % (icon("cpu", 17, "var(--enc)"), a, b, c, d, e, " dark" if f == "Issue" else "", f) for a, b, c, d, e, f in eq)
-    body = (topbar(("GS", "Gaurav Shelke", "Member · ENC")) + rail("enc", "eq", nav, ADMIN)
+    body = (topbar(("GS", "Gaurav Shelke", "Member · E&C")) + rail("enc", "eq", nav, ADMIN)
             + "<div class='main'><div class='ph'><div><div class='crumb'>ENC Lab</div><h1>Equipment</h1><p>Book out instruments and tools, see who has what and when it comes back.</p></div></div>"
               "<div class='chips'><span class='chip on'>All<em>64</em></span><span class='chip'>Available<em>49</em></span><span class='chip'>Issued<em>12</em></span>"
               "<span class='chip'>Overdue<em>2</em></span><span class='chip'>Calibration due<em>3</em></span></div>"
