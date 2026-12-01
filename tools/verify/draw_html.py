@@ -87,8 +87,24 @@ def item(d):
     return ""
 
 
+def fonts():
+    """v3 uses Lato / Lato Black (built into Power Apps): embed them so the preview matches."""
+    import base64
+    d = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "mock", "v3", "fonts")
+    css = ""
+    for fam, f, w in (("Lato", "lato-latin-400-normal", 400), ("Lato", "lato-latin-700-normal", 700),
+                      ("Lato", "lato-latin-900-normal", 900), ("Lato Black", "lato-latin-900-normal", 400),
+                      ("Lato Black", "lato-latin-900-normal", 700)):
+        p = os.path.join(d, f + ".woff2")
+        if os.path.exists(p):
+            css += "@font-face{font-family:'%s';font-weight:%d;src:url(data:font/woff2;base64,%s)}" % (
+                fam, w, base64.b64encode(open(p, "rb").read()).decode())
+    return css
+
+
 def main(src, dst):
     os.makedirs(dst, exist_ok=True)
+    fc = fonts()
     for f in sorted(os.listdir(src)):
         items = json.load(open(os.path.join(src, f)))
         hmax = 768
@@ -96,7 +112,7 @@ def main(src, dst):
             if d["k"] == "grow":
                 hmax = max(hmax, d["y"])
         body = "\n".join(item(d) for d in items if d["k"] != "grow")
-        page = ('<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#15161a}'
+        page = ('<!doctype html><html><head><meta charset="utf-8"><style>' + fc + 'body{margin:0;background:#15161a}'
                 'div.pa,img.pa{position:absolute;box-sizing:border-box}</style></head><body><div style="position:relative;width:1366px;height:%dpx">%s</div></body></html>'
                 % (hmax, body))
         open(os.path.join(dst, f.replace(".json", ".html")), "w").write(page)

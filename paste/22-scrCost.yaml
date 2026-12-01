@@ -1,0 +1,1624 @@
+- rootJc:
+    Control: GroupContainer
+    Variant: ManualLayout
+    Properties:
+      BorderColor: =cBg
+      BorderThickness: =0
+      DropShadow: =DropShadow.None
+      Fill: =cBg
+      Height: =768
+      RadiusBottomLeft: =0
+      RadiusBottomRight: =0
+      RadiusTopLeft: =0
+      RadiusTopRight: =0
+      Width: =1366
+      X: =0
+      Y: =0
+    Children:
+      - cvJc:
+          Control: Image
+          Properties:
+            BorderColor: =RGBA(0,0,0,0)
+            Height: =708
+            Image: =imgCanvas
+            ImagePosition: =ImagePosition.Fill
+            Width: =1366
+            X: =0
+            Y: =60
+      - bodyJc:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            BorderColor: =cClear
+            BorderThickness: =0
+            DropShadow: =DropShadow.None
+            Fill: =cClear
+            Height: =708
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =16
+            LayoutJustifyContent: =LayoutJustifyContent.Start
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            PaddingBottom: =24
+            PaddingLeft: =24
+            PaddingRight: =24
+            PaddingTop: =24
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =1130
+            X: =236
+            Y: =60
+          Children:
+            - hdJc:
+                Control: GroupContainer
+                Variant: ManualLayout
+                Properties:
+                  BorderColor: =cClear
+                  BorderThickness: =0
+                  DropShadow: =DropShadow.None
+                  Fill: =cClear
+                  FillPortions: =0
+                  Height: =84
+                  LayoutMinHeight: =84
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                Children:
+                  - hdCJc:
+                      Control: Label
+                      Properties:
+                        Align: =Align.Left
+                        Color: =cInk3
+                        Font: =fUI
+                        FontWeight: =FontWeight.Semibold
+                        Height: =18
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =10
+                        Text: =gLabRec.LabName
+                        VerticalAlign: =VerticalAlign.Middle
+                        Width: =700
+                        X: =0
+                        Y: =0
+                  - hdTJc:
+                      Control: Label
+                      Properties:
+                        Align: =Align.Left
+                        Color: =cInk
+                        Font: =fHead
+                        FontWeight: =FontWeight.Normal
+                        Height: =38
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =24
+                        Text: ="Job Costing"
+                        VerticalAlign: =VerticalAlign.Middle
+                        Width: =760
+                        X: =0
+                        Y: =18
+                  - hdSJc:
+                      Control: Label
+                      Properties:
+                        Align: =Align.Left
+                        Color: =cInk3
+                        Font: =fUI
+                        FontWeight: =FontWeight.Normal
+                        Height: =22
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =11
+                        Text: |-
+                          ="Job card for issued material: material at cost plus assembly from the finance rates in Lab Settings"
+                        VerticalAlign: =VerticalAlign.Middle
+                        Width: =760
+                        X: =0
+                        Y: =56
+            - colsJc:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  BorderColor: =cClear
+                  BorderThickness: =0
+                  DropShadow: =DropShadow.None
+                  Fill: =cClear
+                  FillPortions: =0
+                  Height: =600
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =16
+                  LayoutJustifyContent: =LayoutJustifyContent.Start
+                  LayoutMinHeight: =600
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                Children:
+                  - cdIJc:
+                      Control: GroupContainer
+                      Variant: ManualLayout
+                      Properties:
+                        BorderColor: =cLine
+                        BorderThickness: =1
+                        DropShadow: =DropShadow.None
+                        Fill: =cPanel
+                        FillPortions: =34
+                        Height: =600
+                        LayoutMinHeight: =600
+                        RadiusBottomLeft: =12
+                        RadiusBottomRight: =12
+                        RadiusTopLeft: =12
+                        RadiusTopRight: =12
+                      Children:
+                        - cdIJcTt:
+                            Control: Label
+                            Properties:
+                              Align: =Align.Left
+                              Color: =cInk
+                              Font: =fHead
+                              FontWeight: =FontWeight.Normal
+                              Height: =50
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =14
+                              Text: ="Job Cards"
+                              VerticalAlign: =VerticalAlign.Middle
+                              Width: =640
+                              X: =20
+                              Y: =0
+                        - cdIJcTl:
+                            Control: Rectangle
+                            Properties:
+                              BorderColor: =cLine
+                              Fill: =cLine
+                              Height: =1
+                              Width: =Parent.Width
+                              X: =0
+                              Y: =50
+                        - ivTJcHb:
+                            Control: Rectangle
+                            Properties:
+                              BorderColor: =RGBA(255, 255, 255, 0.03)
+                              Fill: =RGBA(255, 255, 255, 0.03)
+                              Height: =34
+                              Width: =360
+                              X: =0
+                              Y: =51
+                        - ivTJcHl:
+                            Control: Rectangle
+                            Properties:
+                              BorderColor: =cLine
+                              Fill: =cLine
+                              Height: =1
+                              Width: =360
+                              X: =0
+                              Y: =84
+                        - ivTJcH0:
+                            Control: Label
+                            Properties:
+                              Align: =Align.Left
+                              Color: =cInk3
+                              Font: =fUI
+                              FontWeight: =FontWeight.Bold
+                              Height: =34
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =9
+                              Text: ="JOB CARD"
+                              VerticalAlign: =VerticalAlign.Middle
+                              Width: =132
+                              X: =20
+                              Y: =51
+                        - ivTJcH1:
+                            Control: Label
+                            Properties:
+                              Align: =Align.Right
+                              Color: =cInk3
+                              Font: =fUI
+                              FontWeight: =FontWeight.Bold
+                              Height: =34
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =9
+                              Text: ="TOTAL"
+                              VerticalAlign: =VerticalAlign.Middle
+                              Width: =88
+                              X: =160
+                              Y: =51
+                        - ivTJcGal:
+                            Control: Gallery
+                            Variant: BrowseLayout_Vertical_OneTextVariant_ver5.0
+                            Properties:
+                              BorderColor: =cLine
+                              BorderThickness: =0
+                              Fill: =RGBA(0,0,0,0)
+                              Height: =514
+                              Items: =Sort(Filter(LabInvoices, Lab = gLab), Title, SortOrder.Descending)
+                              ShowScrollbar: =true
+                              TemplatePadding: =0
+                              TemplateSize: =52
+                              Width: =360
+                              X: =0
+                              Y: =85
+                            Children:
+                              - ivTJcC0:
+                                  Control: Label
+                                  Properties:
+                                    Align: =Align.Left
+                                    Color: =cInk
+                                    Font: =fUI
+                                    FontWeight: =FontWeight.Bold
+                                    Height: =22.0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =11
+                                    Text: =ThisItem.Title
+                                    VerticalAlign: =VerticalAlign.Bottom
+                                    Width: =130
+                                    X: =20
+                                    Y: =6
+                              - ivTJcC0s:
+                                  Control: Label
+                                  Properties:
+                                    Align: =Align.Left
+                                    Color: =cInk3
+                                    Font: =fUI
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =19.0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =9.5
+                                    Text: =Coalesce(ThisItem.RequestNo, "")
+                                    VerticalAlign: =VerticalAlign.Top
+                                    Width: =130
+                                    X: =20
+                                    Y: =27.0
+                              - ivTJcC1:
+                                  Control: Label
+                                  Properties:
+                                    Align: =Align.Right
+                                    Color: =cInk
+                                    Font: =fUI
+                                    FontWeight: =FontWeight.Bold
+                                    Height: =52
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =11
+                                    Text: ="₹" & Text(ThisItem.TotalCost, "#,##0")
+                                    VerticalAlign: =VerticalAlign.Middle
+                                    Width: =86
+                                    X: =160
+                                    Y: =0
+                              - ivTJcC2:
+                                  Control: Classic/Button
+                                  Properties:
+                                    Align: =Align.Center
+                                    BorderColor: =cClear
+                                    BorderThickness: =0
+                                    Color: =Coalesce(LookUp(nfPill, K = Upper(ThisItem.InvStatus)).C, cInk2)
+                                    DisabledBorderColor: =Coalesce(LookUp(nfPill, K = Upper(ThisItem.InvStatus)).W, cGreyWash)
+                                    DisabledColor: =Coalesce(LookUp(nfPill, K = Upper(ThisItem.InvStatus)).C, cInk2)
+                                    DisabledFill: =Coalesce(LookUp(nfPill, K = Upper(ThisItem.InvStatus)).W, cGreyWash)
+                                    DisplayMode: =DisplayMode.Disabled
+                                    Fill: =Coalesce(LookUp(nfPill, K = Upper(ThisItem.InvStatus)).W, cGreyWash)
+                                    FocusedBorderColor: =cJcb
+                                    FocusedBorderThickness: =2
+                                    Font: =fUI
+                                    FontWeight: =FontWeight.Bold
+                                    Height: =24
+                                    HoverBorderColor: =cClear
+                                    HoverColor: =cJcb
+                                    HoverFill: =cJcbWash
+                                    OnSelect: =false
+                                    PaddingLeft: =6
+                                    PaddingRight: =6
+                                    PressedBorderColor: =cClear
+                                    PressedColor: =cJcb
+                                    PressedFill: =cJcbWash
+                                    RadiusBottomLeft: =12
+                                    RadiusBottomRight: =12
+                                    RadiusTopLeft: =12
+                                    RadiusTopRight: =12
+                                    Size: =9
+                                    Text: =Coalesce(LookUp(nfPill, K = Upper(ThisItem.InvStatus)).D, Proper(ThisItem.InvStatus))
+                                    Width: =74
+                                    X: =256
+                                    Y: =14
+                              - ivTJcSep:
+                                  Control: Rectangle
+                                  Properties:
+                                    BorderColor: =cLine
+                                    Fill: =cLine
+                                    Height: =1
+                                    Width: =Parent.TemplateWidth
+                                    X: =0
+                                    Y: =51
+                              - ivTJcGo:
+                                  Control: Classic/Button
+                                  Properties:
+                                    Align: =Align.Center
+                                    BorderColor: =cClear
+                                    BorderThickness: =0
+                                    Color: =cClear
+                                    DisabledBorderColor: =cLine
+                                    DisabledColor: =cInk3
+                                    DisabledFill: =RGBA(255,255,255,0.05)
+                                    Fill: =cClear
+                                    FocusedBorderColor: =cJcb
+                                    FocusedBorderThickness: =0
+                                    Font: =fUI
+                                    FontWeight: =FontWeight.Bold
+                                    Height: =52
+                                    HoverBorderColor: =cClear
+                                    HoverColor: =cClear
+                                    HoverFill: =cRowHover
+                                    OnSelect: |-
+                                      =Set(gInvNo, ThisItem.Title); Set(gInvHdr, {RequestNo: ThisItem.RequestNo, ToName: ThisItem.ToName, BusinessUnit: ThisItem.BusinessUnit, HarnessPartNo: ThisItem.HarnessPartNo, JobDescription: ThisItem.JobDescription, NoOfCircuits: ThisItem.NoOfCircuits}); ClearCollect(colInvLines, IfError(ForAll(Table(ParseJSON(ThisItem.LinesJson)) As X, {Sr: Value(X.Value.Sr), PartNo: Text(X.Value.PartNo), Description: Text(X.Value.Description), Qty: Value(X.Value.Qty), UnitCost: Value(X.Value.UnitCost)}), Filter(colInvLines, false))); Reset(jcCJc); Reset(jcTJc); Reset(jcDJc)
+                                    PaddingLeft: =8
+                                    PaddingRight: =8
+                                    PressedBorderColor: =cClear
+                                    PressedColor: =cClear
+                                    PressedFill: =cRowHover
+                                    RadiusBottomLeft: =0
+                                    RadiusBottomRight: =0
+                                    RadiusTopLeft: =0
+                                    RadiusTopRight: =0
+                                    Size: =11
+                                    Text: =""
+                                    Tooltip: ="Open"
+                                    Width: =Parent.TemplateWidth
+                                    X: =0
+                                    Y: =0
+                        - ivTJcEmp:
+                            Control: Label
+                            Properties:
+                              Align: =Align.Center
+                              Color: =cInk2
+                              Font: =fUI
+                              FontWeight: =FontWeight.Bold
+                              Height: =26
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =13
+                              Text: ="No job cards yet"
+                              VerticalAlign: =VerticalAlign.Middle
+                              Visible: =CountRows(ivTJcGal.AllItems) = 0
+                              Width: =360
+                              X: =0
+                              Y: =119
+                  - cdEJc:
+                      Control: GroupContainer
+                      Variant: ManualLayout
+                      Properties:
+                        BorderColor: =cLine
+                        BorderThickness: =1
+                        DropShadow: =DropShadow.None
+                        Fill: =cPanel
+                        FillPortions: =66
+                        Height: =600
+                        LayoutMinHeight: =600
+                        RadiusBottomLeft: =12
+                        RadiusBottomRight: =12
+                        RadiusTopLeft: =12
+                        RadiusTopRight: =12
+                      Children:
+                        - cdEJcTt:
+                            Control: Label
+                            Properties:
+                              Align: =Align.Left
+                              Color: =cInk
+                              Font: =fHead
+                              FontWeight: =FontWeight.Normal
+                              Height: =50
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =14
+                              Text: =If(IsBlank(gInvNo), "New job card", gInvNo)
+                              VerticalAlign: =VerticalAlign.Middle
+                              Width: =640
+                              X: =20
+                              Y: =0
+                        - cdEJcTl:
+                            Control: Rectangle
+                            Properties:
+                              BorderColor: =cLine
+                              Fill: =cLine
+                              Height: =1
+                              Width: =Parent.Width
+                              X: =0
+                              Y: =50
+                        - jcNJc:
+                            Control: Classic/Button
+                            Properties:
+                              Align: =Align.Center
+                              BorderColor: =cClear
+                              BorderThickness: =0
+                              Color: =cInk2
+                              DisabledBorderColor: =cLine
+                              DisabledColor: =cInk3
+                              DisabledFill: =RGBA(255,255,255,0.05)
+                              Fill: =cClear
+                              FocusedBorderColor: =cJcb
+                              FocusedBorderThickness: =2
+                              Font: =fUI
+                              FontWeight: =FontWeight.Bold
+                              Height: =30
+                              HoverBorderColor: =cClear
+                              HoverColor: =cJcb
+                              HoverFill: =cJcbWash
+                              OnSelect: |-
+                                =Set(gInvNo, ""); Set(gInvHdr, {RequestNo: "", ToName: "", BusinessUnit: "", HarnessPartNo: "", JobDescription: "", NoOfCircuits: 0}); Clear(colInvLines); Reset(jcCJc)
+                              PaddingLeft: =8
+                              PaddingRight: =8
+                              PressedBorderColor: =cClear
+                              PressedColor: =cJcb
+                              PressedFill: =cJcbWash
+                              RadiusBottomLeft: =10
+                              RadiusBottomRight: =10
+                              RadiusTopLeft: =10
+                              RadiusTopRight: =10
+                              Size: =10
+                              Text: ="New"
+                              Width: =70
+                              X: =Parent.Width - 386
+                              Y: =10
+                        - jcSJc:
+                            Control: Classic/Button
+                            Properties:
+                              Align: =Align.Center
+                              BorderColor: =cLine2
+                              BorderThickness: =1
+                              Color: =cInk
+                              DisabledBorderColor: =cLine
+                              DisabledColor: =cInk3
+                              DisabledFill: =RGBA(255,255,255,0.05)
+                              DisplayMode: =If(gBusy, DisplayMode.Disabled, DisplayMode.Edit)
+                              Fill: =RGBA(255,255,255,0.08)
+                              FocusedBorderColor: =cJcb
+                              FocusedBorderThickness: =2
+                              Font: =fUI
+                              FontWeight: =FontWeight.Bold
+                              Height: =30
+                              HoverBorderColor: =cJcb
+                              HoverColor: =cJcb
+                              HoverFill: =cJcbWash
+                              OnSelect: |-
+                                =IfError(If(CountRows(colInvLines) = 0, Notify("Load the issued lines of a request first.", NotificationType.Error), Set(gBusy, true); If(IsBlank(gInvNo), Set(gInvNo, With({last: First(Sort(Filter(LabInvoices, Lab = gLab), Title, SortOrder.Descending))}, gLab & "-JC-" & Text(Coalesce(IfError(Value(Right(last.Title, 5)), 0), 0) + 1, "00000"))); Collect(LabInvoices, Patch(With({x: With({c: IfError(Value(jcCJc.Text), 0), mat: Sum(colInvLines, Qty * UnitCost)}, With({h: c / Max(0.1, Coalesce(IfError(Value(LookUp(colSet, Title = "CircuitsPerHour").SettingValue), 7.5), 7.5))}, {ckt: c, hours: h, mach: (Coalesce(IfError(Value(LookUp(colSet, Title = "MachineDepreciationPA").SettingValue), 41800), 41800) / Max(1, Coalesce(IfError(Value(LookUp(colSet, Title = "StandardHoursPA").SettingValue), 3600), 3600))) * h, man: Coalesce(IfError(Value(LookUp(colSet, Title = "ManpowerRatePerHour").SettingValue), 1239), 1239) * h, elec: Coalesce(IfError(Value(LookUp(colSet, Title = "ElectricityPerHour").SettingValue), 10), 10) * h, mat: mat, trn: Coalesce(IfError(Value(LookUp(colSet, Title = "TransportFlat").SettingValue), 200), 200)}))}, {RequestNo: If(jcRJc.Selected.Value = "Choose a request", "", jcRJc.Selected.Value), InvoiceDate: Now(), ToName: Trim(jcTJc.Text), BusinessUnit: Trim(jcBJc.Text), HarnessPartNo: gInvHdr.HarnessPartNo, JobDescription: Trim(jcDJc.Text), NoOfCircuits: x.ckt, MaterialCost: x.mat, AssemblyCost: (x.mach + x.man + x.elec), TransportCost: x.trn, TotalCost: (x.mat + x.mach + x.man + x.elec + x.trn), LinesJson: JSON(ForAll(colInvLines As L, {Sr: L.Sr, PartNo: L.PartNo, Description: L.Description, Qty: L.Qty, UnitCost: L.UnitCost}), JSONFormat.Compact), CreatedBy: gMeName}), {Title: gInvNo, Lab: gLab, InvStatus: "DRAFT"})), Patch(LabInvoices, LookUp(LabInvoices, Lab = gLab && Title = gInvNo), Patch(With({x: With({c: IfError(Value(jcCJc.Text), 0), mat: Sum(colInvLines, Qty * UnitCost)}, With({h: c / Max(0.1, Coalesce(IfError(Value(LookUp(colSet, Title = "CircuitsPerHour").SettingValue), 7.5), 7.5))}, {ckt: c, hours: h, mach: (Coalesce(IfError(Value(LookUp(colSet, Title = "MachineDepreciationPA").SettingValue), 41800), 41800) / Max(1, Coalesce(IfError(Value(LookUp(colSet, Title = "StandardHoursPA").SettingValue), 3600), 3600))) * h, man: Coalesce(IfError(Value(LookUp(colSet, Title = "ManpowerRatePerHour").SettingValue), 1239), 1239) * h, elec: Coalesce(IfError(Value(LookUp(colSet, Title = "ElectricityPerHour").SettingValue), 10), 10) * h, mat: mat, trn: Coalesce(IfError(Value(LookUp(colSet, Title = "TransportFlat").SettingValue), 200), 200)}))}, {RequestNo: If(jcRJc.Selected.Value = "Choose a request", "", jcRJc.Selected.Value), InvoiceDate: Now(), ToName: Trim(jcTJc.Text), BusinessUnit: Trim(jcBJc.Text), HarnessPartNo: gInvHdr.HarnessPartNo, JobDescription: Trim(jcDJc.Text), NoOfCircuits: x.ckt, MaterialCost: x.mat, AssemblyCost: (x.mach + x.man + x.elec), TransportCost: x.trn, TotalCost: (x.mat + x.mach + x.man + x.elec + x.trn), LinesJson: JSON(ForAll(colInvLines As L, {Sr: L.Sr, PartNo: L.PartNo, Description: L.Description, Qty: L.Qty, UnitCost: L.UnitCost}), JSONFormat.Compact), CreatedBy: gMeName}), {InvStatus: "DRAFT"}))); Set(gBusy, false); Notify(gInvNo & " saved as draft.", NotificationType.Success)), Set(gBusy, false); Notify("Could not save: " & FirstError.Message & " Nothing was lost on screen; check your connection and try again.", NotificationType.Error))
+                              PaddingLeft: =8
+                              PaddingRight: =8
+                              PressedBorderColor: =cJcb
+                              PressedColor: =cJcb
+                              PressedFill: =cJcbWash
+                              RadiusBottomLeft: =10
+                              RadiusBottomRight: =10
+                              RadiusTopLeft: =10
+                              RadiusTopRight: =10
+                              Size: =10
+                              Text: ="Save Draft"
+                              Width: =96
+                              X: =Parent.Width - 310
+                              Y: =10
+                        - jcIJc:
+                            Control: Classic/Button
+                            Properties:
+                              Align: =Align.Center
+                              BorderColor: =cJcb
+                              BorderThickness: =1
+                              Color: =cOnJcb
+                              DisabledBorderColor: =cLine
+                              DisabledColor: =cInk3
+                              DisabledFill: =RGBA(255,255,255,0.05)
+                              DisplayMode: =If(gBusy, DisplayMode.Disabled, DisplayMode.Edit)
+                              Fill: =cJcb
+                              FocusedBorderColor: =cJcb
+                              FocusedBorderThickness: =2
+                              Font: =fUI
+                              FontWeight: =FontWeight.Bold
+                              Height: =30
+                              HoverBorderColor: =cOrange
+                              HoverColor: =cOnJcb
+                              HoverFill: =cOrange
+                              OnSelect: |-
+                                =IfError(If(CountRows(colInvLines) = 0, Notify("Load the issued lines of a request first.", NotificationType.Error), Set(gBusy, true); If(IsBlank(gInvNo), Set(gInvNo, With({last: First(Sort(Filter(LabInvoices, Lab = gLab), Title, SortOrder.Descending))}, gLab & "-JC-" & Text(Coalesce(IfError(Value(Right(last.Title, 5)), 0), 0) + 1, "00000"))); Collect(LabInvoices, Patch(With({x: With({c: IfError(Value(jcCJc.Text), 0), mat: Sum(colInvLines, Qty * UnitCost)}, With({h: c / Max(0.1, Coalesce(IfError(Value(LookUp(colSet, Title = "CircuitsPerHour").SettingValue), 7.5), 7.5))}, {ckt: c, hours: h, mach: (Coalesce(IfError(Value(LookUp(colSet, Title = "MachineDepreciationPA").SettingValue), 41800), 41800) / Max(1, Coalesce(IfError(Value(LookUp(colSet, Title = "StandardHoursPA").SettingValue), 3600), 3600))) * h, man: Coalesce(IfError(Value(LookUp(colSet, Title = "ManpowerRatePerHour").SettingValue), 1239), 1239) * h, elec: Coalesce(IfError(Value(LookUp(colSet, Title = "ElectricityPerHour").SettingValue), 10), 10) * h, mat: mat, trn: Coalesce(IfError(Value(LookUp(colSet, Title = "TransportFlat").SettingValue), 200), 200)}))}, {RequestNo: If(jcRJc.Selected.Value = "Choose a request", "", jcRJc.Selected.Value), InvoiceDate: Now(), ToName: Trim(jcTJc.Text), BusinessUnit: Trim(jcBJc.Text), HarnessPartNo: gInvHdr.HarnessPartNo, JobDescription: Trim(jcDJc.Text), NoOfCircuits: x.ckt, MaterialCost: x.mat, AssemblyCost: (x.mach + x.man + x.elec), TransportCost: x.trn, TotalCost: (x.mat + x.mach + x.man + x.elec + x.trn), LinesJson: JSON(ForAll(colInvLines As L, {Sr: L.Sr, PartNo: L.PartNo, Description: L.Description, Qty: L.Qty, UnitCost: L.UnitCost}), JSONFormat.Compact), CreatedBy: gMeName}), {Title: gInvNo, Lab: gLab, InvStatus: "ISSUED"})), Patch(LabInvoices, LookUp(LabInvoices, Lab = gLab && Title = gInvNo), Patch(With({x: With({c: IfError(Value(jcCJc.Text), 0), mat: Sum(colInvLines, Qty * UnitCost)}, With({h: c / Max(0.1, Coalesce(IfError(Value(LookUp(colSet, Title = "CircuitsPerHour").SettingValue), 7.5), 7.5))}, {ckt: c, hours: h, mach: (Coalesce(IfError(Value(LookUp(colSet, Title = "MachineDepreciationPA").SettingValue), 41800), 41800) / Max(1, Coalesce(IfError(Value(LookUp(colSet, Title = "StandardHoursPA").SettingValue), 3600), 3600))) * h, man: Coalesce(IfError(Value(LookUp(colSet, Title = "ManpowerRatePerHour").SettingValue), 1239), 1239) * h, elec: Coalesce(IfError(Value(LookUp(colSet, Title = "ElectricityPerHour").SettingValue), 10), 10) * h, mat: mat, trn: Coalesce(IfError(Value(LookUp(colSet, Title = "TransportFlat").SettingValue), 200), 200)}))}, {RequestNo: If(jcRJc.Selected.Value = "Choose a request", "", jcRJc.Selected.Value), InvoiceDate: Now(), ToName: Trim(jcTJc.Text), BusinessUnit: Trim(jcBJc.Text), HarnessPartNo: gInvHdr.HarnessPartNo, JobDescription: Trim(jcDJc.Text), NoOfCircuits: x.ckt, MaterialCost: x.mat, AssemblyCost: (x.mach + x.man + x.elec), TransportCost: x.trn, TotalCost: (x.mat + x.mach + x.man + x.elec + x.trn), LinesJson: JSON(ForAll(colInvLines As L, {Sr: L.Sr, PartNo: L.PartNo, Description: L.Description, Qty: L.Qty, UnitCost: L.UnitCost}), JSONFormat.Compact), CreatedBy: gMeName}), {InvStatus: "ISSUED"}))); Set(gBusy, false); Notify(gInvNo & " saved as issued.", NotificationType.Success)), Set(gBusy, false); Notify("Could not save: " & FirstError.Message & " Nothing was lost on screen; check your connection and try again.", NotificationType.Error))
+                              PaddingLeft: =8
+                              PaddingRight: =8
+                              PressedBorderColor: =cOrange
+                              PressedColor: =cOnJcb
+                              PressedFill: =cOrange
+                              RadiusBottomLeft: =10
+                              RadiusBottomRight: =10
+                              RadiusTopLeft: =10
+                              RadiusTopRight: =10
+                              Size: =10
+                              Text: ="Issue"
+                              Width: =80
+                              X: =Parent.Width - 206
+                              Y: =10
+                        - jcPJc:
+                            Control: Classic/Button
+                            Properties:
+                              Align: =Align.Center
+                              BorderColor: =cLine2
+                              BorderThickness: =1
+                              Color: =cInk
+                              DisabledBorderColor: =cLine
+                              DisabledColor: =cInk3
+                              DisabledFill: =RGBA(255,255,255,0.05)
+                              Fill: =RGBA(255,255,255,0.08)
+                              FocusedBorderColor: =cJcb
+                              FocusedBorderThickness: =2
+                              Font: =fUI
+                              FontWeight: =FontWeight.Bold
+                              Height: =30
+                              HoverBorderColor: =cJcb
+                              HoverColor: =cJcb
+                              HoverFill: =cJcbWash
+                              OnSelect: =Navigate(scrJobCard, ScreenTransition.None)
+                              PaddingLeft: =8
+                              PaddingRight: =8
+                              PressedBorderColor: =cJcb
+                              PressedColor: =cJcb
+                              PressedFill: =cJcbWash
+                              RadiusBottomLeft: =10
+                              RadiusBottomRight: =10
+                              RadiusTopLeft: =10
+                              RadiusTopRight: =10
+                              Size: =10
+                              Text: ="Print"
+                              Visible: =!IsBlank(gInvNo)
+                              Width: =100
+                              X: =Parent.Width - 118
+                              Y: =10
+                        - jcRJcLb:
+                            Control: Label
+                            Properties:
+                              Align: =Align.Left
+                              Color: =cInk2
+                              Font: =fUI
+                              FontWeight: =FontWeight.Bold
+                              Height: =18
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =10
+                              Text: ="Request"
+                              VerticalAlign: =VerticalAlign.Middle
+                              Width: =250
+                              X: =20
+                              Y: =64
+                        - jcRJc:
+                            Control: Classic/DropDown
+                            Properties:
+                              BorderColor: =cInputLine
+                              BorderThickness: =1
+                              ChevronBackground: =cInput
+                              ChevronFill: =cOrange
+                              ChevronHoverBackground: =cJcb
+                              ChevronHoverFill: =cOnJcb
+                              Color: =cInputInk
+                              DisabledBorderColor: =cLine
+                              DisabledColor: =cInk2
+                              DisabledFill: =RGBA(255,255,255,0.10)
+                              Fill: =cInput
+                              FocusedBorderColor: =cOrange
+                              FocusedBorderThickness: =2
+                              Font: =fUI
+                              Height: =36
+                              HoverBorderColor: =cJcb
+                              HoverColor: =cInputInk
+                              HoverFill: =cInputHover
+                              Items: |-
+                                =With({T: ForAll(Sort(Filter(colReq, Status in ["ISSUED", "COMPLETED", "PART ISSUED"]), Title, SortOrder.Descending), {Value: Title})}, ForAll(Sequence(CountRows(T) + 1) As I, If(I.Value = 1, {Value: Coalesce(gInvHdr.RequestNo, "Choose a request")}, {Value: Index(T, I.Value - 1).Value})))
+                              PaddingLeft: =10
+                              PressedBorderColor: =cJcb
+                              PressedColor: =cInputInk
+                              PressedFill: =cInput
+                              SelectionColor: =cOnJcb
+                              SelectionFill: =cJcb
+                              Size: =12
+                              Width: =250
+                              X: =20
+                              Y: =84
+                        - jcLJc:
+                            Control: Classic/Button
+                            Properties:
+                              Align: =Align.Center
+                              BorderColor: =cLine2
+                              BorderThickness: =1
+                              Color: =cInk
+                              DisabledBorderColor: =cLine
+                              DisabledColor: =cInk3
+                              DisabledFill: =RGBA(255,255,255,0.05)
+                              Fill: =RGBA(255,255,255,0.08)
+                              FocusedBorderColor: =cJcb
+                              FocusedBorderThickness: =2
+                              Font: =fUI
+                              FontWeight: =FontWeight.Bold
+                              Height: =36
+                              HoverBorderColor: =cJcb
+                              HoverColor: =cJcb
+                              HoverFill: =cJcbWash
+                              OnSelect: |-
+                                =ClearCollect(colInvLines, ForAll(Filter(LabRequestLines, RequestNo = jcRJc.Selected.Value && QtyReleased > 0) As L, {Sr: L.Sr, PartNo: L.PartNo, Description: L.Description, Qty: L.QtyReleased, UnitCost: Coalesce(L.UnitCost, 0)})); With({r: LookUp(LabRequests, Title = jcRJc.Selected.Value)}, Set(gInvHdr, {RequestNo: r.Title, ToName: r.RaisedByName, BusinessUnit: r.BusinessUnit, HarnessPartNo: r.HarnessPartNo, JobDescription: Coalesce(r.Scope, r.Machine), NoOfCircuits: Coalesce(r.NoOfCircuits, 0)})); Reset(jcCJc); Reset(jcTJc); Reset(jcDJc)
+                              PaddingLeft: =8
+                              PaddingRight: =8
+                              PressedBorderColor: =cJcb
+                              PressedColor: =cJcb
+                              PressedFill: =cJcbWash
+                              RadiusBottomLeft: =10
+                              RadiusBottomRight: =10
+                              RadiusTopLeft: =10
+                              RadiusTopRight: =10
+                              Size: =10
+                              Text: ="Load Issued Lines"
+                              Width: =160
+                              X: =282
+                              Y: =84
+                        - jcTJcLb:
+                            Control: Label
+                            Properties:
+                              Align: =Align.Left
+                              Color: =cInk2
+                              Font: =fUI
+                              FontWeight: =FontWeight.Bold
+                              Height: =18
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =10
+                              Text: ="To (Name)"
+                              VerticalAlign: =VerticalAlign.Middle
+                              Width: =210
+                              X: =20
+                              Y: =130
+                        - jcTJc:
+                            Control: Classic/TextInput
+                            Properties:
+                              BorderColor: =cInputLine
+                              BorderThickness: =1
+                              Color: =cInputInk
+                              Default: =gInvHdr.ToName
+                              DisabledBorderColor: =cLine
+                              DisabledColor: =cInk2
+                              DisabledFill: =RGBA(255,255,255,0.10)
+                              Fill: =cInput
+                              FocusedBorderColor: =cOrange
+                              FocusedBorderThickness: =2
+                              Font: =fUI
+                              Height: =36
+                              HintText: =""
+                              HoverBorderColor: =cJcb
+                              HoverColor: =cInputInk
+                              HoverFill: =cInputHover
+                              PaddingLeft: =10
+                              PaddingRight: =6
+                              PressedBorderColor: =cJcb
+                              PressedColor: =cInputInk
+                              PressedFill: =cInput
+                              RadiusBottomLeft: =8
+                              RadiusBottomRight: =8
+                              RadiusTopLeft: =8
+                              RadiusTopRight: =8
+                              Size: =12
+                              Width: =210
+                              X: =20
+                              Y: =150
+                        - jcBJcLb:
+                            Control: Label
+                            Properties:
+                              Align: =Align.Left
+                              Color: =cInk2
+                              Font: =fUI
+                              FontWeight: =FontWeight.Bold
+                              Height: =18
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =10
+                              Text: ="Business Unit"
+                              VerticalAlign: =VerticalAlign.Middle
+                              Width: =150
+                              X: =240
+                              Y: =130
+                        - jcBJc:
+                            Control: Classic/TextInput
+                            Properties:
+                              BorderColor: =cInputLine
+                              BorderThickness: =1
+                              Color: =cInputInk
+                              Default: =gInvHdr.BusinessUnit
+                              DisabledBorderColor: =cLine
+                              DisabledColor: =cInk2
+                              DisabledFill: =RGBA(255,255,255,0.10)
+                              Fill: =cInput
+                              FocusedBorderColor: =cOrange
+                              FocusedBorderThickness: =2
+                              Font: =fUI
+                              Height: =36
+                              HintText: =""
+                              HoverBorderColor: =cJcb
+                              HoverColor: =cInputInk
+                              HoverFill: =cInputHover
+                              PaddingLeft: =10
+                              PaddingRight: =6
+                              PressedBorderColor: =cJcb
+                              PressedColor: =cInputInk
+                              PressedFill: =cInput
+                              RadiusBottomLeft: =8
+                              RadiusBottomRight: =8
+                              RadiusTopLeft: =8
+                              RadiusTopRight: =8
+                              Size: =12
+                              Width: =150
+                              X: =240
+                              Y: =150
+                        - jcCJcLb:
+                            Control: Label
+                            Properties:
+                              Align: =Align.Left
+                              Color: =cInk2
+                              Font: =fUI
+                              FontWeight: =FontWeight.Bold
+                              Height: =18
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =10
+                              Text: ="No. of Circuits"
+                              VerticalAlign: =VerticalAlign.Middle
+                              Width: =120
+                              X: =400
+                              Y: =130
+                        - jcCJc:
+                            Control: Classic/TextInput
+                            Properties:
+                              BorderColor: =cInputLine
+                              BorderThickness: =1
+                              Color: =cInputInk
+                              Default: =Text(Coalesce(gInvHdr.NoOfCircuits, 0))
+                              DisabledBorderColor: =cLine
+                              DisabledColor: =cInk2
+                              DisabledFill: =RGBA(255,255,255,0.10)
+                              Fill: =cInput
+                              FocusedBorderColor: =cOrange
+                              FocusedBorderThickness: =2
+                              Font: =fUI
+                              Format: =TextFormat.Number
+                              Height: =36
+                              HintText: =""
+                              HoverBorderColor: =cJcb
+                              HoverColor: =cInputInk
+                              HoverFill: =cInputHover
+                              PaddingLeft: =10
+                              PaddingRight: =6
+                              PressedBorderColor: =cJcb
+                              PressedColor: =cInputInk
+                              PressedFill: =cInput
+                              RadiusBottomLeft: =8
+                              RadiusBottomRight: =8
+                              RadiusTopLeft: =8
+                              RadiusTopRight: =8
+                              Size: =12
+                              Width: =120
+                              X: =400
+                              Y: =150
+                        - jcDJcLb:
+                            Control: Label
+                            Properties:
+                              Align: =Align.Left
+                              Color: =cInk2
+                              Font: =fUI
+                              FontWeight: =FontWeight.Bold
+                              Height: =18
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =10
+                              Text: ="Job Description"
+                              VerticalAlign: =VerticalAlign.Middle
+                              Width: =152
+                              X: =530
+                              Y: =130
+                        - jcDJc:
+                            Control: Classic/TextInput
+                            Properties:
+                              BorderColor: =cInputLine
+                              BorderThickness: =1
+                              Color: =cInputInk
+                              Default: =gInvHdr.JobDescription
+                              DisabledBorderColor: =cLine
+                              DisabledColor: =cInk2
+                              DisabledFill: =RGBA(255,255,255,0.10)
+                              Fill: =cInput
+                              FocusedBorderColor: =cOrange
+                              FocusedBorderThickness: =2
+                              Font: =fUI
+                              Height: =36
+                              HintText: =""
+                              HoverBorderColor: =cJcb
+                              HoverColor: =cInputInk
+                              HoverFill: =cInputHover
+                              PaddingLeft: =10
+                              PaddingRight: =6
+                              PressedBorderColor: =cJcb
+                              PressedColor: =cInputInk
+                              PressedFill: =cInput
+                              RadiusBottomLeft: =8
+                              RadiusBottomRight: =8
+                              RadiusTopLeft: =8
+                              RadiusTopRight: =8
+                              Size: =12
+                              Width: =152
+                              X: =530
+                              Y: =150
+                        - jlJcGal:
+                            Control: Gallery
+                            Variant: BrowseLayout_Vertical_OneTextVariant_ver5.0
+                            Properties:
+                              BorderColor: =cLine
+                              BorderThickness: =0
+                              Fill: =RGBA(0,0,0,0)
+                              Height: =190
+                              Items: =colInvLines
+                              ShowScrollbar: =true
+                              TemplatePadding: =0
+                              TemplateSize: =34
+                              Width: =662
+                              X: =20
+                              Y: =200
+                            Children:
+                              - jlAJc:
+                                  Control: Label
+                                  Properties:
+                                    Align: =Align.Left
+                                    Color: =cInk
+                                    Font: =fMono
+                                    FontWeight: =FontWeight.Bold
+                                    Height: =34
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =10
+                                    Text: =ThisItem.PartNo
+                                    VerticalAlign: =VerticalAlign.Middle
+                                    Width: =170
+                                    X: =0
+                                    Y: =0
+                              - jlBJc:
+                                  Control: Label
+                                  Properties:
+                                    Align: =Align.Left
+                                    Color: =cInk2
+                                    Font: =fUI
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =34
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =10
+                                    Text: =ThisItem.Description
+                                    VerticalAlign: =VerticalAlign.Middle
+                                    Width: =250
+                                    X: =176
+                                    Y: =0
+                              - jlCJc:
+                                  Control: Label
+                                  Properties:
+                                    Align: =Align.Right
+                                    Color: =cInk
+                                    Font: =fUI
+                                    FontWeight: =FontWeight.Normal
+                                    Height: =34
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =10
+                                    Text: =Text(ThisItem.Qty, "#,##0.##") & " × " & "₹" & Text(ThisItem.UnitCost, "#,##0.00")
+                                    VerticalAlign: =VerticalAlign.Middle
+                                    Width: =140
+                                    X: =430
+                                    Y: =0
+                              - jlDJc:
+                                  Control: Label
+                                  Properties:
+                                    Align: =Align.Right
+                                    Color: =cInk
+                                    Font: =fUI
+                                    FontWeight: =FontWeight.Bold
+                                    Height: =34
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =10
+                                    Text: ="₹" & Text(ThisItem.Qty * ThisItem.UnitCost, "#,##0.00")
+                                    VerticalAlign: =VerticalAlign.Middle
+                                    Width: =86
+                                    X: =574
+                                    Y: =0
+                              - jlLJc:
+                                  Control: Rectangle
+                                  Properties:
+                                    BorderColor: =cLine
+                                    Fill: =cLine
+                                    Height: =1
+                                    Width: =662
+                                    X: =0
+                                    Y: =33
+                        - jlEJc:
+                            Control: Label
+                            Properties:
+                              Align: =Align.Center
+                              Color: =cInk3
+                              Font: =fUI
+                              FontWeight: =FontWeight.Normal
+                              Height: =30
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =11
+                              Text: ="Choose a request and press Load Issued Lines."
+                              VerticalAlign: =VerticalAlign.Middle
+                              Visible: =CountRows(colInvLines) = 0
+                              Width: =662
+                              X: =20
+                              Y: =240
+                        - jhHJc:
+                            Control: Label
+                            Properties:
+                              Align: =Align.Left
+                              Color: =cInk3
+                              Font: =fUI
+                              FontWeight: =FontWeight.Normal
+                              Height: =22
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =10
+                              Text: |-
+                                =With({x: With({c: IfError(Value(jcCJc.Text), 0), mat: Sum(colInvLines, Qty * UnitCost)}, With({h: c / Max(0.1, Coalesce(IfError(Value(LookUp(colSet, Title = "CircuitsPerHour").SettingValue), 7.5), 7.5))}, {ckt: c, hours: h, mach: (Coalesce(IfError(Value(LookUp(colSet, Title = "MachineDepreciationPA").SettingValue), 41800), 41800) / Max(1, Coalesce(IfError(Value(LookUp(colSet, Title = "StandardHoursPA").SettingValue), 3600), 3600))) * h, man: Coalesce(IfError(Value(LookUp(colSet, Title = "ManpowerRatePerHour").SettingValue), 1239), 1239) * h, elec: Coalesce(IfError(Value(LookUp(colSet, Title = "ElectricityPerHour").SettingValue), 10), 10) * h, mat: mat, trn: Coalesce(IfError(Value(LookUp(colSet, Title = "TransportFlat").SettingValue), 200), 200)}))}, Text(x.hours, "0.00") & " assembly hours  (" & x.ckt & " circuits ÷ " & Coalesce(IfError(Value(LookUp(colSet, Title = "CircuitsPerHour").SettingValue), 7.5), 7.5) & " per hour)")
+                              VerticalAlign: =VerticalAlign.Middle
+                              Width: =662
+                              X: =20
+                              Y: =400
+                        - jk0Jc:
+                            Control: Label
+                            Properties:
+                              Align: =Align.Left
+                              Color: =cInk3
+                              Font: =fUI
+                              FontWeight: =FontWeight.Bold
+                              Height: =16
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =8
+                              Text: ="MATERIAL"
+                              VerticalAlign: =VerticalAlign.Middle
+                              Width: =160
+                              X: =20
+                              Y: =428
+                        - jv0Jc:
+                            Control: Label
+                            Properties:
+                              Align: =Align.Left
+                              Color: =cInk
+                              Font: =fHead
+                              FontWeight: =FontWeight.Normal
+                              Height: =30
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =15
+                              Text: |-
+                                =With({x: With({c: IfError(Value(jcCJc.Text), 0), mat: Sum(colInvLines, Qty * UnitCost)}, With({h: c / Max(0.1, Coalesce(IfError(Value(LookUp(colSet, Title = "CircuitsPerHour").SettingValue), 7.5), 7.5))}, {ckt: c, hours: h, mach: (Coalesce(IfError(Value(LookUp(colSet, Title = "MachineDepreciationPA").SettingValue), 41800), 41800) / Max(1, Coalesce(IfError(Value(LookUp(colSet, Title = "StandardHoursPA").SettingValue), 3600), 3600))) * h, man: Coalesce(IfError(Value(LookUp(colSet, Title = "ManpowerRatePerHour").SettingValue), 1239), 1239) * h, elec: Coalesce(IfError(Value(LookUp(colSet, Title = "ElectricityPerHour").SettingValue), 10), 10) * h, mat: mat, trn: Coalesce(IfError(Value(LookUp(colSet, Title = "TransportFlat").SettingValue), 200), 200)}))}, "₹" & Text(x.mat, "#,##0.00"))
+                              VerticalAlign: =VerticalAlign.Middle
+                              Width: =164
+                              X: =20
+                              Y: =444
+                        - jk1Jc:
+                            Control: Label
+                            Properties:
+                              Align: =Align.Left
+                              Color: =cInk3
+                              Font: =fUI
+                              FontWeight: =FontWeight.Bold
+                              Height: =16
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =8
+                              Text: ="ASSEMBLY"
+                              VerticalAlign: =VerticalAlign.Middle
+                              Width: =160
+                              X: =188
+                              Y: =428
+                        - jv1Jc:
+                            Control: Label
+                            Properties:
+                              Align: =Align.Left
+                              Color: =cInk
+                              Font: =fHead
+                              FontWeight: =FontWeight.Normal
+                              Height: =30
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =15
+                              Text: |-
+                                =With({x: With({c: IfError(Value(jcCJc.Text), 0), mat: Sum(colInvLines, Qty * UnitCost)}, With({h: c / Max(0.1, Coalesce(IfError(Value(LookUp(colSet, Title = "CircuitsPerHour").SettingValue), 7.5), 7.5))}, {ckt: c, hours: h, mach: (Coalesce(IfError(Value(LookUp(colSet, Title = "MachineDepreciationPA").SettingValue), 41800), 41800) / Max(1, Coalesce(IfError(Value(LookUp(colSet, Title = "StandardHoursPA").SettingValue), 3600), 3600))) * h, man: Coalesce(IfError(Value(LookUp(colSet, Title = "ManpowerRatePerHour").SettingValue), 1239), 1239) * h, elec: Coalesce(IfError(Value(LookUp(colSet, Title = "ElectricityPerHour").SettingValue), 10), 10) * h, mat: mat, trn: Coalesce(IfError(Value(LookUp(colSet, Title = "TransportFlat").SettingValue), 200), 200)}))}, "₹" & Text((x.mach + x.man + x.elec), "#,##0.00"))
+                              VerticalAlign: =VerticalAlign.Middle
+                              Width: =164
+                              X: =188
+                              Y: =444
+                        - jk2Jc:
+                            Control: Label
+                            Properties:
+                              Align: =Align.Left
+                              Color: =cInk3
+                              Font: =fUI
+                              FontWeight: =FontWeight.Bold
+                              Height: =16
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =8
+                              Text: ="TRANSPORT"
+                              VerticalAlign: =VerticalAlign.Middle
+                              Width: =160
+                              X: =356
+                              Y: =428
+                        - jv2Jc:
+                            Control: Label
+                            Properties:
+                              Align: =Align.Left
+                              Color: =cInk
+                              Font: =fHead
+                              FontWeight: =FontWeight.Normal
+                              Height: =30
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =15
+                              Text: |-
+                                =With({x: With({c: IfError(Value(jcCJc.Text), 0), mat: Sum(colInvLines, Qty * UnitCost)}, With({h: c / Max(0.1, Coalesce(IfError(Value(LookUp(colSet, Title = "CircuitsPerHour").SettingValue), 7.5), 7.5))}, {ckt: c, hours: h, mach: (Coalesce(IfError(Value(LookUp(colSet, Title = "MachineDepreciationPA").SettingValue), 41800), 41800) / Max(1, Coalesce(IfError(Value(LookUp(colSet, Title = "StandardHoursPA").SettingValue), 3600), 3600))) * h, man: Coalesce(IfError(Value(LookUp(colSet, Title = "ManpowerRatePerHour").SettingValue), 1239), 1239) * h, elec: Coalesce(IfError(Value(LookUp(colSet, Title = "ElectricityPerHour").SettingValue), 10), 10) * h, mat: mat, trn: Coalesce(IfError(Value(LookUp(colSet, Title = "TransportFlat").SettingValue), 200), 200)}))}, "₹" & Text(x.trn, "#,##0.00"))
+                              VerticalAlign: =VerticalAlign.Middle
+                              Width: =164
+                              X: =356
+                              Y: =444
+                        - jk3Jc:
+                            Control: Label
+                            Properties:
+                              Align: =Align.Left
+                              Color: =cInk3
+                              Font: =fUI
+                              FontWeight: =FontWeight.Bold
+                              Height: =16
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =8
+                              Text: ="TOTAL"
+                              VerticalAlign: =VerticalAlign.Middle
+                              Width: =160
+                              X: =524
+                              Y: =428
+                        - jv3Jc:
+                            Control: Label
+                            Properties:
+                              Align: =Align.Left
+                              Color: =cJcb
+                              Font: =fHead
+                              FontWeight: =FontWeight.Normal
+                              Height: =30
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =17
+                              Text: |-
+                                =With({x: With({c: IfError(Value(jcCJc.Text), 0), mat: Sum(colInvLines, Qty * UnitCost)}, With({h: c / Max(0.1, Coalesce(IfError(Value(LookUp(colSet, Title = "CircuitsPerHour").SettingValue), 7.5), 7.5))}, {ckt: c, hours: h, mach: (Coalesce(IfError(Value(LookUp(colSet, Title = "MachineDepreciationPA").SettingValue), 41800), 41800) / Max(1, Coalesce(IfError(Value(LookUp(colSet, Title = "StandardHoursPA").SettingValue), 3600), 3600))) * h, man: Coalesce(IfError(Value(LookUp(colSet, Title = "ManpowerRatePerHour").SettingValue), 1239), 1239) * h, elec: Coalesce(IfError(Value(LookUp(colSet, Title = "ElectricityPerHour").SettingValue), 10), 10) * h, mat: mat, trn: Coalesce(IfError(Value(LookUp(colSet, Title = "TransportFlat").SettingValue), 200), 200)}))}, "₹" & Text((x.mat + x.mach + x.man + x.elec + x.trn), "#,##0.00"))
+                              VerticalAlign: =VerticalAlign.Middle
+                              Width: =164
+                              X: =524
+                              Y: =444
+      - rlBgJc:
+          Control: Rectangle
+          Properties:
+            BorderColor: =cRail
+            Fill: =cRail
+            Height: =708
+            Width: =236
+            X: =0
+            Y: =60
+      - rlLnJc:
+          Control: Rectangle
+          Properties:
+            BorderColor: =cLine
+            Fill: =cLine
+            Height: =708
+            Width: =1
+            X: =235
+            Y: =60
+      - rlLabJc:
+          Control: GroupContainer
+          Variant: ManualLayout
+          Properties:
+            BorderColor: =cLine
+            BorderThickness: =1
+            DropShadow: =DropShadow.None
+            Fill: =cPanel2
+            Height: =62
+            RadiusBottomLeft: =10
+            RadiusBottomRight: =10
+            RadiusTopLeft: =10
+            RadiusTopRight: =10
+            Width: =212
+            X: =12
+            Y: =76
+          Children:
+            - rlLabIJc:
+                Control: GroupContainer
+                Variant: ManualLayout
+                Properties:
+                  BorderColor: =cJcb
+                  BorderThickness: =1
+                  DropShadow: =DropShadow.None
+                  Fill: =cJcb
+                  Height: =34
+                  RadiusBottomLeft: =8
+                  RadiusBottomRight: =8
+                  RadiusTopLeft: =8
+                  RadiusTopRight: =8
+                  Width: =34
+                  X: =12
+                  Y: =14
+                Children:
+                  - rlLabGJc:
+                      Control: Image
+                      Properties:
+                        BorderColor: =RGBA(0,0,0,0)
+                        Height: =18
+                        Image: =LookUp(nfLabIcon, K = gLabRec.IconKey).D
+                        ImagePosition: =ImagePosition.Fit
+                        Width: =18
+                        X: =8
+                        Y: =8
+            - rlLabNJc:
+                Control: Label
+                Properties:
+                  Align: =Align.Left
+                  Color: =cInk
+                  Font: =fUI
+                  FontWeight: =FontWeight.Bold
+                  Height: =22
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =12
+                  Text: =gLabRec.LabName
+                  VerticalAlign: =VerticalAlign.Middle
+                  Width: =150
+                  X: =56
+                  Y: =10
+            - rlLabFJc:
+                Control: Label
+                Properties:
+                  Align: =Align.Left
+                  Color: =cInk3
+                  Font: =fUI
+                  FontWeight: =FontWeight.Normal
+                  Height: =22
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =8
+                  Text: =gLabRec.FullName
+                  VerticalAlign: =VerticalAlign.Middle
+                  Width: =154
+                  X: =56
+                  Y: =31
+      - rlWJc:
+          Control: Label
+          Properties:
+            Align: =Align.Left
+            Color: =cInk3
+            Font: =fUI
+            FontWeight: =FontWeight.Bold
+            Height: =18
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =9
+            Text: ="WORKSPACE"
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =180
+            X: =24
+            Y: =150
+      - rnJcGal:
+          Control: Gallery
+          Variant: BrowseLayout_Vertical_OneTextVariant_ver5.0
+          Properties:
+            BorderColor: =cLine
+            BorderThickness: =0
+            Fill: =RGBA(0,0,0,0)
+            Height: =CountRows(Filter(nfNav, (Module = "CORE" || Module in gLabRec.Modules) && (!Admin || gIsAdmin || gIsMgr))) * 44
+            Items: =Filter(nfNav, (Module = "CORE" || Module in gLabRec.Modules) && (!Admin || gIsAdmin || gIsMgr))
+            ShowScrollbar: =false
+            TemplatePadding: =0
+            TemplateSize: =44
+            Width: =236
+            X: =0
+            Y: =172
+          Children:
+            - rnBJc:
+                Control: Classic/Button
+                Properties:
+                  Align: =Align.Left
+                  BorderColor: =cClear
+                  BorderThickness: =0
+                  Color: =If(ThisItem.Key = "cost", cOnJcb, cInk2)
+                  DisabledBorderColor: =cLine
+                  DisabledColor: =cInk3
+                  DisabledFill: =RGBA(255,255,255,0.05)
+                  Fill: =If(ThisItem.Key = "cost", cJcb, cClear)
+                  FocusedBorderColor: =cJcb
+                  FocusedBorderThickness: =2
+                  Font: =fUI
+                  FontWeight: =If(ThisItem.Key = "cost", FontWeight.Bold, FontWeight.Semibold)
+                  Height: =36
+                  HoverBorderColor: =cClear
+                  HoverColor: =If(ThisItem.Key = "cost", cOnJcb, cInk)
+                  HoverFill: =If(ThisItem.Key = "cost", cJcb, cJcbWash)
+                  OnSelect: =Switch(ThisItem.Key, "home", Navigate(scrHome, ScreenTransition.None), "stock", Navigate(scrStock, ScreenTransition.None), "req", Navigate(scrRequests, ScreenTransition.None), "equip", Navigate(scrEquip, ScreenTransition.None), "lic", Navigate(scrLic, ScreenTransition.None), "print", Navigate(scrPrint, ScreenTransition.None), "purch", Navigate(scrPurch, ScreenTransition.None), "cost", Navigate(scrCost, ScreenTransition.None), "ledger", Navigate(scrLedger, ScreenTransition.None), "team", Navigate(scrTeam, ScreenTransition.None), "set", Navigate(scrSettings, ScreenTransition.None), "check", Navigate(scrCheck, ScreenTransition.None))
+                  PaddingLeft: =44
+                  PaddingRight: =8
+                  PressedBorderColor: =cClear
+                  PressedColor: =cJcb
+                  PressedFill: =cJcbWash
+                  RadiusBottomLeft: =8
+                  RadiusBottomRight: =8
+                  RadiusTopLeft: =8
+                  RadiusTopRight: =8
+                  Size: =11
+                  Text: =ThisItem.Label
+                  Width: =212
+                  X: =12
+                  Y: =4
+            - rnIJc:
+                Control: Image
+                Properties:
+                  BorderColor: =RGBA(0,0,0,0)
+                  Height: =18
+                  Image: =If(ThisItem.Key = "cost", ThisItem.IcoOn, ThisItem.Ico)
+                  ImagePosition: =ImagePosition.Fit
+                  Width: =18
+                  X: =26
+                  Y: =13
+            - rnCJc:
+                Control: Classic/Button
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =cClear
+                  BorderThickness: =0
+                  Color: =If(ThisItem.Key = "cost", cJcb, cOnJcb)
+                  DisabledBorderColor: =cLine
+                  DisabledColor: =cInk3
+                  DisabledFill: =RGBA(255,255,255,0.05)
+                  Fill: =If(ThisItem.Key = "cost", cOnJcb, cJcb)
+                  FocusedBorderColor: =cJcb
+                  FocusedBorderThickness: =2
+                  Font: =fUI
+                  FontWeight: =FontWeight.Bold
+                  Height: =18
+                  HoverBorderColor: =cClear
+                  HoverColor: =cJcb
+                  HoverFill: =cJcbWash
+                  OnSelect: =Switch(ThisItem.Key, "home", Navigate(scrHome, ScreenTransition.None), "stock", Navigate(scrStock, ScreenTransition.None), "req", Navigate(scrRequests, ScreenTransition.None), "equip", Navigate(scrEquip, ScreenTransition.None), "lic", Navigate(scrLic, ScreenTransition.None), "print", Navigate(scrPrint, ScreenTransition.None), "purch", Navigate(scrPurch, ScreenTransition.None), "cost", Navigate(scrCost, ScreenTransition.None), "ledger", Navigate(scrLedger, ScreenTransition.None), "team", Navigate(scrTeam, ScreenTransition.None), "set", Navigate(scrSettings, ScreenTransition.None), "check", Navigate(scrCheck, ScreenTransition.None))
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PressedBorderColor: =cClear
+                  PressedColor: =cJcb
+                  PressedFill: =cJcbWash
+                  RadiusBottomLeft: =9
+                  RadiusBottomRight: =9
+                  RadiusTopLeft: =9
+                  RadiusTopRight: =9
+                  Size: =9
+                  Text: =Switch(ThisItem.Key, "req", If(gIsAdmin, CountRows(Filter(colReq, Status = "SUBMITTED")), CountRows(Filter(colReq, RaisedByEmail = gMe && !(Status in ["COMPLETED", "REJECTED", "CANCELLED"])))), "print", CountRows(Filter(LabPrintJobs, Lab = gLab && JobStatus = "QUEUED")), 0)
+                  Visible: =Switch(ThisItem.Key, "req", If(gIsAdmin, CountRows(Filter(colReq, Status = "SUBMITTED")), CountRows(Filter(colReq, RaisedByEmail = gMe && !(Status in ["COMPLETED", "REJECTED", "CANCELLED"])))), "print", CountRows(Filter(LabPrintJobs, Lab = gLab && JobStatus = "QUEUED")), 0) > 0
+                  Width: =28
+                  X: =186
+                  Y: =13
+      - rlAJc:
+          Control: Label
+          Properties:
+            Align: =Align.Left
+            Color: =cInk3
+            Font: =fUI
+            FontWeight: =FontWeight.Bold
+            Height: =18
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =9
+            Text: ="LAB ADMIN"
+            VerticalAlign: =VerticalAlign.Middle
+            Visible: =gIsAdmin || gIsMgr
+            Width: =180
+            X: =24
+            Y: =172 + CountRows(rnJcGal.AllItems) * 44 + 14
+      - raJcGal:
+          Control: Gallery
+          Variant: BrowseLayout_Vertical_OneTextVariant_ver5.0
+          Properties:
+            BorderColor: =cLine
+            BorderThickness: =0
+            Fill: =RGBA(0,0,0,0)
+            Height: =CountRows(nfNavAdmin) * 44
+            Items: =nfNavAdmin
+            ShowScrollbar: =false
+            TemplatePadding: =0
+            TemplateSize: =44
+            Visible: =gIsAdmin || gIsMgr
+            Width: =236
+            X: =0
+            Y: =172 + CountRows(rnJcGal.AllItems) * 44 + 14 + 22
+          Children:
+            - raBJc:
+                Control: Classic/Button
+                Properties:
+                  Align: =Align.Left
+                  BorderColor: =cClear
+                  BorderThickness: =0
+                  Color: =If(ThisItem.Key = "cost", cOnJcb, cInk2)
+                  DisabledBorderColor: =cLine
+                  DisabledColor: =cInk3
+                  DisabledFill: =RGBA(255,255,255,0.05)
+                  Fill: =If(ThisItem.Key = "cost", cJcb, cClear)
+                  FocusedBorderColor: =cJcb
+                  FocusedBorderThickness: =2
+                  Font: =fUI
+                  FontWeight: =If(ThisItem.Key = "cost", FontWeight.Bold, FontWeight.Semibold)
+                  Height: =36
+                  HoverBorderColor: =cClear
+                  HoverColor: =If(ThisItem.Key = "cost", cOnJcb, cInk)
+                  HoverFill: =If(ThisItem.Key = "cost", cJcb, cJcbWash)
+                  OnSelect: =Switch(ThisItem.Key, "home", Navigate(scrHome, ScreenTransition.None), "stock", Navigate(scrStock, ScreenTransition.None), "req", Navigate(scrRequests, ScreenTransition.None), "equip", Navigate(scrEquip, ScreenTransition.None), "lic", Navigate(scrLic, ScreenTransition.None), "print", Navigate(scrPrint, ScreenTransition.None), "purch", Navigate(scrPurch, ScreenTransition.None), "cost", Navigate(scrCost, ScreenTransition.None), "ledger", Navigate(scrLedger, ScreenTransition.None), "team", Navigate(scrTeam, ScreenTransition.None), "set", Navigate(scrSettings, ScreenTransition.None), "check", Navigate(scrCheck, ScreenTransition.None))
+                  PaddingLeft: =44
+                  PaddingRight: =8
+                  PressedBorderColor: =cClear
+                  PressedColor: =cJcb
+                  PressedFill: =cJcbWash
+                  RadiusBottomLeft: =8
+                  RadiusBottomRight: =8
+                  RadiusTopLeft: =8
+                  RadiusTopRight: =8
+                  Size: =11
+                  Text: =ThisItem.Label
+                  Width: =212
+                  X: =12
+                  Y: =4
+            - raIJc:
+                Control: Image
+                Properties:
+                  BorderColor: =RGBA(0,0,0,0)
+                  Height: =18
+                  Image: =If(ThisItem.Key = "cost", ThisItem.IcoOn, ThisItem.Ico)
+                  ImagePosition: =ImagePosition.Fit
+                  Width: =18
+                  X: =26
+                  Y: =13
+      - tpBgJc:
+          Control: Rectangle
+          Properties:
+            BorderColor: =cTop
+            Fill: =cTop
+            Height: =60
+            Width: =1366
+            X: =0
+            Y: =0
+      - tpLnJc:
+          Control: Rectangle
+          Properties:
+            BorderColor: =cLine
+            Fill: =cLine
+            Height: =1
+            Width: =1366
+            X: =0
+            Y: =59
+      - tpLogoJc:
+          Control: Image
+          Properties:
+            BorderColor: =RGBA(0,0,0,0)
+            Height: =30
+            Image: =imgLogo
+            ImagePosition: =ImagePosition.Fit
+            Width: =56
+            X: =24
+            Y: =15
+      - tpAppJc:
+          Control: Label
+          Properties:
+            Align: =Align.Left
+            Color: =cInk
+            Font: =fUI
+            FontWeight: =FontWeight.Bold
+            Height: =24
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =14
+            Text: ="Lab Inventory"
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =300
+            X: =92
+            Y: =9
+      - tpOrgJc:
+          Control: Label
+          Properties:
+            Align: =Align.Left
+            Color: =cInk3
+            Font: =fUI
+            FontWeight: =FontWeight.Normal
+            Height: =18
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =10
+            Text: ="JCB Design Centre, Pune"
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =300
+            X: =92
+            Y: =31
+      - tpLabsJc:
+          Control: Classic/Button
+          Properties:
+            Align: =Align.Center
+            BorderColor: =cLine2
+            BorderThickness: =1
+            Color: =cInk
+            DisabledBorderColor: =cLine
+            DisabledColor: =cInk3
+            DisabledFill: =RGBA(255,255,255,0.05)
+            Fill: =RGBA(255,255,255,0.08)
+            FocusedBorderColor: =cJcb
+            FocusedBorderThickness: =2
+            Font: =fUI
+            FontWeight: =FontWeight.Bold
+            Height: =32
+            HoverBorderColor: =cJcb
+            HoverColor: =cJcb
+            HoverFill: =cJcbWash
+            OnSelect: =Set(gLab, ""); Navigate(scrLabs, ScreenTransition.Fade)
+            PaddingLeft: =8
+            PaddingRight: =8
+            PressedBorderColor: =cJcb
+            PressedColor: =cJcb
+            PressedFill: =cJcbWash
+            RadiusBottomLeft: =10
+            RadiusBottomRight: =10
+            RadiusTopLeft: =10
+            RadiusTopRight: =10
+            Size: =10
+            Text: ="All Labs"
+            Tooltip: ="Back to the lab picker"
+            Visible: =!IsBlank(gLab)
+            Width: =112
+            X: =996
+            Y: =14
+      - tpAvJc:
+          Control: Image
+          Properties:
+            BorderColor: =RGBA(0,0,0,0)
+            Height: =34
+            Image: =imgAvatar
+            ImagePosition: =ImagePosition.Fit
+            Width: =34
+            X: =1124
+            Y: =13
+      - tpAvTJc:
+          Control: Label
+          Properties:
+            Align: =Align.Center
+            Color: =cOnJcb
+            Font: =fUI
+            FontWeight: =FontWeight.Bold
+            Height: =34
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =11
+            Text: =gMeInit
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =34
+            X: =1124
+            Y: =13
+      - tpNmJc:
+          Control: Label
+          Properties:
+            Align: =Align.Left
+            Color: =cInk
+            Font: =fUI
+            FontWeight: =FontWeight.Bold
+            Height: =20
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =11
+            Text: =gMeName
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =186
+            X: =1168
+            Y: =10
+      - tpRlJc:
+          Control: Label
+          Properties:
+            Align: =Align.Left
+            Color: =cInk3
+            Font: =fUI
+            FontWeight: =FontWeight.Normal
+            Height: =18
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =9
+            Text: =If(IsBlank(gLab), "Signed in with Microsoft", gRole & " · " & gLabRec.LabName)
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =186
+            X: =1168
+            Y: =30

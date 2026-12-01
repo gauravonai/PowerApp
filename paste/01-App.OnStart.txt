@@ -1,51 +1,36 @@
-// App.OnStart - only session state. All data lives in the named formulas (App.Formulas).
-Set(gRole, "");
-Set(gRoleHome, "Engineer");
-Set(gMe, LookUp(tblUsers, false));
-Set(gPend, LookUp(tblUsers, false));
-Set(gMeName, "");
-Set(gMeEmail, "");
-Set(gMeMail, "");
-Set(gMeInitials, "");
-Set(gIsLead, false);
-Set(gIsAdmin, false);
-Set(gIsMgr, false);
-Set(gRoleOptions, Table({Value: "Engineer"}));
-Set(gLoginMode, "login");
-Set(gLoginMsg, "");
-Set(gLoginTries, 0);
-Set(gTempCode, "");
-Set(gBomInfo, "");
-Set(gMyNpr, "");
-Set(gBomRead, 0);
-Set(gShowPw, false);
+// identity from the Microsoft sign-in; no passwords
+Set(gMe, Lower(Trim(User().Email)));
+Set(gMeName, Coalesce(User().FullName, gMe));
+Set(gMeInit, Upper(Left(gMeName, 1) & Left(Last(Split(Trim(gMeName), " ")).Value, 1)));
+ClearCollect(colMyRoles, Filter(LabMembers, Title = gMe));
+ClearCollect(colLabs, Sort(Filter(Labs, Active <> "No"), SortOrder));
+ClearCollect(colAllItems, ShowColumns(LabItems, Lab, Kind, OnHand, ReorderLevel, Active, LoanStatus, DueBack));
+ClearCollect(colMyReq, Filter(LabRequests, RaisedByEmail = gMe));
+ClearCollect(colMyJobs, Filter(LabPrintJobs, RequestedByEmail = gMe));
 Set(gLastSync, Now());
-Set(gSyncNote, "");
-Set(gPhotoCheck, "Not tested yet on this device.");
+Set(gLab, "");
+Set(gLabRec, LookUp(colLabs, false));
+Set(gRole, "Member");
+Set(gIsAdmin, false);
+Set(gIsLead, false);
+Set(gIsMgr, false);
 Set(gBusy, false);
-Set(gReqNo, "");
-Set(gInvReq, "");
-Set(gInvEdit, "");
-Set(gCostReq, "");
-Set(gPrintKind, "cost");
-Set(gPrinting, false);
-Set(gBomText, "");
-Set(gShortSr, -1);
-Set(gEditPr, "");
-Set(gEditPurch, "");
 Set(gPanel, "");
-Set(gVendorPick, "");
-Set(gEditPurchReq, "");
-Set(gPrintCkt, 200);
-ClearCollect(colBom, {Sr: 0, PartNo: "", PN: "", Qty: 0, Description: "", UOM: "", Location: "", OnHand: 0,
-    Reserved: 0, Avail: 0, UnitCost: 0, Short: 0, Status: "", Found: false});
+Set(gReqNo, "");
+Set(gBomText, "");
+Set(gBomInfo, "");
+Set(gEditId, 0);
+Set(gSel, LookUp(colItems, false));
+Set(gQ, "");
+Set(gChip, "open");
+Set(gStep, 1);
+Set(gInvNo, "");
+Set(gPrintBack, "");
+Set(gToast, "");
+ClearCollect(colItems, AddColumns(Filter(LabItems, false), PN, ""));
+ClearCollect(colBom, {Sr: 0, PartNo: "", PN: "", Qty: 0, Description: "", UOM: "", Location: "", OnHand: 0, Reserved: 0, Avail: 0, UnitCost: 0, Short: 0, Status: "", Found: false, ItemId: 0});
 Clear(colBom);
-ClearCollect(colNP, {Id: 0, RequesterName: "", Category: "", SubCategory: "", PlantCode: "", PartName: "",
-    MakeBrand: "", ModelNo: "", OtherSpecs: "", Remarks: "", UOM: "NO", HSNCode: ""});
-Clear(colNP);
-Set(gNpForm, {Id: 0, RequesterName: "", Category: "", SubCategory: "", PlantCode: "", PartName: "",
-    MakeBrand: "", ModelNo: "", OtherSpecs: "", Remarks: "", UOM: "NO", HSNCode: ""});
 ClearCollect(colInvLines, {Sr: 0, PartNo: "", Description: "", Qty: 0, UnitCost: 0});
 Clear(colInvLines);
-ClearCollect(colCostLines, {Sr: 0, PartNo: "", Description: "", Qty: 0, UnitCost: 0});
-Clear(colCostLines)
+ClearCollect(colPeople, {Name: "", Mail: "", Job: ""});
+Clear(colPeople)

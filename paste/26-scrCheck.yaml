@@ -1,0 +1,429 @@
+- rootCk:
+    Control: GroupContainer
+    Variant: ManualLayout
+    Properties:
+      BorderColor: =cBg
+      BorderThickness: =0
+      DropShadow: =DropShadow.None
+      Fill: =cBg
+      Height: =768
+      RadiusBottomLeft: =0
+      RadiusBottomRight: =0
+      RadiusTopLeft: =0
+      RadiusTopRight: =0
+      Width: =1366
+      X: =0
+      Y: =0
+    Children:
+      - cvCk:
+          Control: Image
+          Properties:
+            BorderColor: =RGBA(0,0,0,0)
+            Height: =708
+            Image: =imgCanvas
+            ImagePosition: =ImagePosition.Fill
+            Width: =1366
+            X: =0
+            Y: =60
+      - cdCk:
+          Control: GroupContainer
+          Variant: ManualLayout
+          Properties:
+            BorderColor: =cLine
+            BorderThickness: =1
+            DropShadow: =DropShadow.None
+            Fill: =cPanel
+            Height: =540
+            RadiusBottomLeft: =14
+            RadiusBottomRight: =14
+            RadiusTopLeft: =14
+            RadiusTopRight: =14
+            Width: =894
+            X: =236
+            Y: =140
+          Children:
+            - cdTCk:
+                Control: Label
+                Properties:
+                  Align: =Align.Left
+                  Color: =cInk
+                  Font: =fHead
+                  FontWeight: =FontWeight.Normal
+                  Height: =36
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =20
+                  Text: ="System Check"
+                  VerticalAlign: =VerticalAlign.Middle
+                  Width: =600
+                  X: =24
+                  Y: =14
+            - cdSCk:
+                Control: Label
+                Properties:
+                  Align: =Align.Left
+                  Color: =cInk3
+                  Font: =fUI
+                  FontWeight: =FontWeight.Normal
+                  Height: =22
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =11
+                  Text: ="Every list the app needs, as this app sees it. A row that is not OK tells you exactly what to fix."
+                  VerticalAlign: =VerticalAlign.Middle
+                  Width: =840
+                  X: =24
+                  Y: =50
+            - cdLCk:
+                Control: Rectangle
+                Properties:
+                  BorderColor: =cLine
+                  Fill: =cLine
+                  Height: =1
+                  Width: =894
+                  X: =0
+                  Y: =84
+            - ckCkGal:
+                Control: Gallery
+                Variant: BrowseLayout_Vertical_OneTextVariant_ver5.0
+                Properties:
+                  BorderColor: =cLine
+                  BorderThickness: =0
+                  Fill: =RGBA(0,0,0,0)
+                  Height: =400
+                  Items: |-
+                    =Table({K: "Labs", V: IfError(Text(CountRows(Labs)) & " rows", "Not connected"), S: IfError(If(CountRows(Labs) >= 2000, "CHECK", "OK"), "MISSING")}, {K: "LabMembers", V: IfError(Text(CountRows(LabMembers)) & " rows", "Not connected"), S: IfError(If(CountRows(LabMembers) >= 2000, "CHECK", "OK"), "MISSING")}, {K: "LabItems", V: IfError(Text(CountRows(LabItems)) & " rows", "Not connected"), S: IfError(If(CountRows(LabItems) >= 2000, "CHECK", "OK"), "MISSING")}, {K: "LabMoves", V: IfError(Text(CountRows(LabMoves)) & " rows", "Not connected"), S: IfError(If(CountRows(LabMoves) >= 2000, "CHECK", "OK"), "MISSING")}, {K: "LabRequests", V: IfError(Text(CountRows(LabRequests)) & " rows", "Not connected"), S: IfError(If(CountRows(LabRequests) >= 2000, "CHECK", "OK"), "MISSING")}, {K: "LabRequestLines", V: IfError(Text(CountRows(LabRequestLines)) & " rows", "Not connected"), S: IfError(If(CountRows(LabRequestLines) >= 2000, "CHECK", "OK"), "MISSING")}, {K: "LabLoans", V: IfError(Text(CountRows(LabLoans)) & " rows", "Not connected"), S: IfError(If(CountRows(LabLoans) >= 2000, "CHECK", "OK"), "MISSING")}, {K: "LabPrintJobs", V: IfError(Text(CountRows(LabPrintJobs)) & " rows", "Not connected"), S: IfError(If(CountRows(LabPrintJobs) >= 2000, "CHECK", "OK"), "MISSING")}, {K: "LabPurchasing", V: IfError(Text(CountRows(LabPurchasing)) & " rows", "Not connected"), S: IfError(If(CountRows(LabPurchasing) >= 2000, "CHECK", "OK"), "MISSING")}, {K: "LabSettings", V: IfError(Text(CountRows(LabSettings)) & " rows", "Not connected"), S: IfError(If(CountRows(LabSettings) >= 2000, "CHECK", "OK"), "MISSING")}, {K: "LabInvoices", V: IfError(Text(CountRows(LabInvoices)) & " rows", "Not connected"), S: IfError(If(CountRows(LabInvoices) >= 2000, "CHECK", "OK"), "MISSING")}, {K: "Office 365 Users (people search)", V: IfError(Office365Users.MyProfileV2().displayName, "Not added"), S: IfError(If(IsBlank(Office365Users.MyProfileV2().displayName), "MISSING", "OK"), "MISSING")}, {K: "You (Microsoft sign-in)", V: gMe, S: If(IsBlank(gMe), "MISSING", "OK")}, {K: "Your roles", V: If(CountRows(colMyRoles) = 0, "Member everywhere (not in LabMembers)", Concat(colMyRoles, Lab & ": " & Role, ", ")), S: "OK"}, {K: "Labs on the start page", V: Concat(colLabs, Title, ", "), S: If(CountRows(colLabs) = 0, "MISSING", "OK")})
+                  ShowScrollbar: =true
+                  TemplatePadding: =0
+                  TemplateSize: =26
+                  Width: =894
+                  X: =0
+                  Y: =90
+                Children:
+                  - ckKCk:
+                      Control: Label
+                      Properties:
+                        Align: =Align.Left
+                        Color: =cInk2
+                        Font: =fUI
+                        FontWeight: =FontWeight.Bold
+                        Height: =26
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =10
+                        Text: =ThisItem.K
+                        VerticalAlign: =VerticalAlign.Middle
+                        Width: =300
+                        X: =24
+                        Y: =0
+                  - ckVCk:
+                      Control: Label
+                      Properties:
+                        Align: =Align.Left
+                        Color: =cInk
+                        Font: =fUI
+                        FontWeight: =FontWeight.Normal
+                        Height: =26
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =10
+                        Text: =ThisItem.V
+                        VerticalAlign: =VerticalAlign.Middle
+                        Width: =420
+                        X: =330
+                        Y: =0
+                  - ckSCk:
+                      Control: Classic/Button
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =cClear
+                        BorderThickness: =0
+                        Color: =Coalesce(LookUp(nfPill, K = Upper(ThisItem.S)).C, cInk2)
+                        DisabledBorderColor: =Coalesce(LookUp(nfPill, K = Upper(ThisItem.S)).W, cGreyWash)
+                        DisabledColor: =Coalesce(LookUp(nfPill, K = Upper(ThisItem.S)).C, cInk2)
+                        DisabledFill: =Coalesce(LookUp(nfPill, K = Upper(ThisItem.S)).W, cGreyWash)
+                        DisplayMode: =DisplayMode.Disabled
+                        Fill: =Coalesce(LookUp(nfPill, K = Upper(ThisItem.S)).W, cGreyWash)
+                        FocusedBorderColor: =cJcb
+                        FocusedBorderThickness: =2
+                        Font: =fUI
+                        FontWeight: =FontWeight.Bold
+                        Height: =22
+                        HoverBorderColor: =cClear
+                        HoverColor: =cJcb
+                        HoverFill: =cJcbWash
+                        OnSelect: =false
+                        PaddingLeft: =6
+                        PaddingRight: =6
+                        PressedBorderColor: =cClear
+                        PressedColor: =cJcb
+                        PressedFill: =cJcbWash
+                        RadiusBottomLeft: =11
+                        RadiusBottomRight: =11
+                        RadiusTopLeft: =11
+                        RadiusTopRight: =11
+                        Size: =8
+                        Text: =Coalesce(LookUp(nfPill, K = Upper(ThisItem.S)).D, Proper(ThisItem.S))
+                        Width: =100
+                        X: =770
+                        Y: =2
+            - ckHCk:
+                Control: Label
+                Properties:
+                  Align: =Align.Left
+                  Color: =cInk3
+                  Font: =fUI
+                  FontWeight: =FontWeight.Normal
+                  Height: =40
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =10
+                  Text: |-
+                    ="Not connected: in Studio, Data > Add data > SharePoint > your site > tick the list. 2000 rows: raise Settings > Data row limit to 2000 (lists above that need filtering, which the app does)."
+                  VerticalAlign: =VerticalAlign.Middle
+                  Width: =846
+                  Wrap: =true
+                  X: =24
+                  Y: =494
+      - bkCk:
+          Control: Classic/Button
+          Properties:
+            Align: =Align.Center
+            BorderColor: =cLine2
+            BorderThickness: =1
+            Color: =cInk
+            DisabledBorderColor: =cLine
+            DisabledColor: =cInk3
+            DisabledFill: =RGBA(255,255,255,0.05)
+            Fill: =RGBA(255,255,255,0.08)
+            FocusedBorderColor: =cJcb
+            FocusedBorderThickness: =2
+            Font: =fUI
+            FontWeight: =FontWeight.Bold
+            Height: =40
+            HoverBorderColor: =cJcb
+            HoverColor: =cJcb
+            HoverFill: =cJcbWash
+            OnSelect: =If(IsBlank(gLab), Navigate(scrLabs, ScreenTransition.None), Navigate(scrHome, ScreenTransition.None))
+            PaddingLeft: =8
+            PaddingRight: =8
+            PressedBorderColor: =cJcb
+            PressedColor: =cJcb
+            PressedFill: =cJcbWash
+            RadiusBottomLeft: =10
+            RadiusBottomRight: =10
+            RadiusTopLeft: =10
+            RadiusTopRight: =10
+            Size: =11
+            Text: ="‹  Back"
+            Width: =110
+            X: =1150
+            Y: =140
+      - rfCk:
+          Control: Classic/Button
+          Properties:
+            Align: =Align.Center
+            BorderColor: =cJcb
+            BorderThickness: =1
+            Color: =cOnJcb
+            DisabledBorderColor: =cLine
+            DisabledColor: =cInk3
+            DisabledFill: =RGBA(255,255,255,0.05)
+            Fill: =cJcb
+            FocusedBorderColor: =cJcb
+            FocusedBorderThickness: =2
+            Font: =fUI
+            FontWeight: =FontWeight.Bold
+            Height: =40
+            HoverBorderColor: =cOrange
+            HoverColor: =cOnJcb
+            HoverFill: =cOrange
+            OnSelect: =Set(gMe, Lower(Trim(User().Email))); Set(gMeName, Coalesce(User().FullName, gMe)); Set(gMeInit, Upper(Left(gMeName, 1) & Left(Last(Split(Trim(gMeName), " ")).Value, 1))); ClearCollect(colMyRoles, Filter(LabMembers, Title = gMe)); ClearCollect(colLabs, Sort(Filter(Labs, Active <> "No"), SortOrder)); ClearCollect(colAllItems, ShowColumns(LabItems, Lab, Kind, OnHand, ReorderLevel, Active, LoanStatus, DueBack)); ClearCollect(colMyReq, Filter(LabRequests, RaisedByEmail = gMe)); ClearCollect(colMyJobs, Filter(LabPrintJobs, RequestedByEmail = gMe)); Set(gLastSync, Now())
+            PaddingLeft: =8
+            PaddingRight: =8
+            PressedBorderColor: =cOrange
+            PressedColor: =cOnJcb
+            PressedFill: =cOrange
+            RadiusBottomLeft: =10
+            RadiusBottomRight: =10
+            RadiusTopLeft: =10
+            RadiusTopRight: =10
+            Size: =10
+            Text: ="Check Again"
+            Width: =110
+            X: =1150
+            Y: =190
+      - tpBgCk:
+          Control: Rectangle
+          Properties:
+            BorderColor: =cTop
+            Fill: =cTop
+            Height: =60
+            Width: =1366
+            X: =0
+            Y: =0
+      - tpLnCk:
+          Control: Rectangle
+          Properties:
+            BorderColor: =cLine
+            Fill: =cLine
+            Height: =1
+            Width: =1366
+            X: =0
+            Y: =59
+      - tpLogoCk:
+          Control: Image
+          Properties:
+            BorderColor: =RGBA(0,0,0,0)
+            Height: =30
+            Image: =imgLogo
+            ImagePosition: =ImagePosition.Fit
+            Width: =56
+            X: =24
+            Y: =15
+      - tpAppCk:
+          Control: Label
+          Properties:
+            Align: =Align.Left
+            Color: =cInk
+            Font: =fUI
+            FontWeight: =FontWeight.Bold
+            Height: =24
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =14
+            Text: ="Lab Inventory"
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =300
+            X: =92
+            Y: =9
+      - tpOrgCk:
+          Control: Label
+          Properties:
+            Align: =Align.Left
+            Color: =cInk3
+            Font: =fUI
+            FontWeight: =FontWeight.Normal
+            Height: =18
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =10
+            Text: ="JCB Design Centre, Pune"
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =300
+            X: =92
+            Y: =31
+      - tpLabsCk:
+          Control: Classic/Button
+          Properties:
+            Align: =Align.Center
+            BorderColor: =cLine2
+            BorderThickness: =1
+            Color: =cInk
+            DisabledBorderColor: =cLine
+            DisabledColor: =cInk3
+            DisabledFill: =RGBA(255,255,255,0.05)
+            Fill: =RGBA(255,255,255,0.08)
+            FocusedBorderColor: =cJcb
+            FocusedBorderThickness: =2
+            Font: =fUI
+            FontWeight: =FontWeight.Bold
+            Height: =32
+            HoverBorderColor: =cJcb
+            HoverColor: =cJcb
+            HoverFill: =cJcbWash
+            OnSelect: =Set(gLab, ""); Navigate(scrLabs, ScreenTransition.Fade)
+            PaddingLeft: =8
+            PaddingRight: =8
+            PressedBorderColor: =cJcb
+            PressedColor: =cJcb
+            PressedFill: =cJcbWash
+            RadiusBottomLeft: =10
+            RadiusBottomRight: =10
+            RadiusTopLeft: =10
+            RadiusTopRight: =10
+            Size: =10
+            Text: ="All Labs"
+            Tooltip: ="Back to the lab picker"
+            Visible: =!IsBlank(gLab)
+            Width: =112
+            X: =996
+            Y: =14
+      - tpAvCk:
+          Control: Image
+          Properties:
+            BorderColor: =RGBA(0,0,0,0)
+            Height: =34
+            Image: =imgAvatar
+            ImagePosition: =ImagePosition.Fit
+            Width: =34
+            X: =1124
+            Y: =13
+      - tpAvTCk:
+          Control: Label
+          Properties:
+            Align: =Align.Center
+            Color: =cOnJcb
+            Font: =fUI
+            FontWeight: =FontWeight.Bold
+            Height: =34
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =11
+            Text: =gMeInit
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =34
+            X: =1124
+            Y: =13
+      - tpNmCk:
+          Control: Label
+          Properties:
+            Align: =Align.Left
+            Color: =cInk
+            Font: =fUI
+            FontWeight: =FontWeight.Bold
+            Height: =20
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =11
+            Text: =gMeName
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =186
+            X: =1168
+            Y: =10
+      - tpRlCk:
+          Control: Label
+          Properties:
+            Align: =Align.Left
+            Color: =cInk3
+            Font: =fUI
+            FontWeight: =FontWeight.Normal
+            Height: =18
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =9
+            Text: =If(IsBlank(gLab), "Signed in with Microsoft", gRole & " · " & gLabRec.LabName)
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =186
+            X: =1168
+            Y: =30

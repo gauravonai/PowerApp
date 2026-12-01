@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup><PacDir Condition="'$(PacDir)'==''">$(HOME)/.dotnet/tools/.store/microsoft.powerapps.cli.tool/2.12.2/microsoft.powerapps.cli.tool/2.12.2/tools/net10.0/any</PacDir><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><Nullable>disable</Nullable><ImplicitUsings>enable</ImplicitUsings></PropertyGroup>
+  <PropertyGroup><PacDir Condition="'$(PacDir)'==''">$(HOME)/.dotnet/tools/.store/microsoft.powerapps.cli.tool/2.16.1/microsoft.powerapps.cli.tool/2.16.1/tools/net10.0/any</PacDir><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><Nullable>disable</Nullable><ImplicitUsings>enable</ImplicitUsings></PropertyGroup>
   <ItemGroup>
     <Reference Include="Persistence"><HintPath>$(PacDir)/Microsoft.PowerPlatform.PowerApps.Persistence.dll</HintPath></Reference>
     <Reference Include="YamlDotNet"><HintPath>$(PacDir)/YamlDotNet.dll</HintPath></Reference>

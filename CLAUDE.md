@@ -1,3 +1,18 @@
+# v3 = Lab Inventory · JCB Design Centre (CURRENT, Dec 2026)
+- Generator `tools/v3/*.py` (lists.py = list schemas, fx3.py = theme/formulas, ui3.py = blocks, screens3.py, build3.py)
+  → `app/Src/*.pa.yaml` (overwrites v2 sources; v2 lives in git history) + `paste/*`. Data = 11 SharePoint Lists
+  (Labs, LabMembers, LabItems, LabMoves, LabRequests, LabRequestLines, LabLoans, LabPrintJobs, LabPurchasing,
+  LabSettings, LabInvoices) + Office 365 Users. `tools/v3/make_import.py` turns the v2 workbook into
+  `excel/Lab-Inventory-Lists-Import.xlsx`. Setup guide: `docs/17-v3-Setup.md`.
+- Run `bash tools/v3/run_v3.sh` (all checks + 22 shots in tools/out/png3); `PACK=1` also packs
+  `app/Lab-Inventory-v<APP_VERSION>.msapp` (APP_VERSION in fx3.py). Same rules: screenshots first, OK, then msapp.
+- No custom login: Microsoft sign-in (`User().Email`); role per lab from LabMembers (Title = lower-case email,
+  Lab or ALL, Role Member/Lab Admin/Lab Lead/Manager; not listed = Member). Look = "Night Site" (graphite + JCB yellow
+  + dim backhoe watermark). Labs: EDS (Electrical Distribution System), E&C (Electronics & Control), 3DP; 3 blurred
+  future tiles. Delegation: filter with `=` on Lab/Title/RequestNo; numbers from highest Title (zero-padded).
+
+# v2 (below) = EDS Lab Material Portal on Excel — kept for history; its import rules still apply to v3.
+
 # EDS Lab Material Portal (Power Apps) — rules learned from real Studio imports
 
 Generator: `tools/*.py` → `app/Src/*.pa.yaml`, `paste/*`, `app/EDS-Lab-Portal.msapp`. Never hand-edit generated files.

@@ -1,0 +1,2038 @@
+- rootNr:
+    Control: GroupContainer
+    Variant: ManualLayout
+    Properties:
+      BorderColor: =cBg
+      BorderThickness: =0
+      DropShadow: =DropShadow.None
+      Fill: =cBg
+      Height: =768
+      RadiusBottomLeft: =0
+      RadiusBottomRight: =0
+      RadiusTopLeft: =0
+      RadiusTopRight: =0
+      Width: =1366
+      X: =0
+      Y: =0
+    Children:
+      - cvNr:
+          Control: Image
+          Properties:
+            BorderColor: =RGBA(0,0,0,0)
+            Height: =708
+            Image: =imgCanvas
+            ImagePosition: =ImagePosition.Fill
+            Width: =1366
+            X: =0
+            Y: =60
+      - bodyNr:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            BorderColor: =cClear
+            BorderThickness: =0
+            DropShadow: =DropShadow.None
+            Fill: =cClear
+            Height: =708
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =16
+            LayoutJustifyContent: =LayoutJustifyContent.Start
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            PaddingBottom: =24
+            PaddingLeft: =24
+            PaddingRight: =24
+            PaddingTop: =24
+            RadiusBottomLeft: =0
+            RadiusBottomRight: =0
+            RadiusTopLeft: =0
+            RadiusTopRight: =0
+            Width: =1130
+            X: =236
+            Y: =60
+          Children:
+            - hdNr:
+                Control: GroupContainer
+                Variant: ManualLayout
+                Properties:
+                  BorderColor: =cClear
+                  BorderThickness: =0
+                  DropShadow: =DropShadow.None
+                  Fill: =cClear
+                  FillPortions: =0
+                  Height: =84
+                  LayoutMinHeight: =84
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                Children:
+                  - hdCNr:
+                      Control: Label
+                      Properties:
+                        Align: =Align.Left
+                        Color: =cInk3
+                        Font: =fUI
+                        FontWeight: =FontWeight.Semibold
+                        Height: =18
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =10
+                        Text: =gLabRec.LabName & " › Requests"
+                        VerticalAlign: =VerticalAlign.Middle
+                        Width: =700
+                        X: =0
+                        Y: =0
+                  - hdTNr:
+                      Control: Label
+                      Properties:
+                        Align: =Align.Left
+                        Color: =cInk
+                        Font: =fHead
+                        FontWeight: =FontWeight.Normal
+                        Height: =38
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =24
+                        Text: ="New Request"
+                        VerticalAlign: =VerticalAlign.Middle
+                        Width: =760
+                        X: =0
+                        Y: =18
+                  - hdSNr:
+                      Control: Label
+                      Properties:
+                        Align: =Align.Left
+                        Color: =cInk3
+                        Font: =fUI
+                        FontWeight: =FontWeight.Normal
+                        Height: =22
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =11
+                        Text: ="Paste the BOM, see what the store can supply, add the project details and submit."
+                        VerticalAlign: =VerticalAlign.Middle
+                        Width: =760
+                        X: =0
+                        Y: =56
+            - cdPNr:
+                Control: GroupContainer
+                Variant: ManualLayout
+                Properties:
+                  BorderColor: =cLine
+                  BorderThickness: =1
+                  DropShadow: =DropShadow.None
+                  Fill: =cPanel
+                  FillPortions: =0
+                  Height: =236
+                  LayoutMinHeight: =236
+                  RadiusBottomLeft: =12
+                  RadiusBottomRight: =12
+                  RadiusTopLeft: =12
+                  RadiusTopRight: =12
+                Children:
+                  - cdPNrTt:
+                      Control: Label
+                      Properties:
+                        Align: =Align.Left
+                        Color: =cInk
+                        Font: =fHead
+                        FontWeight: =FontWeight.Normal
+                        Height: =50
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =14
+                        Text: ="1 · Paste the BOM"
+                        VerticalAlign: =VerticalAlign.Middle
+                        Width: =640
+                        X: =20
+                        Y: =0
+                  - cdPNrTl:
+                      Control: Rectangle
+                      Properties:
+                        BorderColor: =cLine
+                        Fill: =cLine
+                        Height: =1
+                        Width: =Parent.Width
+                        X: =0
+                        Y: =50
+                  - txtNr:
+                      Control: Classic/TextInput
+                      Properties:
+                        BorderColor: =cInputLine
+                        BorderThickness: =1
+                        Color: =cInputInk
+                        Default: =gBomText
+                        DisabledBorderColor: =cLine
+                        DisabledColor: =cInk2
+                        DisabledFill: =RGBA(255,255,255,0.10)
+                        Fill: =cInput
+                        FocusedBorderColor: =cOrange
+                        FocusedBorderThickness: =2
+                        Font: =fMono
+                        Height: =104
+                        HintText: ="In Excel select the BOM rows (part number ... quantity), Ctrl+C, click here, Ctrl+V. One part per line also works."
+                        HoverBorderColor: =cJcb
+                        HoverColor: =cInputInk
+                        HoverFill: =cInputHover
+                        Mode: =TextMode.MultiLine
+                        PaddingLeft: =10
+                        PaddingRight: =6
+                        PressedBorderColor: =cJcb
+                        PressedColor: =cInputInk
+                        PressedFill: =cInput
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
+                        Size: =12
+                        Width: =Parent.Width - 40
+                        X: =20
+                        Y: =64
+                  - goNr:
+                      Control: Classic/Button
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =cJcb
+                        BorderThickness: =1
+                        Color: =cOnJcb
+                        DisabledBorderColor: =cLine
+                        DisabledColor: =cInk3
+                        DisabledFill: =RGBA(255,255,255,0.05)
+                        Fill: =cJcb
+                        FocusedBorderColor: =cJcb
+                        FocusedBorderThickness: =2
+                        Font: =fUI
+                        FontWeight: =FontWeight.Bold
+                        Height: =38
+                        HoverBorderColor: =cOrange
+                        HoverColor: =cOnJcb
+                        HoverFill: =cOrange
+                        OnSelect: |-
+                          =ClearCollect(colItems, AddColumns(Filter(LabItems, Lab = gLab), PN, Upper(Trim(Title)))); Set(gLowPct, Coalesce(IfError(Value(LookUp(LabSettings, Lab = gLab && Title = "LowStockPct_Default").SettingValue), 20), 20)); Set(gLastSync, Now()); With({rows: With({raw: Filter(ForAll(ForAll(ForAll(Filter(ForAll(Split(Substitute(txtNr.Text, Char(13), ""), Char(10)) As L, {Tok: Filter(Split(Trim(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(L.Value, UniChar(8203), ""), UniChar(65279), ""), Char(9), " "), Char(160), " "), ",", " "), ";", " ")), " "), !IsBlank(Value))}), CountRows(Tok) > 0) As R, {T: LastN(R.Tok, CountRows(R.Tok) - If(CountRows(R.Tok) >= 3 && Len(First(R.Tok).Value) <= 3 && !IsBlank(IfError(Value(First(R.Tok).Value), Blank())), 1, 0))}) As R, With({t1: Upper(First(R.T).Value), t2: If(CountRows(R.T) >= 2, Upper(Concat(FirstN(R.T, 2), Value, " ")), ""), t3: If(CountRows(R.T) >= 3, Upper(Concat(FirstN(R.T, 3), Value, " ")), "")}, With({k: If(!IsBlank(t3) && !IsBlank(LookUp(colItems, PN = t3)), 3, !IsBlank(t2) && !IsBlank(LookUp(colItems, PN = t2)), 2, 1)}, {PN: Switch(k, 3, t3, 2, t2, t1), Rest: LastN(R.T, CountRows(R.T) - k)}))) As R, With({nums: Filter(R.Rest, !IsBlank(IfError(Value(Value), Blank())))}, {PN: R.PN, Q: If(CountRows(nums) = 0, 0, Value(Last(nums).Value))})), !IsBlank(PN) && Q > 0)}, ForAll(Distinct(raw, PN) As D, {PN: D.Value, Q: Sum(Filter(raw, PN = D.Value), Q)}))}, ClearCollect(colBom, ForAll(Sequence(CountRows(rows)) As I, With({B: Index(rows, I.Value)}, With({p: LookUp(colItems, PN = B.PN && Kind in ["Part", "Material"] && Active <> "No")}, With({av: If(IsBlank(p), 0, p.OnHand - Coalesce(p.Reserved, 0))}, {Sr: I.Value, PartNo: Coalesce(p.Title, B.PN), PN: B.PN, Qty: B.Q, Description: Coalesce(p.Description, "Not in the lab list (new part)"), UOM: Coalesce(p.UOM, "NO"), Location: Coalesce(p.Location, "—"), OnHand: Coalesce(p.OnHand, 0), Reserved: Coalesce(p.Reserved, 0), Avail: av, UnitCost: Coalesce(p.UnitCost, 0), Short: If(IsBlank(p), B.Q, Max(0, B.Q - av)), Status: If(IsBlank(p), "NEW PART", B.Q <= av, "AVAILABLE", av <= 0, "OUT OF STOCK", "SHORTAGE"), Found: !IsBlank(p), ItemId: Coalesce(p.ID, 0)})))))); Set(gBomInfo, CountRows(Filter(ForAll(Split(Substitute(txtNr.Text, Char(13), ""), Char(10)) As L, {Tok: Filter(Split(Trim(Substitute(Substitute(Substitute(Substitute(Substitute(Substitute(L.Value, UniChar(8203), ""), UniChar(65279), ""), Char(9), " "), Char(160), " "), ",", " "), ";", " ")), " "), !IsBlank(Value))}), CountRows(Tok) > 0)) & " line(s) read · " & CountRows(colBom) & " part(s) · " & CountRows(Filter(colBom, !Found)) & " new"); If(CountRows(colBom) = 0, Notify("No line had a part number and a quantity. Paste part number first and quantity last.", NotificationType.Warning))
+                        PaddingLeft: =8
+                        PaddingRight: =8
+                        PressedBorderColor: =cOrange
+                        PressedColor: =cOnJcb
+                        PressedFill: =cOrange
+                        RadiusBottomLeft: =10
+                        RadiusBottomRight: =10
+                        RadiusTopLeft: =10
+                        RadiusTopRight: =10
+                        Size: =11
+                        Text: ="Check Stock"
+                        Width: =160
+                        X: =20
+                        Y: =182
+                  - smpNr:
+                      Control: Classic/Button
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =cLine2
+                        BorderThickness: =1
+                        Color: =cInk
+                        DisabledBorderColor: =cLine
+                        DisabledColor: =cInk3
+                        DisabledFill: =RGBA(255,255,255,0.05)
+                        Fill: =RGBA(255,255,255,0.08)
+                        FocusedBorderColor: =cJcb
+                        FocusedBorderThickness: =2
+                        Font: =fUI
+                        FontWeight: =FontWeight.Bold
+                        Height: =38
+                        HoverBorderColor: =cJcb
+                        HoverColor: =cJcb
+                        HoverFill: =cJcbWash
+                        OnSelect: =Set(gBomText, nfSampleBom); Reset(txtNr)
+                        PaddingLeft: =8
+                        PaddingRight: =8
+                        PressedBorderColor: =cJcb
+                        PressedColor: =cJcb
+                        PressedFill: =cJcbWash
+                        RadiusBottomLeft: =10
+                        RadiusBottomRight: =10
+                        RadiusTopLeft: =10
+                        RadiusTopRight: =10
+                        Size: =11
+                        Text: ="Load a Sample"
+                        Visible: =gLab = "EDS"
+                        Width: =150
+                        X: =192
+                        Y: =182
+                  - clrNr:
+                      Control: Classic/Button
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =cLine2
+                        BorderThickness: =1
+                        Color: =cInk
+                        DisabledBorderColor: =cLine
+                        DisabledColor: =cInk3
+                        DisabledFill: =RGBA(255,255,255,0.05)
+                        Fill: =RGBA(255,255,255,0.08)
+                        FocusedBorderColor: =cJcb
+                        FocusedBorderThickness: =2
+                        Font: =fUI
+                        FontWeight: =FontWeight.Bold
+                        Height: =38
+                        HoverBorderColor: =cJcb
+                        HoverColor: =cJcb
+                        HoverFill: =cJcbWash
+                        OnSelect: =Set(gBomText, ""); Set(gBomInfo, ""); Reset(txtNr); Clear(colBom)
+                        PaddingLeft: =8
+                        PaddingRight: =8
+                        PressedBorderColor: =cJcb
+                        PressedColor: =cJcb
+                        PressedFill: =cJcbWash
+                        RadiusBottomLeft: =10
+                        RadiusBottomRight: =10
+                        RadiusTopLeft: =10
+                        RadiusTopRight: =10
+                        Size: =11
+                        Text: ="Clear"
+                        Width: =90
+                        X: =If(gLab = "EDS", 354, 192)
+                        Y: =182
+                  - infNr:
+                      Control: Label
+                      Properties:
+                        Align: =Align.Left
+                        Color: =If(IsBlank(gBomInfo), cInk3, cJcb)
+                        Font: =fUI
+                        FontWeight: =FontWeight.Bold
+                        Height: =38
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =10
+                        Text: =If(IsBlank(gBomInfo), "Part number first, quantity last. Sr, description and units like NOS are fine.", gBomInfo)
+                        VerticalAlign: =VerticalAlign.Middle
+                        Width: =600
+                        X: =If(gLab = "EDS", 462, 300)
+                        Y: =182
+            - cdRNr:
+                Control: GroupContainer
+                Variant: ManualLayout
+                Properties:
+                  BorderColor: =cLine
+                  BorderThickness: =1
+                  DropShadow: =DropShadow.None
+                  Fill: =cPanel
+                  FillPortions: =0
+                  Height: =Min(120 + 46 * 6, 124 + 46 * CountRows(colBom))
+                  LayoutMinHeight: =Min(120 + 46 * 6, 124 + 46 * CountRows(colBom))
+                  RadiusBottomLeft: =12
+                  RadiusBottomRight: =12
+                  RadiusTopLeft: =12
+                  RadiusTopRight: =12
+                  Visible: =CountRows(colBom) > 0
+                Children:
+                  - cdRNrTt:
+                      Control: Label
+                      Properties:
+                        Align: =Align.Left
+                        Color: =cInk
+                        Font: =fHead
+                        FontWeight: =FontWeight.Normal
+                        Height: =50
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =14
+                        Text: ="2 · Stock Check"
+                        VerticalAlign: =VerticalAlign.Middle
+                        Width: =640
+                        X: =20
+                        Y: =0
+                  - cdRNrTl:
+                      Control: Rectangle
+                      Properties:
+                        BorderColor: =cLine
+                        Fill: =cLine
+                        Height: =1
+                        Width: =Parent.Width
+                        X: =0
+                        Y: =50
+                  - sANr:
+                      Control: Classic/Button
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =cClear
+                        BorderThickness: =0
+                        Color: =cOk
+                        DisabledBorderColor: =cOkWash
+                        DisabledColor: =cOk
+                        DisabledFill: =cOkWash
+                        DisplayMode: =DisplayMode.Disabled
+                        Fill: =cOkWash
+                        FocusedBorderColor: =cJcb
+                        FocusedBorderThickness: =2
+                        Font: =fUI
+                        FontWeight: =FontWeight.Bold
+                        Height: =24
+                        HoverBorderColor: =cClear
+                        HoverColor: =cJcb
+                        HoverFill: =cJcbWash
+                        OnSelect: =false
+                        PaddingLeft: =6
+                        PaddingRight: =6
+                        PressedBorderColor: =cClear
+                        PressedColor: =cJcb
+                        PressedFill: =cJcbWash
+                        RadiusBottomLeft: =12
+                        RadiusBottomRight: =12
+                        RadiusTopLeft: =12
+                        RadiusTopRight: =12
+                        Size: =9
+                        Text: ="Available " & CountRows(Filter(colBom, Status = "AVAILABLE"))
+                        Width: =112
+                        X: =Parent.Width - 520
+                        Y: =13
+                  - sBNr:
+                      Control: Classic/Button
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =cClear
+                        BorderThickness: =0
+                        Color: =cWarn
+                        DisabledBorderColor: =cWarnWash
+                        DisabledColor: =cWarn
+                        DisabledFill: =cWarnWash
+                        DisplayMode: =DisplayMode.Disabled
+                        Fill: =cWarnWash
+                        FocusedBorderColor: =cJcb
+                        FocusedBorderThickness: =2
+                        Font: =fUI
+                        FontWeight: =FontWeight.Bold
+                        Height: =24
+                        HoverBorderColor: =cClear
+                        HoverColor: =cJcb
+                        HoverFill: =cJcbWash
+                        OnSelect: =false
+                        PaddingLeft: =6
+                        PaddingRight: =6
+                        PressedBorderColor: =cClear
+                        PressedColor: =cJcb
+                        PressedFill: =cJcbWash
+                        RadiusBottomLeft: =12
+                        RadiusBottomRight: =12
+                        RadiusTopLeft: =12
+                        RadiusTopRight: =12
+                        Size: =9
+                        Text: ="Short " & CountRows(Filter(colBom, Status in ["SHORTAGE", "OUT OF STOCK"]))
+                        Width: =96
+                        X: =Parent.Width - 400
+                        Y: =13
+                  - sCNr:
+                      Control: Classic/Button
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =cClear
+                        BorderThickness: =0
+                        Color: =cSteel
+                        DisabledBorderColor: =cSteelWash
+                        DisabledColor: =cSteel
+                        DisabledFill: =cSteelWash
+                        DisplayMode: =DisplayMode.Disabled
+                        Fill: =cSteelWash
+                        FocusedBorderColor: =cJcb
+                        FocusedBorderThickness: =2
+                        Font: =fUI
+                        FontWeight: =FontWeight.Bold
+                        Height: =24
+                        HoverBorderColor: =cClear
+                        HoverColor: =cJcb
+                        HoverFill: =cJcbWash
+                        OnSelect: =false
+                        PaddingLeft: =6
+                        PaddingRight: =6
+                        PressedBorderColor: =cClear
+                        PressedColor: =cJcb
+                        PressedFill: =cJcbWash
+                        RadiusBottomLeft: =12
+                        RadiusBottomRight: =12
+                        RadiusTopLeft: =12
+                        RadiusTopRight: =12
+                        Size: =9
+                        Text: ="New " & CountRows(Filter(colBom, Status = "NEW PART"))
+                        Width: =80
+                        X: =Parent.Width - 296
+                        Y: =13
+                  - sDNr:
+                      Control: Classic/Button
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =cClear
+                        BorderThickness: =0
+                        Color: =cInk2
+                        DisabledBorderColor: =cGreyWash
+                        DisabledColor: =cInk2
+                        DisabledFill: =cGreyWash
+                        DisplayMode: =DisplayMode.Disabled
+                        Fill: =cGreyWash
+                        FocusedBorderColor: =cJcb
+                        FocusedBorderThickness: =2
+                        Font: =fUI
+                        FontWeight: =FontWeight.Bold
+                        Height: =24
+                        HoverBorderColor: =cClear
+                        HoverColor: =cJcb
+                        HoverFill: =cJcbWash
+                        OnSelect: =false
+                        PaddingLeft: =6
+                        PaddingRight: =6
+                        PressedBorderColor: =cClear
+                        PressedColor: =cJcb
+                        PressedFill: =cJcbWash
+                        RadiusBottomLeft: =12
+                        RadiusBottomRight: =12
+                        RadiusTopLeft: =12
+                        RadiusTopRight: =12
+                        Size: =9
+                        Text: ="≈ " & "₹" & Text(Sum(colBom, Qty * UnitCost), "#,##0")
+                        Width: =188
+                        X: =Parent.Width - 208
+                        Y: =13
+                  - bmNrHb:
+                      Control: Rectangle
+                      Properties:
+                        BorderColor: =RGBA(255, 255, 255, 0.03)
+                        Fill: =RGBA(255, 255, 255, 0.03)
+                        Height: =34
+                        Width: =1082
+                        X: =0
+                        Y: =51
+                  - bmNrHl:
+                      Control: Rectangle
+                      Properties:
+                        BorderColor: =cLine
+                        Fill: =cLine
+                        Height: =1
+                        Width: =1082
+                        X: =0
+                        Y: =84
+                  - bmNrH0:
+                      Control: Label
+                      Properties:
+                        Align: =Align.Left
+                        Color: =cInk3
+                        Font: =fUI
+                        FontWeight: =FontWeight.Bold
+                        Height: =34
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =9
+                        Text: ="#"
+                        VerticalAlign: =VerticalAlign.Middle
+                        Width: =36
+                        X: =20
+                        Y: =51
+                  - bmNrH1:
+                      Control: Label
+                      Properties:
+                        Align: =Align.Left
+                        Color: =cInk3
+                        Font: =fUI
+                        FontWeight: =FontWeight.Bold
+                        Height: =34
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =9
+                        Text: ="PART"
+                        VerticalAlign: =VerticalAlign.Middle
+                        Width: =480
+                        X: =64
+                        Y: =51
+                  - bmNrH2:
+                      Control: Label
+                      Properties:
+                        Align: =Align.Right
+                        Color: =cInk3
+                        Font: =fUI
+                        FontWeight: =FontWeight.Bold
+                        Height: =34
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =9
+                        Text: ="NEED"
+                        VerticalAlign: =VerticalAlign.Middle
+                        Width: =72
+                        X: =552
+                        Y: =51
+                  - bmNrH3:
+                      Control: Label
+                      Properties:
+                        Align: =Align.Right
+                        Color: =cInk3
+                        Font: =fUI
+                        FontWeight: =FontWeight.Bold
+                        Height: =34
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =9
+                        Text: ="AVAILABLE"
+                        VerticalAlign: =VerticalAlign.Middle
+                        Width: =82
+                        X: =632
+                        Y: =51
+                  - bmNrH4:
+                      Control: Label
+                      Properties:
+                        Align: =Align.Right
+                        Color: =cInk3
+                        Font: =fUI
+                        FontWeight: =FontWeight.Bold
+                        Height: =34
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =9
+                        Text: ="SHORT"
+                        VerticalAlign: =VerticalAlign.Middle
+                        Width: =72
+                        X: =722
+                        Y: =51
+                  - bmNrH5:
+                      Control: Label
+                      Properties:
+                        Align: =Align.Left
+                        Color: =cInk3
+                        Font: =fUI
+                        FontWeight: =FontWeight.Bold
+                        Height: =34
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =9
+                        Text: ="UOM"
+                        VerticalAlign: =VerticalAlign.Middle
+                        Width: =52
+                        X: =802
+                        Y: =51
+                  - bmNrH6:
+                      Control: Label
+                      Properties:
+                        Align: =Align.Left
+                        Color: =cInk3
+                        Font: =fUI
+                        FontWeight: =FontWeight.Bold
+                        Height: =34
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =9
+                        Text: ="STATUS"
+                        VerticalAlign: =VerticalAlign.Middle
+                        Width: =142
+                        X: =862
+                        Y: =51
+                  - bmNrGal:
+                      Control: Gallery
+                      Variant: BrowseLayout_Vertical_OneTextVariant_ver5.0
+                      Properties:
+                        BorderColor: =cLine
+                        BorderThickness: =0
+                        Fill: =RGBA(0,0,0,0)
+                        Height: =306
+                        Items: =colBom
+                        ShowScrollbar: =true
+                        TemplatePadding: =0
+                        TemplateSize: =46
+                        Width: =1082
+                        X: =0
+                        Y: =85
+                      Children:
+                        - bmNrC0:
+                            Control: Label
+                            Properties:
+                              Align: =Align.Left
+                              Color: =cInk3
+                              Font: =fUI
+                              FontWeight: =FontWeight.Normal
+                              Height: =46
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =11
+                              Text: =ThisItem.Sr
+                              VerticalAlign: =VerticalAlign.Middle
+                              Width: =34
+                              X: =20
+                              Y: =0
+                        - bmNrC1:
+                            Control: Label
+                            Properties:
+                              Align: =Align.Left
+                              Color: =cInk
+                              Font: =fUI
+                              FontWeight: =FontWeight.Bold
+                              Height: =19.0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =11
+                              Text: =ThisItem.PartNo
+                              VerticalAlign: =VerticalAlign.Bottom
+                              Width: =478
+                              X: =64
+                              Y: =6
+                        - bmNrC1s:
+                            Control: Label
+                            Properties:
+                              Align: =Align.Left
+                              Color: =cInk3
+                              Font: =fUI
+                              FontWeight: =FontWeight.Normal
+                              Height: =16.0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =9.5
+                              Text: =ThisItem.Description
+                              VerticalAlign: =VerticalAlign.Top
+                              Width: =478
+                              X: =64
+                              Y: =24.0
+                        - bmNrC2:
+                            Control: Label
+                            Properties:
+                              Align: =Align.Right
+                              Color: =cInk
+                              Font: =fUI
+                              FontWeight: =FontWeight.Bold
+                              Height: =46
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =11
+                              Text: =Text(ThisItem.Qty, "#,##0.##")
+                              VerticalAlign: =VerticalAlign.Middle
+                              Width: =70
+                              X: =552
+                              Y: =0
+                        - bmNrC3:
+                            Control: Label
+                            Properties:
+                              Align: =Align.Right
+                              Color: =cInk2
+                              Font: =fUI
+                              FontWeight: =FontWeight.Normal
+                              Height: =46
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =11
+                              Text: =If(ThisItem.Found, Text(ThisItem.Avail, "#,##0.##"), "—")
+                              VerticalAlign: =VerticalAlign.Middle
+                              Width: =80
+                              X: =632
+                              Y: =0
+                        - bmNrC4:
+                            Control: Label
+                            Properties:
+                              Align: =Align.Right
+                              Color: =If(ThisItem.Short > 0, cWarn, cInk3)
+                              Font: =fUI
+                              FontWeight: =FontWeight.Bold
+                              Height: =46
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =11
+                              Text: =Text(ThisItem.Short, "#,##0.##")
+                              VerticalAlign: =VerticalAlign.Middle
+                              Width: =70
+                              X: =722
+                              Y: =0
+                        - bmNrC5:
+                            Control: Label
+                            Properties:
+                              Align: =Align.Left
+                              Color: =cInk3
+                              Font: =fUI
+                              FontWeight: =FontWeight.Normal
+                              Height: =46
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =11
+                              Text: =ThisItem.UOM
+                              VerticalAlign: =VerticalAlign.Middle
+                              Width: =50
+                              X: =802
+                              Y: =0
+                        - bmNrC6:
+                            Control: Classic/Button
+                            Properties:
+                              Align: =Align.Center
+                              BorderColor: =cClear
+                              BorderThickness: =0
+                              Color: =Coalesce(LookUp(nfPill, K = Upper(ThisItem.Status)).C, cInk2)
+                              DisabledBorderColor: =Coalesce(LookUp(nfPill, K = Upper(ThisItem.Status)).W, cGreyWash)
+                              DisabledColor: =Coalesce(LookUp(nfPill, K = Upper(ThisItem.Status)).C, cInk2)
+                              DisabledFill: =Coalesce(LookUp(nfPill, K = Upper(ThisItem.Status)).W, cGreyWash)
+                              DisplayMode: =DisplayMode.Disabled
+                              Fill: =Coalesce(LookUp(nfPill, K = Upper(ThisItem.Status)).W, cGreyWash)
+                              FocusedBorderColor: =cJcb
+                              FocusedBorderThickness: =2
+                              Font: =fUI
+                              FontWeight: =FontWeight.Bold
+                              Height: =24
+                              HoverBorderColor: =cClear
+                              HoverColor: =cJcb
+                              HoverFill: =cJcbWash
+                              OnSelect: =false
+                              PaddingLeft: =6
+                              PaddingRight: =6
+                              PressedBorderColor: =cClear
+                              PressedColor: =cJcb
+                              PressedFill: =cJcbWash
+                              RadiusBottomLeft: =12
+                              RadiusBottomRight: =12
+                              RadiusTopLeft: =12
+                              RadiusTopRight: =12
+                              Size: =9
+                              Text: =Coalesce(LookUp(nfPill, K = Upper(ThisItem.Status)).D, Proper(ThisItem.Status))
+                              Width: =140
+                              X: =862
+                              Y: =11
+                        - bmNrSep:
+                            Control: Rectangle
+                            Properties:
+                              BorderColor: =cLine
+                              Fill: =cLine
+                              Height: =1
+                              Width: =Parent.TemplateWidth
+                              X: =0
+                              Y: =45
+                        - bmNrC7x:
+                            Control: Classic/Button
+                            Properties:
+                              Align: =Align.Center
+                              BorderColor: =cClear
+                              BorderThickness: =0
+                              Color: =cInk2
+                              DisabledBorderColor: =cLine
+                              DisabledColor: =cInk3
+                              DisabledFill: =RGBA(255,255,255,0.05)
+                              Fill: =cClear
+                              FocusedBorderColor: =cJcb
+                              FocusedBorderThickness: =2
+                              Font: =fUI
+                              FontWeight: =FontWeight.Bold
+                              Height: =28
+                              HoverBorderColor: =cClear
+                              HoverColor: =cJcb
+                              HoverFill: =cJcbWash
+                              OnSelect: =Remove(colBom, ThisItem)
+                              PaddingLeft: =8
+                              PaddingRight: =8
+                              PressedBorderColor: =cClear
+                              PressedColor: =cJcb
+                              PressedFill: =cJcbWash
+                              RadiusBottomLeft: =10
+                              RadiusBottomRight: =10
+                              RadiusTopLeft: =10
+                              RadiusTopRight: =10
+                              Size: =10
+                              Text: ="✕"
+                              Tooltip: ="Remove this line"
+                              Width: =30
+                              X: =1012
+                              Y: =9.0
+                  - bmNrEmp:
+                      Control: Label
+                      Properties:
+                        Align: =Align.Center
+                        Color: =cInk2
+                        Font: =fUI
+                        FontWeight: =FontWeight.Bold
+                        Height: =26
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =13
+                        Text: ="No lines"
+                        VerticalAlign: =VerticalAlign.Middle
+                        Visible: =CountRows(bmNrGal.AllItems) = 0
+                        Width: =1082
+                        X: =0
+                        Y: =119
+            - cdDNr:
+                Control: GroupContainer
+                Variant: ManualLayout
+                Properties:
+                  BorderColor: =cLine
+                  BorderThickness: =1
+                  DropShadow: =DropShadow.None
+                  Fill: =cPanel
+                  FillPortions: =0
+                  Height: =350
+                  LayoutMinHeight: =350
+                  RadiusBottomLeft: =12
+                  RadiusBottomRight: =12
+                  RadiusTopLeft: =12
+                  RadiusTopRight: =12
+                  Visible: =CountRows(colBom) > 0
+                Children:
+                  - cdDNrTt:
+                      Control: Label
+                      Properties:
+                        Align: =Align.Left
+                        Color: =cInk
+                        Font: =fHead
+                        FontWeight: =FontWeight.Normal
+                        Height: =50
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =14
+                        Text: ="3 · Project Details"
+                        VerticalAlign: =VerticalAlign.Middle
+                        Width: =640
+                        X: =20
+                        Y: =0
+                  - cdDNrTl:
+                      Control: Rectangle
+                      Properties:
+                        BorderColor: =cLine
+                        Fill: =cLine
+                        Height: =1
+                        Width: =Parent.Width
+                        X: =0
+                        Y: =50
+                  - machNrLb:
+                      Control: Label
+                      Properties:
+                        Align: =Align.Left
+                        Color: =cInk2
+                        Font: =fUI
+                        FontWeight: =FontWeight.Bold
+                        Height: =18
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =10
+                        Text: ="Machine / Variant"
+                        VerticalAlign: =VerticalAlign.Middle
+                        Width: =334
+                        X: =20
+                        Y: =66
+                  - machNr:
+                      Control: Classic/TextInput
+                      Properties:
+                        BorderColor: =cInputLine
+                        BorderThickness: =1
+                        Color: =cInputInk
+                        Default: =""
+                        DisabledBorderColor: =cLine
+                        DisabledColor: =cInk2
+                        DisabledFill: =RGBA(255,255,255,0.10)
+                        Fill: =cInput
+                        FocusedBorderColor: =cOrange
+                        FocusedBorderThickness: =2
+                        Font: =fUI
+                        Height: =36
+                        HintText: =""
+                        HoverBorderColor: =cJcb
+                        HoverColor: =cInputInk
+                        HoverFill: =cInputHover
+                        PaddingLeft: =10
+                        PaddingRight: =6
+                        PressedBorderColor: =cJcb
+                        PressedColor: =cInputInk
+                        PressedFill: =cInput
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
+                        Size: =12
+                        Width: =334
+                        X: =20
+                        Y: =86
+                  - pcodeNrLb:
+                      Control: Label
+                      Properties:
+                        Align: =Align.Left
+                        Color: =cInk2
+                        Font: =fUI
+                        FontWeight: =FontWeight.Bold
+                        Height: =18
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =10
+                        Text: ="Project Code *"
+                        VerticalAlign: =VerticalAlign.Middle
+                        Width: =334
+                        X: =370
+                        Y: =66
+                  - pcodeNr:
+                      Control: Classic/TextInput
+                      Properties:
+                        BorderColor: =cInputLine
+                        BorderThickness: =1
+                        Color: =cInputInk
+                        Default: =""
+                        DisabledBorderColor: =cLine
+                        DisabledColor: =cInk2
+                        DisabledFill: =RGBA(255,255,255,0.10)
+                        Fill: =cInput
+                        FocusedBorderColor: =cOrange
+                        FocusedBorderThickness: =2
+                        Font: =fUI
+                        Height: =36
+                        HintText: =""
+                        HoverBorderColor: =cJcb
+                        HoverColor: =cInputInk
+                        HoverFill: =cInputHover
+                        PaddingLeft: =10
+                        PaddingRight: =6
+                        PressedBorderColor: =cJcb
+                        PressedColor: =cInputInk
+                        PressedFill: =cInput
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
+                        Size: =12
+                        Width: =334
+                        X: =370
+                        Y: =86
+                  - harnNrLb:
+                      Control: Label
+                      Properties:
+                        Align: =Align.Left
+                        Color: =cInk2
+                        Font: =fUI
+                        FontWeight: =FontWeight.Bold
+                        Height: =18
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =10
+                        Text: ="Harness Part Number"
+                        VerticalAlign: =VerticalAlign.Middle
+                        Width: =334
+                        X: =720
+                        Y: =66
+                  - harnNr:
+                      Control: Classic/TextInput
+                      Properties:
+                        BorderColor: =cInputLine
+                        BorderThickness: =1
+                        Color: =cInputInk
+                        Default: =""
+                        DisabledBorderColor: =cLine
+                        DisabledColor: =cInk2
+                        DisabledFill: =RGBA(255,255,255,0.10)
+                        Fill: =cInput
+                        FocusedBorderColor: =cOrange
+                        FocusedBorderThickness: =2
+                        Font: =fUI
+                        Height: =36
+                        HintText: =""
+                        HoverBorderColor: =cJcb
+                        HoverColor: =cInputInk
+                        HoverFill: =cInputHover
+                        PaddingLeft: =10
+                        PaddingRight: =6
+                        PressedBorderColor: =cJcb
+                        PressedColor: =cInputInk
+                        PressedFill: =cInput
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
+                        Size: =12
+                        Width: =334
+                        X: =720
+                        Y: =86
+                  - stageNrLb:
+                      Control: Label
+                      Properties:
+                        Align: =Align.Left
+                        Color: =cInk2
+                        Font: =fUI
+                        FontWeight: =FontWeight.Bold
+                        Height: =18
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =10
+                        Text: ="Build Stage"
+                        VerticalAlign: =VerticalAlign.Middle
+                        Width: =334
+                        X: =20
+                        Y: =132
+                  - stageNr:
+                      Control: Classic/DropDown
+                      Properties:
+                        BorderColor: =cInputLine
+                        BorderThickness: =1
+                        ChevronBackground: =cInput
+                        ChevronFill: =cOrange
+                        ChevronHoverBackground: =cJcb
+                        ChevronHoverFill: =cOnJcb
+                        Color: =cInputInk
+                        DisabledBorderColor: =cLine
+                        DisabledColor: =cInk2
+                        DisabledFill: =RGBA(255,255,255,0.10)
+                        Fill: =cInput
+                        FocusedBorderColor: =cOrange
+                        FocusedBorderThickness: =2
+                        Font: =fUI
+                        Height: =36
+                        HoverBorderColor: =cJcb
+                        HoverColor: =cInputInk
+                        HoverFill: =cInputHover
+                        Items: =["Concept", "Mule", "Proto", "Pilot", "Production", "Rework"]
+                        PaddingLeft: =10
+                        PressedBorderColor: =cJcb
+                        PressedColor: =cInputInk
+                        PressedFill: =cInput
+                        SelectionColor: =cOnJcb
+                        SelectionFill: =cJcb
+                        Size: =12
+                        Width: =334
+                        X: =20
+                        Y: =152
+                  - buNrLb:
+                      Control: Label
+                      Properties:
+                        Align: =Align.Left
+                        Color: =cInk2
+                        Font: =fUI
+                        FontWeight: =FontWeight.Bold
+                        Height: =18
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =10
+                        Text: ="Business Unit"
+                        VerticalAlign: =VerticalAlign.Middle
+                        Width: =334
+                        X: =370
+                        Y: =132
+                  - buNr:
+                      Control: Classic/DropDown
+                      Properties:
+                        BorderColor: =cInputLine
+                        BorderThickness: =1
+                        ChevronBackground: =cInput
+                        ChevronFill: =cOrange
+                        ChevronHoverBackground: =cJcb
+                        ChevronHoverFill: =cOnJcb
+                        Color: =cInputInk
+                        DisabledBorderColor: =cLine
+                        DisabledColor: =cInk2
+                        DisabledFill: =RGBA(255,255,255,0.10)
+                        Fill: =cInput
+                        FocusedBorderColor: =cOrange
+                        FocusedBorderThickness: =2
+                        Font: =fUI
+                        Height: =36
+                        HoverBorderColor: =cJcb
+                        HoverColor: =cInputInk
+                        HoverFill: =cInputHover
+                        Items: =["BHL India", "EDS", "CE India", "Loadall", "Compact", "Other"]
+                        PaddingLeft: =10
+                        PressedBorderColor: =cJcb
+                        PressedColor: =cInputInk
+                        PressedFill: =cInput
+                        SelectionColor: =cOnJcb
+                        SelectionFill: =cJcb
+                        Size: =12
+                        Width: =334
+                        X: =370
+                        Y: =152
+                  - ccNrLb:
+                      Control: Label
+                      Properties:
+                        Align: =Align.Left
+                        Color: =cInk2
+                        Font: =fUI
+                        FontWeight: =FontWeight.Bold
+                        Height: =18
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =10
+                        Text: ="Cost Centre"
+                        VerticalAlign: =VerticalAlign.Middle
+                        Width: =334
+                        X: =720
+                        Y: =132
+                  - ccNr:
+                      Control: Classic/TextInput
+                      Properties:
+                        BorderColor: =cInputLine
+                        BorderThickness: =1
+                        Color: =cInputInk
+                        Default: =""
+                        DisabledBorderColor: =cLine
+                        DisabledColor: =cInk2
+                        DisabledFill: =RGBA(255,255,255,0.10)
+                        Fill: =cInput
+                        FocusedBorderColor: =cOrange
+                        FocusedBorderThickness: =2
+                        Font: =fUI
+                        Height: =36
+                        HintText: =""
+                        HoverBorderColor: =cJcb
+                        HoverColor: =cInputInk
+                        HoverFill: =cInputHover
+                        PaddingLeft: =10
+                        PaddingRight: =6
+                        PressedBorderColor: =cJcb
+                        PressedColor: =cInputInk
+                        PressedFill: =cInput
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
+                        Size: =12
+                        Width: =334
+                        X: =720
+                        Y: =152
+                  - bucNrLb:
+                      Control: Label
+                      Properties:
+                        Align: =Align.Left
+                        Color: =cInk2
+                        Font: =fUI
+                        FontWeight: =FontWeight.Bold
+                        Height: =18
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =10
+                        Text: ="Business Unit Contact"
+                        VerticalAlign: =VerticalAlign.Middle
+                        Width: =334
+                        X: =20
+                        Y: =198
+                  - bucNr:
+                      Control: Classic/TextInput
+                      Properties:
+                        BorderColor: =cInputLine
+                        BorderThickness: =1
+                        Color: =cInputInk
+                        Default: =""
+                        DisabledBorderColor: =cLine
+                        DisabledColor: =cInk2
+                        DisabledFill: =RGBA(255,255,255,0.10)
+                        Fill: =cInput
+                        FocusedBorderColor: =cOrange
+                        FocusedBorderThickness: =2
+                        Font: =fUI
+                        Height: =36
+                        HintText: =""
+                        HoverBorderColor: =cJcb
+                        HoverColor: =cInputInk
+                        HoverFill: =cInputHover
+                        PaddingLeft: =10
+                        PaddingRight: =6
+                        PressedBorderColor: =cJcb
+                        PressedColor: =cInputInk
+                        PressedFill: =cInput
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
+                        Size: =12
+                        Width: =334
+                        X: =20
+                        Y: =218
+                  - dccNrLb:
+                      Control: Label
+                      Properties:
+                        Align: =Align.Left
+                        Color: =cInk2
+                        Font: =fUI
+                        FontWeight: =FontWeight.Bold
+                        Height: =18
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =10
+                        Text: ="Design Contact"
+                        VerticalAlign: =VerticalAlign.Middle
+                        Width: =334
+                        X: =370
+                        Y: =198
+                  - dccNr:
+                      Control: Classic/TextInput
+                      Properties:
+                        BorderColor: =cInputLine
+                        BorderThickness: =1
+                        Color: =cInputInk
+                        Default: =""
+                        DisabledBorderColor: =cLine
+                        DisabledColor: =cInk2
+                        DisabledFill: =RGBA(255,255,255,0.10)
+                        Fill: =cInput
+                        FocusedBorderColor: =cOrange
+                        FocusedBorderThickness: =2
+                        Font: =fUI
+                        Height: =36
+                        HintText: =""
+                        HoverBorderColor: =cJcb
+                        HoverColor: =cInputInk
+                        HoverFill: =cInputHover
+                        PaddingLeft: =10
+                        PaddingRight: =6
+                        PressedBorderColor: =cJcb
+                        PressedColor: =cInputInk
+                        PressedFill: =cInput
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
+                        Size: =12
+                        Width: =334
+                        X: =370
+                        Y: =218
+                  - circNrLb:
+                      Control: Label
+                      Properties:
+                        Align: =Align.Left
+                        Color: =cInk2
+                        Font: =fUI
+                        FontWeight: =FontWeight.Bold
+                        Height: =18
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =10
+                        Text: ="No. of Circuits"
+                        VerticalAlign: =VerticalAlign.Middle
+                        Width: =334
+                        X: =720
+                        Y: =198
+                  - circNr:
+                      Control: Classic/TextInput
+                      Properties:
+                        BorderColor: =cInputLine
+                        BorderThickness: =1
+                        Color: =cInputInk
+                        Default: =""
+                        DisabledBorderColor: =cLine
+                        DisabledColor: =cInk2
+                        DisabledFill: =RGBA(255,255,255,0.10)
+                        Fill: =cInput
+                        FocusedBorderColor: =cOrange
+                        FocusedBorderThickness: =2
+                        Font: =fUI
+                        Format: =TextFormat.Number
+                        Height: =36
+                        HintText: =""
+                        HoverBorderColor: =cJcb
+                        HoverColor: =cInputInk
+                        HoverFill: =cInputHover
+                        PaddingLeft: =10
+                        PaddingRight: =6
+                        PressedBorderColor: =cJcb
+                        PressedColor: =cInputInk
+                        PressedFill: =cInput
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
+                        Size: =12
+                        Width: =334
+                        X: =720
+                        Y: =218
+                  - needNrLb:
+                      Control: Label
+                      Properties:
+                        Align: =Align.Left
+                        Color: =cInk2
+                        Font: =fUI
+                        FontWeight: =FontWeight.Bold
+                        Height: =18
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =10
+                        Text: ="Required by *"
+                        VerticalAlign: =VerticalAlign.Middle
+                        Width: =334
+                        X: =20
+                        Y: =264
+                  - needNr:
+                      Control: Classic/DatePicker
+                      Properties:
+                        BorderColor: =cInputLine
+                        BorderThickness: =1
+                        Color: =cInputInk
+                        DefaultDate: =DateAdd(Today(), 7, TimeUnit.Days)
+                        DisabledBorderColor: =cLine
+                        DisabledColor: =cInk2
+                        DisabledFill: =RGBA(255,255,255,0.10)
+                        EndYear: =2040
+                        Fill: =cInput
+                        FocusedBorderColor: =cOrange
+                        FocusedBorderThickness: =2
+                        Font: =fUI
+                        Format: ="dd-mmm-yyyy"
+                        Height: =36
+                        IconBackground: =cJcb
+                        IconFill: =cOnJcb
+                        IsEditable: =false
+                        PaddingLeft: =10
+                        Size: =12
+                        StartYear: =2020
+                        Width: =334
+                        X: =20
+                        Y: =284
+                  - scopeNrLb:
+                      Control: Label
+                      Properties:
+                        Align: =Align.Left
+                        Color: =cInk2
+                        Font: =fUI
+                        FontWeight: =FontWeight.Bold
+                        Height: =18
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =10
+                        Text: ="Scope of Work / Notes"
+                        VerticalAlign: =VerticalAlign.Middle
+                        Width: =684
+                        X: =370
+                        Y: =264
+                  - scopeNr:
+                      Control: Classic/TextInput
+                      Properties:
+                        BorderColor: =cInputLine
+                        BorderThickness: =1
+                        Color: =cInputInk
+                        Default: =""
+                        DisabledBorderColor: =cLine
+                        DisabledColor: =cInk2
+                        DisabledFill: =RGBA(255,255,255,0.10)
+                        Fill: =cInput
+                        FocusedBorderColor: =cOrange
+                        FocusedBorderThickness: =2
+                        Font: =fUI
+                        Height: =36
+                        HintText: ="What is being built, any alternative you would accept"
+                        HoverBorderColor: =cJcb
+                        HoverColor: =cInputInk
+                        HoverFill: =cInputHover
+                        PaddingLeft: =10
+                        PaddingRight: =6
+                        PressedBorderColor: =cJcb
+                        PressedColor: =cInputInk
+                        PressedFill: =cInput
+                        RadiusBottomLeft: =8
+                        RadiusBottomRight: =8
+                        RadiusTopLeft: =8
+                        RadiusTopRight: =8
+                        Size: =12
+                        Width: =684
+                        X: =370
+                        Y: =284
+            - barNr:
+                Control: GroupContainer
+                Variant: ManualLayout
+                Properties:
+                  BorderColor: =cClear
+                  BorderThickness: =0
+                  DropShadow: =DropShadow.None
+                  Fill: =cClear
+                  FillPortions: =0
+                  Height: =52
+                  LayoutMinHeight: =52
+                  RadiusBottomLeft: =0
+                  RadiusBottomRight: =0
+                  RadiusTopLeft: =0
+                  RadiusTopRight: =0
+                  Visible: =CountRows(colBom) > 0
+                Children:
+                  - barTNr:
+                      Control: Label
+                      Properties:
+                        Align: =Align.Left
+                        Color: =cInk2
+                        Font: =fUI
+                        FontWeight: =FontWeight.Bold
+                        Height: =40
+                        PaddingBottom: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        PaddingTop: =0
+                        Size: =12
+                        Text: ="Ready to send " & CountRows(colBom) & " line(s) to the store."
+                        VerticalAlign: =VerticalAlign.Middle
+                        Width: =600
+                        X: =0
+                        Y: =6
+                  - backNr:
+                      Control: Classic/Button
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =cLine2
+                        BorderThickness: =1
+                        Color: =cInk
+                        DisabledBorderColor: =cLine
+                        DisabledColor: =cInk3
+                        DisabledFill: =RGBA(255,255,255,0.05)
+                        Fill: =RGBA(255,255,255,0.08)
+                        FocusedBorderColor: =cJcb
+                        FocusedBorderThickness: =2
+                        Font: =fUI
+                        FontWeight: =FontWeight.Bold
+                        Height: =42
+                        HoverBorderColor: =cJcb
+                        HoverColor: =cJcb
+                        HoverFill: =cJcbWash
+                        OnSelect: =Navigate(scrRequests, ScreenTransition.None)
+                        PaddingLeft: =8
+                        PaddingRight: =8
+                        PressedBorderColor: =cJcb
+                        PressedColor: =cJcb
+                        PressedFill: =cJcbWash
+                        RadiusBottomLeft: =10
+                        RadiusBottomRight: =10
+                        RadiusTopLeft: =10
+                        RadiusTopRight: =10
+                        Size: =11
+                        Text: ="Cancel"
+                        Width: =120
+                        X: =Parent.Width - 330
+                        Y: =6
+                  - subNr:
+                      Control: Classic/Button
+                      Properties:
+                        Align: =Align.Center
+                        BorderColor: =cJcb
+                        BorderThickness: =1
+                        Color: =cOnJcb
+                        DisabledBorderColor: =cLine
+                        DisabledColor: =cInk3
+                        DisabledFill: =RGBA(255,255,255,0.05)
+                        DisplayMode: =If(gBusy, DisplayMode.Disabled, DisplayMode.Edit)
+                        Fill: =cJcb
+                        FocusedBorderColor: =cJcb
+                        FocusedBorderThickness: =2
+                        Font: =fUI
+                        FontWeight: =FontWeight.Bold
+                        Height: =42
+                        HoverBorderColor: =cOrange
+                        HoverColor: =cOnJcb
+                        HoverFill: =cOrange
+                        OnSelect: |-
+                          =IfError(If(IsBlank(Trim(pcodeNr.Text)), Notify("Project code is required.", NotificationType.Error), gLab = "EDS" && IsBlank(Trim(harnNr.Text)), Notify("Harness part number is required for EDS requests.", NotificationType.Error), needNr.SelectedDate < Today(), Notify("Required-by date is in the past.", NotificationType.Error), Set(gBusy, true); Refresh(LabRequests); With({no: With({last: First(Sort(Filter(LabRequests, Lab = gLab), Title, SortOrder.Descending))}, gLab & "-REQ-" & Text(Coalesce(IfError(Value(Right(last.Title, 5)), 0), 0) + 1, "00000"))}, Collect(LabRequests, {Title: no, Lab: gLab, Kind: "MATERIAL", Status: "SUBMITTED", RaisedByEmail: gMe, RaisedByName: gMeName, DateRaised: Now(), Machine: Trim(machNr.Text), ProjectCode: Trim(pcodeNr.Text), HarnessPartNo: Upper(Trim(harnNr.Text)), BuildStage: stageNr.Selected.Value, BusinessUnit: buNr.Selected.Value, CostCentre: Trim(ccNr.Text), BUContact: Trim(bucNr.Text), DCContact: Trim(dccNr.Text), NoOfCircuits: IfError(Value(circNr.Text), 0), RequiredBy: DateAdd(needNr.SelectedDate, 12, TimeUnit.Hours), Scope: Trim(scopeNr.Text), History: "[" & JSON({t: Text(Now(), "yyyy-mm-dd hh:mm"), by: gMeName, a: "Submitted with " & CountRows(colBom) & " line(s)"}, JSONFormat.Compact) & "]", LastUpdated: Now(), LastUpdatedBy: gMeName}); ForAll(colBom As B, Collect(LabRequestLines, {Title: no & "-" & Text(B.Sr, "00"), RequestNo: no, Lab: gLab, Sr: B.Sr, PartNo: B.PartNo, Description: B.Description, QtyRequested: B.Qty, QtyReserved: 0, QtyReleased: 0, UOM: B.UOM, LineStatus: B.Status, UnitCost: B.UnitCost})); If(IsBlank(LookUp(LabRequests, Title = no)), Set(gBusy, false); Notify("The request did not reach the list. Nothing was lost on screen; try Submit again.", NotificationType.Error), Set(gReqNo, no); ClearCollect(colReq, Filter(LabRequests, Lab = gLab)); Collect(colMyReq, LookUp(LabRequests, Title = no)); Clear(colBom); Set(gBomText, ""); Set(gBomInfo, ""); Set(gBusy, false); Notify(no & " is with the store. Track it here.", NotificationType.Success); Navigate(scrReqDetail, ScreenTransition.None)))), Set(gBusy, false); Notify("Could not save: " & FirstError.Message & " Nothing was lost on screen; check your connection and try again.", NotificationType.Error))
+                        PaddingLeft: =8
+                        PaddingRight: =8
+                        PressedBorderColor: =cOrange
+                        PressedColor: =cOnJcb
+                        PressedFill: =cOrange
+                        RadiusBottomLeft: =10
+                        RadiusBottomRight: =10
+                        RadiusTopLeft: =10
+                        RadiusTopRight: =10
+                        Size: =11
+                        Text: ="Submit Request"
+                        Width: =198
+                        X: =Parent.Width - 198
+                        Y: =6
+      - rlBgNr:
+          Control: Rectangle
+          Properties:
+            BorderColor: =cRail
+            Fill: =cRail
+            Height: =708
+            Width: =236
+            X: =0
+            Y: =60
+      - rlLnNr:
+          Control: Rectangle
+          Properties:
+            BorderColor: =cLine
+            Fill: =cLine
+            Height: =708
+            Width: =1
+            X: =235
+            Y: =60
+      - rlLabNr:
+          Control: GroupContainer
+          Variant: ManualLayout
+          Properties:
+            BorderColor: =cLine
+            BorderThickness: =1
+            DropShadow: =DropShadow.None
+            Fill: =cPanel2
+            Height: =62
+            RadiusBottomLeft: =10
+            RadiusBottomRight: =10
+            RadiusTopLeft: =10
+            RadiusTopRight: =10
+            Width: =212
+            X: =12
+            Y: =76
+          Children:
+            - rlLabINr:
+                Control: GroupContainer
+                Variant: ManualLayout
+                Properties:
+                  BorderColor: =cJcb
+                  BorderThickness: =1
+                  DropShadow: =DropShadow.None
+                  Fill: =cJcb
+                  Height: =34
+                  RadiusBottomLeft: =8
+                  RadiusBottomRight: =8
+                  RadiusTopLeft: =8
+                  RadiusTopRight: =8
+                  Width: =34
+                  X: =12
+                  Y: =14
+                Children:
+                  - rlLabGNr:
+                      Control: Image
+                      Properties:
+                        BorderColor: =RGBA(0,0,0,0)
+                        Height: =18
+                        Image: =LookUp(nfLabIcon, K = gLabRec.IconKey).D
+                        ImagePosition: =ImagePosition.Fit
+                        Width: =18
+                        X: =8
+                        Y: =8
+            - rlLabNNr:
+                Control: Label
+                Properties:
+                  Align: =Align.Left
+                  Color: =cInk
+                  Font: =fUI
+                  FontWeight: =FontWeight.Bold
+                  Height: =22
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =12
+                  Text: =gLabRec.LabName
+                  VerticalAlign: =VerticalAlign.Middle
+                  Width: =150
+                  X: =56
+                  Y: =10
+            - rlLabFNr:
+                Control: Label
+                Properties:
+                  Align: =Align.Left
+                  Color: =cInk3
+                  Font: =fUI
+                  FontWeight: =FontWeight.Normal
+                  Height: =22
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =8
+                  Text: =gLabRec.FullName
+                  VerticalAlign: =VerticalAlign.Middle
+                  Width: =154
+                  X: =56
+                  Y: =31
+      - rlWNr:
+          Control: Label
+          Properties:
+            Align: =Align.Left
+            Color: =cInk3
+            Font: =fUI
+            FontWeight: =FontWeight.Bold
+            Height: =18
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =9
+            Text: ="WORKSPACE"
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =180
+            X: =24
+            Y: =150
+      - rnNrGal:
+          Control: Gallery
+          Variant: BrowseLayout_Vertical_OneTextVariant_ver5.0
+          Properties:
+            BorderColor: =cLine
+            BorderThickness: =0
+            Fill: =RGBA(0,0,0,0)
+            Height: =CountRows(Filter(nfNav, (Module = "CORE" || Module in gLabRec.Modules) && (!Admin || gIsAdmin || gIsMgr))) * 44
+            Items: =Filter(nfNav, (Module = "CORE" || Module in gLabRec.Modules) && (!Admin || gIsAdmin || gIsMgr))
+            ShowScrollbar: =false
+            TemplatePadding: =0
+            TemplateSize: =44
+            Width: =236
+            X: =0
+            Y: =172
+          Children:
+            - rnBNr:
+                Control: Classic/Button
+                Properties:
+                  Align: =Align.Left
+                  BorderColor: =cClear
+                  BorderThickness: =0
+                  Color: =If(ThisItem.Key = "req", cOnJcb, cInk2)
+                  DisabledBorderColor: =cLine
+                  DisabledColor: =cInk3
+                  DisabledFill: =RGBA(255,255,255,0.05)
+                  Fill: =If(ThisItem.Key = "req", cJcb, cClear)
+                  FocusedBorderColor: =cJcb
+                  FocusedBorderThickness: =2
+                  Font: =fUI
+                  FontWeight: =If(ThisItem.Key = "req", FontWeight.Bold, FontWeight.Semibold)
+                  Height: =36
+                  HoverBorderColor: =cClear
+                  HoverColor: =If(ThisItem.Key = "req", cOnJcb, cInk)
+                  HoverFill: =If(ThisItem.Key = "req", cJcb, cJcbWash)
+                  OnSelect: =Switch(ThisItem.Key, "home", Navigate(scrHome, ScreenTransition.None), "stock", Navigate(scrStock, ScreenTransition.None), "req", Navigate(scrRequests, ScreenTransition.None), "equip", Navigate(scrEquip, ScreenTransition.None), "lic", Navigate(scrLic, ScreenTransition.None), "print", Navigate(scrPrint, ScreenTransition.None), "purch", Navigate(scrPurch, ScreenTransition.None), "cost", Navigate(scrCost, ScreenTransition.None), "ledger", Navigate(scrLedger, ScreenTransition.None), "team", Navigate(scrTeam, ScreenTransition.None), "set", Navigate(scrSettings, ScreenTransition.None), "check", Navigate(scrCheck, ScreenTransition.None))
+                  PaddingLeft: =44
+                  PaddingRight: =8
+                  PressedBorderColor: =cClear
+                  PressedColor: =cJcb
+                  PressedFill: =cJcbWash
+                  RadiusBottomLeft: =8
+                  RadiusBottomRight: =8
+                  RadiusTopLeft: =8
+                  RadiusTopRight: =8
+                  Size: =11
+                  Text: =ThisItem.Label
+                  Width: =212
+                  X: =12
+                  Y: =4
+            - rnINr:
+                Control: Image
+                Properties:
+                  BorderColor: =RGBA(0,0,0,0)
+                  Height: =18
+                  Image: =If(ThisItem.Key = "req", ThisItem.IcoOn, ThisItem.Ico)
+                  ImagePosition: =ImagePosition.Fit
+                  Width: =18
+                  X: =26
+                  Y: =13
+            - rnCNr:
+                Control: Classic/Button
+                Properties:
+                  Align: =Align.Center
+                  BorderColor: =cClear
+                  BorderThickness: =0
+                  Color: =If(ThisItem.Key = "req", cJcb, cOnJcb)
+                  DisabledBorderColor: =cLine
+                  DisabledColor: =cInk3
+                  DisabledFill: =RGBA(255,255,255,0.05)
+                  Fill: =If(ThisItem.Key = "req", cOnJcb, cJcb)
+                  FocusedBorderColor: =cJcb
+                  FocusedBorderThickness: =2
+                  Font: =fUI
+                  FontWeight: =FontWeight.Bold
+                  Height: =18
+                  HoverBorderColor: =cClear
+                  HoverColor: =cJcb
+                  HoverFill: =cJcbWash
+                  OnSelect: =Switch(ThisItem.Key, "home", Navigate(scrHome, ScreenTransition.None), "stock", Navigate(scrStock, ScreenTransition.None), "req", Navigate(scrRequests, ScreenTransition.None), "equip", Navigate(scrEquip, ScreenTransition.None), "lic", Navigate(scrLic, ScreenTransition.None), "print", Navigate(scrPrint, ScreenTransition.None), "purch", Navigate(scrPurch, ScreenTransition.None), "cost", Navigate(scrCost, ScreenTransition.None), "ledger", Navigate(scrLedger, ScreenTransition.None), "team", Navigate(scrTeam, ScreenTransition.None), "set", Navigate(scrSettings, ScreenTransition.None), "check", Navigate(scrCheck, ScreenTransition.None))
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PressedBorderColor: =cClear
+                  PressedColor: =cJcb
+                  PressedFill: =cJcbWash
+                  RadiusBottomLeft: =9
+                  RadiusBottomRight: =9
+                  RadiusTopLeft: =9
+                  RadiusTopRight: =9
+                  Size: =9
+                  Text: =Switch(ThisItem.Key, "req", If(gIsAdmin, CountRows(Filter(colReq, Status = "SUBMITTED")), CountRows(Filter(colReq, RaisedByEmail = gMe && !(Status in ["COMPLETED", "REJECTED", "CANCELLED"])))), "print", CountRows(Filter(LabPrintJobs, Lab = gLab && JobStatus = "QUEUED")), 0)
+                  Visible: =Switch(ThisItem.Key, "req", If(gIsAdmin, CountRows(Filter(colReq, Status = "SUBMITTED")), CountRows(Filter(colReq, RaisedByEmail = gMe && !(Status in ["COMPLETED", "REJECTED", "CANCELLED"])))), "print", CountRows(Filter(LabPrintJobs, Lab = gLab && JobStatus = "QUEUED")), 0) > 0
+                  Width: =28
+                  X: =186
+                  Y: =13
+      - rlANr:
+          Control: Label
+          Properties:
+            Align: =Align.Left
+            Color: =cInk3
+            Font: =fUI
+            FontWeight: =FontWeight.Bold
+            Height: =18
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =9
+            Text: ="LAB ADMIN"
+            VerticalAlign: =VerticalAlign.Middle
+            Visible: =gIsAdmin || gIsMgr
+            Width: =180
+            X: =24
+            Y: =172 + CountRows(rnNrGal.AllItems) * 44 + 14
+      - raNrGal:
+          Control: Gallery
+          Variant: BrowseLayout_Vertical_OneTextVariant_ver5.0
+          Properties:
+            BorderColor: =cLine
+            BorderThickness: =0
+            Fill: =RGBA(0,0,0,0)
+            Height: =CountRows(nfNavAdmin) * 44
+            Items: =nfNavAdmin
+            ShowScrollbar: =false
+            TemplatePadding: =0
+            TemplateSize: =44
+            Visible: =gIsAdmin || gIsMgr
+            Width: =236
+            X: =0
+            Y: =172 + CountRows(rnNrGal.AllItems) * 44 + 14 + 22
+          Children:
+            - raBNr:
+                Control: Classic/Button
+                Properties:
+                  Align: =Align.Left
+                  BorderColor: =cClear
+                  BorderThickness: =0
+                  Color: =If(ThisItem.Key = "req", cOnJcb, cInk2)
+                  DisabledBorderColor: =cLine
+                  DisabledColor: =cInk3
+                  DisabledFill: =RGBA(255,255,255,0.05)
+                  Fill: =If(ThisItem.Key = "req", cJcb, cClear)
+                  FocusedBorderColor: =cJcb
+                  FocusedBorderThickness: =2
+                  Font: =fUI
+                  FontWeight: =If(ThisItem.Key = "req", FontWeight.Bold, FontWeight.Semibold)
+                  Height: =36
+                  HoverBorderColor: =cClear
+                  HoverColor: =If(ThisItem.Key = "req", cOnJcb, cInk)
+                  HoverFill: =If(ThisItem.Key = "req", cJcb, cJcbWash)
+                  OnSelect: =Switch(ThisItem.Key, "home", Navigate(scrHome, ScreenTransition.None), "stock", Navigate(scrStock, ScreenTransition.None), "req", Navigate(scrRequests, ScreenTransition.None), "equip", Navigate(scrEquip, ScreenTransition.None), "lic", Navigate(scrLic, ScreenTransition.None), "print", Navigate(scrPrint, ScreenTransition.None), "purch", Navigate(scrPurch, ScreenTransition.None), "cost", Navigate(scrCost, ScreenTransition.None), "ledger", Navigate(scrLedger, ScreenTransition.None), "team", Navigate(scrTeam, ScreenTransition.None), "set", Navigate(scrSettings, ScreenTransition.None), "check", Navigate(scrCheck, ScreenTransition.None))
+                  PaddingLeft: =44
+                  PaddingRight: =8
+                  PressedBorderColor: =cClear
+                  PressedColor: =cJcb
+                  PressedFill: =cJcbWash
+                  RadiusBottomLeft: =8
+                  RadiusBottomRight: =8
+                  RadiusTopLeft: =8
+                  RadiusTopRight: =8
+                  Size: =11
+                  Text: =ThisItem.Label
+                  Width: =212
+                  X: =12
+                  Y: =4
+            - raINr:
+                Control: Image
+                Properties:
+                  BorderColor: =RGBA(0,0,0,0)
+                  Height: =18
+                  Image: =If(ThisItem.Key = "req", ThisItem.IcoOn, ThisItem.Ico)
+                  ImagePosition: =ImagePosition.Fit
+                  Width: =18
+                  X: =26
+                  Y: =13
+      - tpBgNr:
+          Control: Rectangle
+          Properties:
+            BorderColor: =cTop
+            Fill: =cTop
+            Height: =60
+            Width: =1366
+            X: =0
+            Y: =0
+      - tpLnNr:
+          Control: Rectangle
+          Properties:
+            BorderColor: =cLine
+            Fill: =cLine
+            Height: =1
+            Width: =1366
+            X: =0
+            Y: =59
+      - tpLogoNr:
+          Control: Image
+          Properties:
+            BorderColor: =RGBA(0,0,0,0)
+            Height: =30
+            Image: =imgLogo
+            ImagePosition: =ImagePosition.Fit
+            Width: =56
+            X: =24
+            Y: =15
+      - tpAppNr:
+          Control: Label
+          Properties:
+            Align: =Align.Left
+            Color: =cInk
+            Font: =fUI
+            FontWeight: =FontWeight.Bold
+            Height: =24
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =14
+            Text: ="Lab Inventory"
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =300
+            X: =92
+            Y: =9
+      - tpOrgNr:
+          Control: Label
+          Properties:
+            Align: =Align.Left
+            Color: =cInk3
+            Font: =fUI
+            FontWeight: =FontWeight.Normal
+            Height: =18
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =10
+            Text: ="JCB Design Centre, Pune"
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =300
+            X: =92
+            Y: =31
+      - tpLabsNr:
+          Control: Classic/Button
+          Properties:
+            Align: =Align.Center
+            BorderColor: =cLine2
+            BorderThickness: =1
+            Color: =cInk
+            DisabledBorderColor: =cLine
+            DisabledColor: =cInk3
+            DisabledFill: =RGBA(255,255,255,0.05)
+            Fill: =RGBA(255,255,255,0.08)
+            FocusedBorderColor: =cJcb
+            FocusedBorderThickness: =2
+            Font: =fUI
+            FontWeight: =FontWeight.Bold
+            Height: =32
+            HoverBorderColor: =cJcb
+            HoverColor: =cJcb
+            HoverFill: =cJcbWash
+            OnSelect: =Set(gLab, ""); Navigate(scrLabs, ScreenTransition.Fade)
+            PaddingLeft: =8
+            PaddingRight: =8
+            PressedBorderColor: =cJcb
+            PressedColor: =cJcb
+            PressedFill: =cJcbWash
+            RadiusBottomLeft: =10
+            RadiusBottomRight: =10
+            RadiusTopLeft: =10
+            RadiusTopRight: =10
+            Size: =10
+            Text: ="All Labs"
+            Tooltip: ="Back to the lab picker"
+            Visible: =!IsBlank(gLab)
+            Width: =112
+            X: =996
+            Y: =14
+      - tpAvNr:
+          Control: Image
+          Properties:
+            BorderColor: =RGBA(0,0,0,0)
+            Height: =34
+            Image: =imgAvatar
+            ImagePosition: =ImagePosition.Fit
+            Width: =34
+            X: =1124
+            Y: =13
+      - tpAvTNr:
+          Control: Label
+          Properties:
+            Align: =Align.Center
+            Color: =cOnJcb
+            Font: =fUI
+            FontWeight: =FontWeight.Bold
+            Height: =34
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =11
+            Text: =gMeInit
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =34
+            X: =1124
+            Y: =13
+      - tpNmNr:
+          Control: Label
+          Properties:
+            Align: =Align.Left
+            Color: =cInk
+            Font: =fUI
+            FontWeight: =FontWeight.Bold
+            Height: =20
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =11
+            Text: =gMeName
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =186
+            X: =1168
+            Y: =10
+      - tpRlNr:
+          Control: Label
+          Properties:
+            Align: =Align.Left
+            Color: =cInk3
+            Font: =fUI
+            FontWeight: =FontWeight.Normal
+            Height: =18
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =9
+            Text: =If(IsBlank(gLab), "Signed in with Microsoft", gRole & " · " & gLabRec.LabName)
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =186
+            X: =1168
+            Y: =30

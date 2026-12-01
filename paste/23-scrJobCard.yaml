@@ -1,0 +1,720 @@
+- rootJp:
+    Control: GroupContainer
+    Variant: ManualLayout
+    Properties:
+      BorderColor: =RGBA(255, 255, 255, 1)
+      BorderThickness: =0
+      DropShadow: =DropShadow.None
+      Fill: =RGBA(255, 255, 255, 1)
+      Height: =768
+      RadiusBottomLeft: =0
+      RadiusBottomRight: =0
+      RadiusTopLeft: =0
+      RadiusTopRight: =0
+      Width: =1366
+      X: =0
+      Y: =0
+    Children:
+      - pgJp:
+          Control: Rectangle
+          Properties:
+            BorderColor: =RGBA(255, 255, 255, 1)
+            Fill: =RGBA(255, 255, 255, 1)
+            Height: =768
+            Width: =1366
+            X: =0
+            Y: =0
+      - lgJp:
+          Control: Image
+          Properties:
+            BorderColor: =RGBA(0,0,0,0)
+            Height: =45
+            Image: =imgLogo
+            ImagePosition: =ImagePosition.Fit
+            Width: =84
+            X: =60
+            Y: =36
+      - tJp:
+          Control: Label
+          Properties:
+            Align: =Align.Left
+            Color: =RGBA(20, 20, 20, 1)
+            Font: =fUI
+            FontWeight: =FontWeight.Bold
+            Height: =34
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =20
+            Text: ="Job Card"
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =600
+            X: =160
+            Y: =34
+      - sJp:
+          Control: Label
+          Properties:
+            Align: =Align.Left
+            Color: =RGBA(110, 110, 110, 1)
+            Font: =fUI
+            FontWeight: =FontWeight.Normal
+            Height: =20
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =10
+            Text: ="JCB Design Centre, Pune · " & gLabRec.LabName
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =600
+            X: =160
+            Y: =66
+      - nJp:
+          Control: Label
+          Properties:
+            Align: =Align.Right
+            Color: =RGBA(20, 20, 20, 1)
+            Font: =fUI
+            FontWeight: =FontWeight.Bold
+            Height: =24
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =12
+            Text: =gInvNo & "   ·   " & Text(LookUp(LabInvoices, Lab = gLab && Title = gInvNo).InvoiceDate, "dd-mmm-yyyy") & "   ·   " & Proper(LookUp(LabInvoices, Lab = gLab && Title = gInvNo).InvStatus)
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =606
+            X: =700
+            Y: =40
+      - k0Jp:
+          Control: Label
+          Properties:
+            Align: =Align.Left
+            Color: =RGBA(110, 110, 110, 1)
+            Font: =fUI
+            FontWeight: =FontWeight.Bold
+            Height: =16
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =8
+            Text: ="TO"
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =300
+            X: =60
+            Y: =104
+      - v0Jp:
+          Control: Label
+          Properties:
+            Align: =Align.Left
+            Color: =RGBA(20, 20, 20, 1)
+            Font: =fUI
+            FontWeight: =FontWeight.Normal
+            Height: =22
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =12
+            Text: =Coalesce(LookUp(LabInvoices, Lab = gLab && Title = gInvNo).ToName, "—")
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =300
+            X: =60
+            Y: =120
+      - k1Jp:
+          Control: Label
+          Properties:
+            Align: =Align.Left
+            Color: =RGBA(110, 110, 110, 1)
+            Font: =fUI
+            FontWeight: =FontWeight.Bold
+            Height: =16
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =8
+            Text: ="BUSINESS UNIT"
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =300
+            X: =376
+            Y: =104
+      - v1Jp:
+          Control: Label
+          Properties:
+            Align: =Align.Left
+            Color: =RGBA(20, 20, 20, 1)
+            Font: =fUI
+            FontWeight: =FontWeight.Normal
+            Height: =22
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =12
+            Text: =Coalesce(LookUp(LabInvoices, Lab = gLab && Title = gInvNo).BusinessUnit, "—")
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =300
+            X: =376
+            Y: =120
+      - k2Jp:
+          Control: Label
+          Properties:
+            Align: =Align.Left
+            Color: =RGBA(110, 110, 110, 1)
+            Font: =fUI
+            FontWeight: =FontWeight.Bold
+            Height: =16
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =8
+            Text: ="REQUEST"
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =300
+            X: =692
+            Y: =104
+      - v2Jp:
+          Control: Label
+          Properties:
+            Align: =Align.Left
+            Color: =RGBA(20, 20, 20, 1)
+            Font: =fUI
+            FontWeight: =FontWeight.Normal
+            Height: =22
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =12
+            Text: =Coalesce(LookUp(LabInvoices, Lab = gLab && Title = gInvNo).RequestNo, "—")
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =300
+            X: =692
+            Y: =120
+      - k3Jp:
+          Control: Label
+          Properties:
+            Align: =Align.Left
+            Color: =RGBA(110, 110, 110, 1)
+            Font: =fUI
+            FontWeight: =FontWeight.Bold
+            Height: =16
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =8
+            Text: ="HARNESS"
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =300
+            X: =1008
+            Y: =104
+      - v3Jp:
+          Control: Label
+          Properties:
+            Align: =Align.Left
+            Color: =RGBA(20, 20, 20, 1)
+            Font: =fUI
+            FontWeight: =FontWeight.Normal
+            Height: =22
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =12
+            Text: =Coalesce(LookUp(LabInvoices, Lab = gLab && Title = gInvNo).HarnessPartNo, "—")
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =300
+            X: =1008
+            Y: =120
+      - jdJp:
+          Control: Label
+          Properties:
+            Align: =Align.Left
+            Color: =RGBA(20, 20, 20, 1)
+            Font: =fUI
+            FontWeight: =FontWeight.Normal
+            Height: =22
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =11
+            Text: |-
+              ="Job: " & LookUp(LabInvoices, Lab = gLab && Title = gInvNo).JobDescription
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =1246
+            X: =60
+            Y: =150
+      - hlJp:
+          Control: Rectangle
+          Properties:
+            BorderColor: =RGBA(200, 200, 200, 1)
+            Fill: =RGBA(200, 200, 200, 1)
+            Height: =1
+            Width: =1246
+            X: =60
+            Y: =182
+      - h0Jp:
+          Control: Label
+          Properties:
+            Align: =Align.Left
+            Color: =RGBA(110, 110, 110, 1)
+            Font: =fUI
+            FontWeight: =FontWeight.Bold
+            Height: =22
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =8
+            Text: ="PART NUMBER"
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =220
+            X: =60
+            Y: =190
+      - h1Jp:
+          Control: Label
+          Properties:
+            Align: =Align.Left
+            Color: =RGBA(110, 110, 110, 1)
+            Font: =fUI
+            FontWeight: =FontWeight.Bold
+            Height: =22
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =8
+            Text: ="DESCRIPTION"
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =560
+            X: =290
+            Y: =190
+      - h2Jp:
+          Control: Label
+          Properties:
+            Align: =Align.Right
+            Color: =RGBA(110, 110, 110, 1)
+            Font: =fUI
+            FontWeight: =FontWeight.Bold
+            Height: =22
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =8
+            Text: ="QTY"
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =100
+            X: =860
+            Y: =190
+      - h3Jp:
+          Control: Label
+          Properties:
+            Align: =Align.Right
+            Color: =RGBA(110, 110, 110, 1)
+            Font: =fUI
+            FontWeight: =FontWeight.Bold
+            Height: =22
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =8
+            Text: ="UNIT COST"
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =150
+            X: =970
+            Y: =190
+      - h4Jp:
+          Control: Label
+          Properties:
+            Align: =Align.Right
+            Color: =RGBA(110, 110, 110, 1)
+            Font: =fUI
+            FontWeight: =FontWeight.Bold
+            Height: =22
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =8
+            Text: ="AMOUNT"
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =176
+            X: =1130
+            Y: =190
+      - lnJpGal:
+          Control: Gallery
+          Variant: BrowseLayout_Vertical_OneTextVariant_ver5.0
+          Properties:
+            BorderColor: =cLine
+            BorderThickness: =0
+            Fill: =RGBA(0,0,0,0)
+            Height: =330
+            Items: |-
+              =IfError(ForAll(Table(ParseJSON(LookUp(LabInvoices, Lab = gLab && Title = gInvNo).LinesJson)) As X, {PartNo: Text(X.Value.PartNo), Description: Text(X.Value.Description), Qty: Value(X.Value.Qty), UnitCost: Value(X.Value.UnitCost)}), Table({PartNo: "", Description: "", Qty: 0, UnitCost: 0}))
+            ShowScrollbar: =true
+            TemplatePadding: =0
+            TemplateSize: =30
+            Width: =1246
+            X: =60
+            Y: =214
+          Children:
+            - aJp:
+                Control: Label
+                Properties:
+                  Align: =Align.Left
+                  Color: =RGBA(20, 20, 20, 1)
+                  Font: =fMono
+                  FontWeight: =FontWeight.Normal
+                  Height: =30
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =10
+                  Text: =ThisItem.PartNo
+                  VerticalAlign: =VerticalAlign.Middle
+                  Width: =220
+                  X: =0
+                  Y: =0
+            - bJp:
+                Control: Label
+                Properties:
+                  Align: =Align.Left
+                  Color: =RGBA(20, 20, 20, 1)
+                  Font: =fUI
+                  FontWeight: =FontWeight.Normal
+                  Height: =30
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =10
+                  Text: =ThisItem.Description
+                  VerticalAlign: =VerticalAlign.Middle
+                  Width: =560
+                  X: =230
+                  Y: =0
+            - cJp:
+                Control: Label
+                Properties:
+                  Align: =Align.Right
+                  Color: =RGBA(20, 20, 20, 1)
+                  Font: =fUI
+                  FontWeight: =FontWeight.Normal
+                  Height: =30
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =10
+                  Text: =Text(ThisItem.Qty, "#,##0.##")
+                  VerticalAlign: =VerticalAlign.Middle
+                  Width: =100
+                  X: =800
+                  Y: =0
+            - dJp:
+                Control: Label
+                Properties:
+                  Align: =Align.Right
+                  Color: =RGBA(20, 20, 20, 1)
+                  Font: =fUI
+                  FontWeight: =FontWeight.Normal
+                  Height: =30
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =10
+                  Text: ="₹" & Text(ThisItem.UnitCost, "#,##0.00")
+                  VerticalAlign: =VerticalAlign.Middle
+                  Width: =150
+                  X: =910
+                  Y: =0
+            - eJp:
+                Control: Label
+                Properties:
+                  Align: =Align.Right
+                  Color: =RGBA(20, 20, 20, 1)
+                  Font: =fUI
+                  FontWeight: =FontWeight.Bold
+                  Height: =30
+                  PaddingBottom: =0
+                  PaddingLeft: =0
+                  PaddingRight: =0
+                  PaddingTop: =0
+                  Size: =10
+                  Text: ="₹" & Text(ThisItem.Qty * ThisItem.UnitCost, "#,##0.00")
+                  VerticalAlign: =VerticalAlign.Middle
+                  Width: =176
+                  X: =1070
+                  Y: =0
+            - fJp:
+                Control: Rectangle
+                Properties:
+                  BorderColor: =RGBA(230, 230, 230, 1)
+                  Fill: =RGBA(230, 230, 230, 1)
+                  Height: =1
+                  Width: =1246
+                  X: =0
+                  Y: =29
+      - tk0Jp:
+          Control: Label
+          Properties:
+            Align: =Align.Right
+            Color: =RGBA(20, 20, 20, 1)
+            Font: =fUI
+            FontWeight: =FontWeight.Normal
+            Height: =26
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =11
+            Text: ="Material"
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =170
+            X: =960
+            Y: =556
+      - tv0Jp:
+          Control: Label
+          Properties:
+            Align: =Align.Right
+            Color: =RGBA(20, 20, 20, 1)
+            Font: =fUI
+            FontWeight: =FontWeight.Bold
+            Height: =26
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =11
+            Text: ="₹" & Text(LookUp(LabInvoices, Lab = gLab && Title = gInvNo).MaterialCost, "#,##0.00")
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =176
+            X: =1130
+            Y: =556
+      - tk1Jp:
+          Control: Label
+          Properties:
+            Align: =Align.Right
+            Color: =RGBA(20, 20, 20, 1)
+            Font: =fUI
+            FontWeight: =FontWeight.Normal
+            Height: =26
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =11
+            Text: ="Assembly"
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =170
+            X: =960
+            Y: =584
+      - tv1Jp:
+          Control: Label
+          Properties:
+            Align: =Align.Right
+            Color: =RGBA(20, 20, 20, 1)
+            Font: =fUI
+            FontWeight: =FontWeight.Bold
+            Height: =26
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =11
+            Text: ="₹" & Text(LookUp(LabInvoices, Lab = gLab && Title = gInvNo).AssemblyCost, "#,##0.00")
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =176
+            X: =1130
+            Y: =584
+      - tk2Jp:
+          Control: Label
+          Properties:
+            Align: =Align.Right
+            Color: =RGBA(20, 20, 20, 1)
+            Font: =fUI
+            FontWeight: =FontWeight.Normal
+            Height: =26
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =11
+            Text: ="Transport"
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =170
+            X: =960
+            Y: =612
+      - tv2Jp:
+          Control: Label
+          Properties:
+            Align: =Align.Right
+            Color: =RGBA(20, 20, 20, 1)
+            Font: =fUI
+            FontWeight: =FontWeight.Bold
+            Height: =26
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =11
+            Text: ="₹" & Text(LookUp(LabInvoices, Lab = gLab && Title = gInvNo).TransportCost, "#,##0.00")
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =176
+            X: =1130
+            Y: =612
+      - tk3Jp:
+          Control: Label
+          Properties:
+            Align: =Align.Right
+            Color: =RGBA(20, 20, 20, 1)
+            Font: =fUI
+            FontWeight: =FontWeight.Bold
+            Height: =26
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =11
+            Text: ="Total"
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =170
+            X: =960
+            Y: =640
+      - tv3Jp:
+          Control: Label
+          Properties:
+            Align: =Align.Right
+            Color: =RGBA(20, 20, 20, 1)
+            Font: =fUI
+            FontWeight: =FontWeight.Bold
+            Height: =26
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =13
+            Text: ="₹" & Text(LookUp(LabInvoices, Lab = gLab && Title = gInvNo).TotalCost, "#,##0.00")
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =176
+            X: =1130
+            Y: =640
+      - sg1Jp:
+          Control: Label
+          Properties:
+            Align: =Align.Left
+            Color: =RGBA(110, 110, 110, 1)
+            Font: =fUI
+            FontWeight: =FontWeight.Normal
+            Height: =22
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =10
+            Text: |-
+              ="Prepared by: " & LookUp(LabInvoices, Lab = gLab && Title = gInvNo).CreatedBy
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =400
+            X: =60
+            Y: =690
+      - sg2Jp:
+          Control: Label
+          Properties:
+            Align: =Align.Left
+            Color: =RGBA(110, 110, 110, 1)
+            Font: =fUI
+            FontWeight: =FontWeight.Normal
+            Height: =22
+            PaddingBottom: =0
+            PaddingLeft: =0
+            PaddingRight: =0
+            PaddingTop: =0
+            Size: =10
+            Text: |-
+              ="Checked by (Finance): ______________________"
+            VerticalAlign: =VerticalAlign.Middle
+            Width: =420
+            X: =520
+            Y: =690
+      - bkJp:
+          Control: Classic/Button
+          Properties:
+            Align: =Align.Center
+            BorderColor: =RGBA(200, 200, 200, 1)
+            BorderThickness: =1
+            Color: =RGBA(20, 20, 20, 1)
+            DisabledBorderColor: =cLine
+            DisabledColor: =cInk3
+            DisabledFill: =RGBA(255,255,255,0.05)
+            Fill: =RGBA(240, 240, 240, 1)
+            FocusedBorderColor: =cJcb
+            FocusedBorderThickness: =2
+            Font: =fUI
+            FontWeight: =FontWeight.Bold
+            Height: =40
+            HoverBorderColor: =cJcb
+            HoverColor: =RGBA(20, 20, 20, 1)
+            HoverFill: =RGBA(225, 225, 225, 1)
+            OnSelect: =Navigate(scrCost, ScreenTransition.None)
+            PaddingLeft: =8
+            PaddingRight: =8
+            PressedBorderColor: =cJcb
+            PressedColor: =cJcb
+            PressedFill: =cJcbWash
+            RadiusBottomLeft: =10
+            RadiusBottomRight: =10
+            RadiusTopLeft: =10
+            RadiusTopRight: =10
+            Size: =11
+            Text: ="‹  Back"
+            Visible: =!gPrinting
+            Width: =110
+            X: =1060
+            Y: =704
+      - prJp:
+          Control: Classic/Button
+          Properties:
+            Align: =Align.Center
+            BorderColor: =cJcb
+            BorderThickness: =1
+            Color: =cOnJcb
+            DisabledBorderColor: =cLine
+            DisabledColor: =cInk3
+            DisabledFill: =RGBA(255,255,255,0.05)
+            Fill: =cJcb
+            FocusedBorderColor: =cJcb
+            FocusedBorderThickness: =2
+            Font: =fUI
+            FontWeight: =FontWeight.Bold
+            Height: =40
+            HoverBorderColor: =cOrange
+            HoverColor: =cOnJcb
+            HoverFill: =cOrange
+            OnSelect: =Set(gPrinting, true); Print(); Set(gPrinting, false)
+            PaddingLeft: =8
+            PaddingRight: =8
+            PressedBorderColor: =cOrange
+            PressedColor: =cOnJcb
+            PressedFill: =cOrange
+            RadiusBottomLeft: =10
+            RadiusBottomRight: =10
+            RadiusTopLeft: =10
+            RadiusTopRight: =10
+            Size: =11
+            Text: ="Print / PDF"
+            Visible: =!gPrinting
+            Width: =126
+            X: =1180
+            Y: =704
