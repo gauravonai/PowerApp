@@ -3,6 +3,7 @@ Everything is a classic control Studio accepts; rounded pills are disabled butto
 import re
 
 import pa
+from fx3 import OPT
 from pa import Ctl, box, lbl, rect, btn, inp, dd, date, gallery, img, q, tc, tq, MONO, UI
 
 pa.HEADER = """# ************************************************************************************************
@@ -23,6 +24,8 @@ def guard(f):
 
 
 pa.guard = guard          # btn() and icon() call pa.guard at run time
+# secondary buttons: themed fill (white on the light themes, faint glass on Night Site)
+pa.BTN_KINDS["secondary"] = ("cBtn2",) + pa.BTN_KINDS["secondary"][1:]
 HEAD = "fHead"
 W = 1082                  # content width inside the scrolling body (1130 - 2 x 24)
 SCREENS = []
@@ -64,8 +67,10 @@ def card(name, title, h, kids, right=None, visible=None, title_formula=False):
     t = title if title_formula else q(tc(title))
     base = [H(name + "Tt", t, 20, 0, 640, 50, size=14),
             rect(name + "Tl", 0, 50, "Parent.Width", 1, "cLine")]
-    return box(name, None, None, None, h, base + (right or []) + list(kids), fill="cPanel", border="cLine",
-               visible=visible, radius=12, extra={"FillPortions": 0, "LayoutMinHeight": h})
+    if OPT["strip"]:      # theme C: amber strip along the top edge of every card
+        base.insert(0, rect(name + "St", 0, 0, "Parent.Width", OPT["strip"], "cStrip"))
+    return box(name, None, None, None, h, base + (right or []) + list(kids), fill="cPanel", border="cFrame",
+               thick=OPT["frame"], visible=visible, radius=OPT["radius"], extra={"FillPortions": 0, "LayoutMinHeight": h})
 
 
 def kpis(name, specs, visible=None, h=104):
@@ -73,12 +78,14 @@ def kpis(name, specs, visible=None, h=104):
     kids = []
     for i, (ico, title, val, sub, col) in enumerate(specs):
         n = "%s%d" % (name, i)
-        kids.append(box(n, None, None, None, None, [
+        strip = [rect(n + "St", 0, 0, "Parent.Width", OPT["strip"], "cStrip")] if OPT["strip"] else []
+        kids.append(box(n, None, None, None, None, strip + [
             img(n + "I", 18, 17, 18, 18, ico),
             lbl(n + "T", q(tc(title)), 44, 12, "Parent.Width - 54", 26, size=11, color="cInk2", bold=True),
             H(n + "V", val, 18, 40, "Parent.Width - 30", 38, size=26, color=col or "cInk"),
             lbl(n + "S", sub, 18, 76, "Parent.Width - 30", 20, size=10, color="cInk3"),
-        ], fill="cPanel", border="cLine", radius=12, extra={"FillPortions": 1, "LayoutMinWidth": 150}))
+        ], fill="cPanel", border="cFrame", thick=OPT["frame"], radius=OPT["radius"],
+            extra={"FillPortions": 1, "LayoutMinWidth": 150}))
     return box(name, None, None, None, h, kids, fill="cClear", border="cClear", thick=0, auto=True,
                direction="Horizontal", gap=16, visible=visible, extra={"FillPortions": 0, "LayoutMinHeight": h})
 
@@ -92,7 +99,7 @@ class Col:
 
 def table(pfx, items, cols, x=0, y=51, w=W, h=400, row_h=52, onrow=None, empty="Nothing here yet", empty_sub="",
           header_h=34, visible=None, go_w="Parent.TemplateWidth"):
-    kids = [rect(pfx + "Hb", x, y, w, header_h, "RGBA(255, 255, 255, 0.03)"),
+    kids = [rect(pfx + "Hb", x, y, w, header_h, "cHead"),
             rect(pfx + "Hl", x, y + header_h - 1, w, 1, "cLine")]
     fixed = sum(c.w for c in cols if c.w)
     flex = max(80, w - 40 - fixed)
@@ -165,7 +172,8 @@ def drawer(K, title_formula, kids, visible, w=430, foot=None):
              btn("dwX" + K, '"✕"', w - 52, 18, 32, 32, 'Set(gPanel, "")', kind="ghost", size=13,
                  extra={"Tooltip": q("Close")}),
              rect("dwL" + K, 0, 64, w, 1, "cLine")] + kids + (foot or [])
-    base.append(box("dw" + K, 1366 - w, 60, w, 708, inner, fill="cPanel2", border="cLine", visible=visible))
+    base.append(box("dw" + K, 1366 - w, 60, w, 708, inner, fill="cPanel2", border="cFrame", thick=OPT["frame"],
+                    visible=visible))
     return base
 
 

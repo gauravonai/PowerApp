@@ -392,7 +392,7 @@ Screens:
                       Control: GroupContainer
                       Variant: ManualLayout
                       Properties:
-                        BorderColor: =cLine
+                        BorderColor: =cFrame
                         BorderThickness: =1
                         DropShadow: =DropShadow.None
                         Fill: =cPanel
@@ -434,8 +434,8 @@ Screens:
                         - eqTEqHb:
                             Control: Rectangle
                             Properties:
-                              BorderColor: =RGBA(255, 255, 255, 0.03)
-                              Fill: =RGBA(255, 255, 255, 0.03)
+                              BorderColor: =cHead
+                              Fill: =cHead
                               Height: =34
                               Width: =1082
                               X: =0
@@ -752,7 +752,7 @@ Screens:
                                     DisabledBorderColor: =cLine
                                     DisabledColor: =cInk3
                                     DisabledFill: =RGBA(255,255,255,0.05)
-                                    Fill: =RGBA(255,255,255,0.08)
+                                    Fill: =cBtn2
                                     FocusedBorderColor: =cJcb
                                     FocusedBorderThickness: =2
                                     Font: =fUI
@@ -854,7 +854,7 @@ Screens:
                       Control: GroupContainer
                       Variant: ManualLayout
                       Properties:
-                        BorderColor: =cLine
+                        BorderColor: =cFrame
                         BorderThickness: =1
                         DropShadow: =DropShadow.None
                         Fill: =cPanel
@@ -896,8 +896,8 @@ Screens:
                         - lnTEqHb:
                             Control: Rectangle
                             Properties:
-                              BorderColor: =RGBA(255, 255, 255, 0.03)
-                              Fill: =RGBA(255, 255, 255, 0.03)
+                              BorderColor: =cHead
+                              Fill: =cHead
                               Height: =34
                               Width: =1082
                               X: =0
@@ -1209,8 +1209,8 @@ Screens:
             - rlBgEq:
                 Control: Rectangle
                 Properties:
-                  BorderColor: =cRail
-                  Fill: =cRail
+                  BorderColor: =cRailBg
+                  Fill: =cRailBg
                   Height: =708
                   Width: =236
                   X: =0
@@ -1218,8 +1218,8 @@ Screens:
             - rlLnEq:
                 Control: Rectangle
                 Properties:
-                  BorderColor: =cLine
-                  Fill: =cLine
+                  BorderColor: =cRailEdge
+                  Fill: =cRailEdge
                   Height: =708
                   Width: =1
                   X: =235
@@ -1228,10 +1228,10 @@ Screens:
                 Control: GroupContainer
                 Variant: ManualLayout
                 Properties:
-                  BorderColor: =cLine
+                  BorderColor: =cRailLine
                   BorderThickness: =1
                   DropShadow: =DropShadow.None
-                  Fill: =cPanel2
+                  Fill: =cRailPanel
                   Height: =62
                   RadiusBottomLeft: =10
                   RadiusBottomRight: =10
@@ -1272,7 +1272,7 @@ Screens:
                       Control: Label
                       Properties:
                         Align: =Align.Left
-                        Color: =cInk
+                        Color: =cRailInk
                         Font: =fUI
                         FontWeight: =FontWeight.Bold
                         Height: =22
@@ -1290,7 +1290,7 @@ Screens:
                       Control: Label
                       Properties:
                         Align: =Align.Left
-                        Color: =cInk3
+                        Color: =cRailInk3
                         Font: =fUI
                         FontWeight: =FontWeight.Normal
                         Height: =22
@@ -1308,7 +1308,7 @@ Screens:
                 Control: Label
                 Properties:
                   Align: =Align.Left
-                  Color: =cInk3
+                  Color: =cRailInk3
                   Font: =fUI
                   FontWeight: =FontWeight.Bold
                   Height: =18
@@ -1344,25 +1344,25 @@ Screens:
                         Align: =Align.Left
                         BorderColor: =cClear
                         BorderThickness: =0
-                        Color: =If(ThisItem.Key = "equip", cOnJcb, cInk2)
+                        Color: =If(ThisItem.Key = "equip", cNavOnInk, cRailInk2)
                         DisabledBorderColor: =cLine
                         DisabledColor: =cInk3
                         DisabledFill: =RGBA(255,255,255,0.05)
-                        Fill: =If(ThisItem.Key = "equip", cJcb, cClear)
+                        Fill: =If(ThisItem.Key = "equip", cNavOn, cClear)
                         FocusedBorderColor: =cJcb
                         FocusedBorderThickness: =2
                         Font: =fUI
                         FontWeight: =If(ThisItem.Key = "equip", FontWeight.Bold, FontWeight.Semibold)
                         Height: =36
                         HoverBorderColor: =cClear
-                        HoverColor: =If(ThisItem.Key = "equip", cOnJcb, cInk)
-                        HoverFill: =If(ThisItem.Key = "equip", cJcb, cJcbWash)
+                        HoverColor: =If(ThisItem.Key = "equip", cNavOnInk, cRailInk)
+                        HoverFill: =If(ThisItem.Key = "equip", cNavOn, cNavHover)
                         OnSelect: =Switch(ThisItem.Key, "home", Navigate(scrHome, ScreenTransition.None), "stock", Navigate(scrStock, ScreenTransition.None), "req", Navigate(scrRequests, ScreenTransition.None), "equip", Navigate(scrEquip, ScreenTransition.None), "lic", Navigate(scrLic, ScreenTransition.None), "print", Navigate(scrPrint, ScreenTransition.None), "purch", Navigate(scrPurch, ScreenTransition.None), "cost", Navigate(scrCost, ScreenTransition.None), "ledger", Navigate(scrLedger, ScreenTransition.None), "team", Navigate(scrTeam, ScreenTransition.None), "set", Navigate(scrSettings, ScreenTransition.None), "check", Navigate(scrCheck, ScreenTransition.None))
                         PaddingLeft: =44
                         PaddingRight: =8
                         PressedBorderColor: =cClear
-                        PressedColor: =cJcb
-                        PressedFill: =cJcbWash
+                        PressedColor: =If(ThisItem.Key = "equip", cNavOnInk, cRailInk)
+                        PressedFill: =If(ThisItem.Key = "equip", cNavOn, cNavHover)
                         RadiusBottomLeft: =8
                         RadiusBottomRight: =8
                         RadiusTopLeft: =8
@@ -1388,11 +1388,11 @@ Screens:
                         Align: =Align.Center
                         BorderColor: =cClear
                         BorderThickness: =0
-                        Color: =If(ThisItem.Key = "equip", cJcb, cOnJcb)
+                        Color: =If(ThisItem.Key = "equip", cNavOnChipInk, cOnJcb)
                         DisabledBorderColor: =cLine
                         DisabledColor: =cInk3
                         DisabledFill: =RGBA(255,255,255,0.05)
-                        Fill: =If(ThisItem.Key = "equip", cOnJcb, cJcb)
+                        Fill: =If(ThisItem.Key = "equip", cNavOnChip, cJcb)
                         FocusedBorderColor: =cJcb
                         FocusedBorderThickness: =2
                         Font: =fUI
@@ -1421,7 +1421,7 @@ Screens:
                 Control: Label
                 Properties:
                   Align: =Align.Left
-                  Color: =cInk3
+                  Color: =cRailInk3
                   Font: =fUI
                   FontWeight: =FontWeight.Bold
                   Height: =18
@@ -1459,25 +1459,25 @@ Screens:
                         Align: =Align.Left
                         BorderColor: =cClear
                         BorderThickness: =0
-                        Color: =If(ThisItem.Key = "equip", cOnJcb, cInk2)
+                        Color: =If(ThisItem.Key = "equip", cNavOnInk, cRailInk2)
                         DisabledBorderColor: =cLine
                         DisabledColor: =cInk3
                         DisabledFill: =RGBA(255,255,255,0.05)
-                        Fill: =If(ThisItem.Key = "equip", cJcb, cClear)
+                        Fill: =If(ThisItem.Key = "equip", cNavOn, cClear)
                         FocusedBorderColor: =cJcb
                         FocusedBorderThickness: =2
                         Font: =fUI
                         FontWeight: =If(ThisItem.Key = "equip", FontWeight.Bold, FontWeight.Semibold)
                         Height: =36
                         HoverBorderColor: =cClear
-                        HoverColor: =If(ThisItem.Key = "equip", cOnJcb, cInk)
-                        HoverFill: =If(ThisItem.Key = "equip", cJcb, cJcbWash)
+                        HoverColor: =If(ThisItem.Key = "equip", cNavOnInk, cRailInk)
+                        HoverFill: =If(ThisItem.Key = "equip", cNavOn, cNavHover)
                         OnSelect: =Switch(ThisItem.Key, "home", Navigate(scrHome, ScreenTransition.None), "stock", Navigate(scrStock, ScreenTransition.None), "req", Navigate(scrRequests, ScreenTransition.None), "equip", Navigate(scrEquip, ScreenTransition.None), "lic", Navigate(scrLic, ScreenTransition.None), "print", Navigate(scrPrint, ScreenTransition.None), "purch", Navigate(scrPurch, ScreenTransition.None), "cost", Navigate(scrCost, ScreenTransition.None), "ledger", Navigate(scrLedger, ScreenTransition.None), "team", Navigate(scrTeam, ScreenTransition.None), "set", Navigate(scrSettings, ScreenTransition.None), "check", Navigate(scrCheck, ScreenTransition.None))
                         PaddingLeft: =44
                         PaddingRight: =8
                         PressedBorderColor: =cClear
-                        PressedColor: =cJcb
-                        PressedFill: =cJcbWash
+                        PressedColor: =If(ThisItem.Key = "equip", cNavOnInk, cRailInk)
+                        PressedFill: =If(ThisItem.Key = "equip", cNavOn, cNavHover)
                         RadiusBottomLeft: =8
                         RadiusBottomRight: =8
                         RadiusTopLeft: =8
@@ -1500,8 +1500,8 @@ Screens:
             - tpBgEq:
                 Control: Rectangle
                 Properties:
-                  BorderColor: =cTop
-                  Fill: =cTop
+                  BorderColor: =cTopBg
+                  Fill: =cTopBg
                   Height: =60
                   Width: =1366
                   X: =0
@@ -1509,8 +1509,8 @@ Screens:
             - tpLnEq:
                 Control: Rectangle
                 Properties:
-                  BorderColor: =cLine
-                  Fill: =cLine
+                  BorderColor: =cTopEdge
+                  Fill: =cTopEdge
                   Height: =1
                   Width: =1366
                   X: =0
@@ -1529,7 +1529,7 @@ Screens:
                 Control: Label
                 Properties:
                   Align: =Align.Left
-                  Color: =cInk
+                  Color: =cTopInk
                   Font: =fUI
                   FontWeight: =FontWeight.Bold
                   Height: =24
@@ -1547,7 +1547,7 @@ Screens:
                 Control: Label
                 Properties:
                   Align: =Align.Left
-                  Color: =cInk3
+                  Color: =cTopInk3
                   Font: =fUI
                   FontWeight: =FontWeight.Normal
                   Height: =18
@@ -1565,13 +1565,13 @@ Screens:
                 Control: Classic/Button
                 Properties:
                   Align: =Align.Center
-                  BorderColor: =cLine2
+                  BorderColor: =cTopBtnLine
                   BorderThickness: =1
-                  Color: =cInk
+                  Color: =cTopBtnInk
                   DisabledBorderColor: =cLine
                   DisabledColor: =cInk3
                   DisabledFill: =RGBA(255,255,255,0.05)
-                  Fill: =RGBA(255,255,255,0.08)
+                  Fill: =cTopBtn
                   FocusedBorderColor: =cJcb
                   FocusedBorderThickness: =2
                   Font: =fUI
@@ -1629,7 +1629,7 @@ Screens:
                 Control: Label
                 Properties:
                   Align: =Align.Left
-                  Color: =cInk
+                  Color: =cTopInk
                   Font: =fUI
                   FontWeight: =FontWeight.Bold
                   Height: =20
@@ -1647,7 +1647,7 @@ Screens:
                 Control: Label
                 Properties:
                   Align: =Align.Left
-                  Color: =cInk3
+                  Color: =cTopInk3
                   Font: =fUI
                   FontWeight: =FontWeight.Normal
                   Height: =18
@@ -1701,7 +1701,7 @@ Screens:
                 Control: GroupContainer
                 Variant: ManualLayout
                 Properties:
-                  BorderColor: =cLine
+                  BorderColor: =cFrame
                   BorderThickness: =1
                   DropShadow: =DropShadow.None
                   Fill: =cPanel2
@@ -2188,7 +2188,7 @@ Screens:
                         DisabledBorderColor: =cLine
                         DisabledColor: =cInk3
                         DisabledFill: =RGBA(255,255,255,0.05)
-                        Fill: =RGBA(255,255,255,0.08)
+                        Fill: =cBtn2
                         FocusedBorderColor: =cJcb
                         FocusedBorderThickness: =2
                         Font: =fUI
@@ -2288,7 +2288,7 @@ Screens:
                 Control: GroupContainer
                 Variant: ManualLayout
                 Properties:
-                  BorderColor: =cLine
+                  BorderColor: =cFrame
                   BorderThickness: =1
                   DropShadow: =DropShadow.None
                   Fill: =cPanel2
@@ -2493,7 +2493,7 @@ Screens:
                         DisabledBorderColor: =cLine
                         DisabledColor: =cInk3
                         DisabledFill: =RGBA(255,255,255,0.05)
-                        Fill: =RGBA(255,255,255,0.08)
+                        Fill: =cBtn2
                         FocusedBorderColor: =cJcb
                         FocusedBorderThickness: =2
                         Font: =fUI
@@ -2593,7 +2593,7 @@ Screens:
                 Control: GroupContainer
                 Variant: ManualLayout
                 Properties:
-                  BorderColor: =cLine
+                  BorderColor: =cFrame
                   BorderThickness: =1
                   DropShadow: =DropShadow.None
                   Fill: =cPanel2
@@ -2812,7 +2812,7 @@ Screens:
                         DisabledBorderColor: =cLine
                         DisabledColor: =cInk3
                         DisabledFill: =RGBA(255,255,255,0.05)
-                        Fill: =RGBA(255,255,255,0.08)
+                        Fill: =cBtn2
                         FocusedBorderColor: =cJcb
                         FocusedBorderThickness: =2
                         Font: =fUI
@@ -2912,7 +2912,7 @@ Screens:
                 Control: GroupContainer
                 Variant: ManualLayout
                 Properties:
-                  BorderColor: =cLine
+                  BorderColor: =cFrame
                   BorderThickness: =1
                   DropShadow: =DropShadow.None
                   Fill: =cPanel2
@@ -3451,7 +3451,7 @@ Screens:
                         DisabledBorderColor: =cLine
                         DisabledColor: =cInk3
                         DisabledFill: =RGBA(255,255,255,0.05)
-                        Fill: =RGBA(255,255,255,0.08)
+                        Fill: =cBtn2
                         FocusedBorderColor: =cJcb
                         FocusedBorderThickness: =2
                         Font: =fUI

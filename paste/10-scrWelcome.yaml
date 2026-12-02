@@ -39,7 +39,7 @@
           Control: Label
           Properties:
             Align: =Align.Center
-            Color: =cInk
+            Color: =cTopInk
             Font: =fHead
             FontWeight: =FontWeight.Normal
             Height: =52
@@ -57,7 +57,7 @@
           Control: Label
           Properties:
             Align: =Align.Center
-            Color: =cInk2
+            Color: =RGBA(194, 197, 204, 1)
             Font: =fUI
             FontWeight: =FontWeight.Normal
             Height: =24
@@ -75,7 +75,7 @@
           Control: GroupContainer
           Variant: ManualLayout
           Properties:
-            BorderColor: =cLine
+            BorderColor: =RGBA(255, 255, 255, 0.10)
             BorderThickness: =1
             DropShadow: =DropShadow.None
             Fill: =RGBA(24, 25, 28, 0.92)
@@ -120,7 +120,7 @@
                 Control: Label
                 Properties:
                   Align: =Align.Left
-                  Color: =cInk
+                  Color: =cTopInk
                   Font: =fUI
                   FontWeight: =FontWeight.Bold
                   Height: =22
@@ -138,7 +138,7 @@
                 Control: Label
                 Properties:
                   Align: =Align.Left
-                  Color: =cInk3
+                  Color: =cTopInk3
                   Font: =fUI
                   FontWeight: =FontWeight.Normal
                   Height: =18
@@ -218,7 +218,7 @@
           Control: Label
           Properties:
             Align: =Align.Center
-            Color: =cInk3
+            Color: =cTopInk3
             Font: =fUI
             FontWeight: =FontWeight.Normal
             Height: =22

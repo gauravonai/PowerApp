@@ -18,7 +18,7 @@ ORG = "JCB Design Centre, Pune"
 APP_VERSION = "3.0 · 01-Dec-2026"
 
 # Night Site palette (look C): graphite surfaces, JCB yellow accents, light inputs with dark text (v2 rule)
-PALETTE = {
+NIGHT = {
     "cBg": (15, 16, 18, 1), "cTop": (15, 16, 18, 0.94), "cRail": (20, 21, 24, 0.97), "cPanel": (24, 25, 28, 0.96),
     "cPanel2": (31, 32, 36, 1), "cSunk": (12, 13, 15, 0.70), "cLine": (255, 255, 255, 0.08),
     "cLine2": (255, 255, 255, 0.16), "cInk": (243, 243, 243, 1), "cInk2": (194, 197, 204, 1),
@@ -29,26 +29,75 @@ PALETTE = {
     "cInputInk": (21, 23, 28, 1), "cInputLine": (201, 205, 212, 1), "cScrim": (0, 0, 0, 0.55),
     "cOkWash": (60, 196, 124, 0.13), "cStopWash": (255, 107, 107, 0.12), "cWarnWash": (240, 163, 58, 0.14),
     "cSteelWash": (122, 167, 255, 0.13), "cGreyWash": (255, 255, 255, 0.07),
+    # surfaces that can differ from the main area (top bar, left rail, cards): same as above in Night Site
+    "cHead": (255, 255, 255, 0.03), "cBtn2": (255, 255, 255, 0.08), "cJcbText": (252, 176, 38, 1),
+    "cFrame": (255, 255, 255, 0.08), "cStrip": (0, 0, 0, 0),
+    "cTopBg": (15, 16, 18, 0.94), "cTopInk": (243, 243, 243, 1), "cTopInk3": (138, 143, 152, 1),
+    "cTopEdge": (255, 255, 255, 0.08), "cTopBtn": (255, 255, 255, 0.08), "cTopBtnInk": (243, 243, 243, 1),
+    "cTopBtnLine": (255, 255, 255, 0.16),
+    "cRailBg": (20, 21, 24, 0.97), "cRailInk": (243, 243, 243, 1), "cRailInk2": (194, 197, 204, 1),
+    "cRailInk3": (138, 143, 152, 1), "cRailPanel": (31, 32, 36, 1), "cRailLine": (255, 255, 255, 0.08),
+    "cRailEdge": (255, 255, 255, 0.08), "cNavOn": (252, 176, 38, 1), "cNavOnInk": (17, 18, 20, 1),
+    "cNavHover": (252, 176, 38, 0.14), "cNavOnChip": (17, 18, 20, 1), "cNavOnChipInk": (252, 176, 38, 1),
 }
+
+# White work area, black chrome, amber accents (Dec 2026 request: "only black and amber border and white main area")
+_BLACK = (17, 18, 20, 1)
+LIGHT = dict(NIGHT, **{
+    "cBg": (255, 255, 255, 1), "cTop": _BLACK, "cRail": _BLACK, "cPanel": (255, 255, 255, 1), "cPanel2": (250, 250, 248, 1),
+    "cSunk": (243, 243, 241, 1), "cLine": (17, 18, 20, 0.09), "cLine2": (17, 18, 20, 0.20), "cInk": (20, 21, 24, 1),
+    "cInk2": (66, 70, 78, 1), "cInk3": (112, 117, 126, 1), "cJcbWash": (252, 176, 38, 0.18),
+    "cRowHover": (252, 176, 38, 0.09), "cOk": (21, 128, 61, 1), "cWarn": (178, 98, 0, 1), "cStop": (200, 38, 38, 1),
+    "cSteel": (37, 99, 235, 1), "cInput": (255, 255, 255, 1), "cInputHover": (255, 249, 235, 1),
+    "cInputLine": (186, 190, 198, 1), "cScrim": (17, 18, 20, 0.40), "cOkWash": (21, 128, 61, 0.10),
+    "cStopWash": (200, 38, 38, 0.09), "cWarnWash": (240, 163, 58, 0.16), "cSteelWash": (37, 99, 235, 0.09),
+    "cGreyWash": (17, 18, 20, 0.06), "cHead": (17, 18, 20, 0.035), "cBtn2": (255, 255, 255, 1),
+    "cJcbText": (150, 92, 0, 1), "cFrame": (17, 18, 20, 0.10),
+    "cTopBg": _BLACK, "cTopEdge": (255, 255, 255, 0.10), "cTopBtn": (31, 32, 36, 1), "cRailBg": _BLACK,
+    "cRailEdge": (255, 255, 255, 0.10),
+})
+_AMBER = (252, 176, 38, 1)
+THEMES = {
+    "night": {"palette": NIGHT, "canvas": "wm-c-canvas.jpg", "ghost": "ghost-tile.png", "nav_on_icon": "Dark",
+              "edge_top": 1, "edge_rail": 1, "frame": 1, "radius": 12, "strip": 0, "label": "Night Site"},
+    # A: black top bar + black rail, thick amber edges where the black meets the white page, grey-framed white cards
+    "a": {"palette": dict(LIGHT, cTopEdge=_AMBER, cRailEdge=_AMBER), "canvas": None, "ghost": "ghost-light.png",
+          "nav_on_icon": "Dark", "edge_top": 3, "edge_rail": 3, "frame": 1, "radius": 10, "strip": 0,
+          "label": "A · Black Frame"},
+    # B: black chrome, light grey page, every card / tile / KPI outlined in amber
+    "b": {"palette": dict(LIGHT, cBg=(245, 245, 243, 1), cFrame=_AMBER, cHead=(252, 176, 38, 0.07)), "canvas": None,
+          "ghost": "ghost-light.png", "nav_on_icon": "Dark", "edge_top": 1, "edge_rail": 1, "frame": 2, "radius": 10,
+          "strip": 0, "label": "B · Amber Outline"},
+    # C: black top bar only, white rail (active = black pill, amber text), cards with an amber top strip, faint backhoe
+    "c": {"palette": dict(LIGHT, cTopEdge=_AMBER, cRailBg=(255, 255, 255, 0.97), cRailInk=(20, 21, 24, 1),
+                          cRailInk2=(66, 70, 78, 1), cRailInk3=(112, 117, 126, 1), cRailPanel=(250, 250, 248, 1),
+                          cRailLine=(17, 18, 20, 0.10), cRailEdge=(17, 18, 20, 0.10), cNavOn=_BLACK, cNavOnInk=_AMBER,
+                          cNavHover=(252, 176, 38, 0.18), cNavOnChip=_AMBER, cNavOnChipInk=_BLACK, cStrip=_AMBER),
+          "canvas": "wm-light-soft.jpg", "ghost": "ghost-light.png", "nav_on_icon": "", "edge_top": 3, "edge_rail": 1,
+          "frame": 1, "radius": 6, "strip": 3, "label": "C · Black Bar, White Rail"},
+}
+THEME = os.environ.get("LI_THEME", "night")
+OPT = THEMES[THEME]
+PALETTE = OPT["palette"]
 
 PILL = [  # code, colour, wash, display
     ("IN STOCK", "cOk", "In Stock"), ("LOW STOCK", "cWarn", "Low Stock"), ("OUT OF STOCK", "cStop", "Out of Stock"),
     ("AVAILABLE", "cOk", "Available"), ("SHORTAGE", "cWarn", "Shortage"), ("NEW PART", "cSteel", "New Part"),
-    ("SUBMITTED", "cSteel", "Submitted"), ("APPROVED", "cJcb", "Approved"), ("RESERVED", "cJcb", "Reserved"),
+    ("SUBMITTED", "cSteel", "Submitted"), ("APPROVED", "cJcbText", "Approved"), ("RESERVED", "cJcbText", "Reserved"),
     ("PART ISSUED", "cWarn", "Part Issued"), ("ISSUED", "cOk", "Issued"), ("COMPLETED", "cInk2", "Completed"),
     ("REJECTED", "cStop", "Rejected"), ("CANCELLED", "cInk3", "Cancelled"), ("REQUIRED", "cStop", "Required"),
-    ("PR RAISED", "cSteel", "PR Raised"), ("PO RAISED", "cJcb", "PO Raised"), ("DELIVERED", "cOk", "Delivered"),
+    ("PR RAISED", "cSteel", "PR Raised"), ("PO RAISED", "cJcbText", "PO Raised"), ("DELIVERED", "cOk", "Delivered"),
     ("RECEIVED", "cInk2", "Received"), ("RECEIPT", "cOk", "Receipt"), ("RETURN", "cOk", "Return"),
     ("ADJUST+", "cSteel", "Adjust +"), ("ADJUST-", "cWarn", "Adjust −"), ("SCRAP", "cStop", "Scrap"),
     ("OVERDUE", "cStop", "Overdue"), ("CAL DUE", "cWarn", "Calibration Due"), ("REPAIR", "cWarn", "In Repair"),
     ("QUEUED", "cInk2", "Queued"), ("PRINTING", "cSteel", "Printing"), ("DONE", "cOk", "Done · Collect"),
     ("COLLECTED", "cInk3", "Collected"), ("EXPIRED", "cStop", "Expired"), ("EXPIRING", "cWarn", "Expiring Soon"),
     ("ACTIVE", "cOk", "Active"), ("DRAFT", "cInk2", "Draft"), ("OUT", "cSteel", "Out"),
-    ("LAB LEAD", "cJcb", "Lab Lead"), ("LAB ADMIN", "cJcb", "Lab Admin"), ("MANAGER", "cSteel", "Manager"),
+    ("LAB LEAD", "cJcbText", "Lab Lead"), ("LAB ADMIN", "cJcbText", "Lab Admin"), ("MANAGER", "cSteel", "Manager"),
     ("MEMBER", "cInk2", "Member"), ("OK", "cOk", "OK"), ("CHECK", "cWarn", "Check"), ("MISSING", "cStop", "Missing"),
     ("MATERIAL", "cInk2", "Material"), ("SERVICE", "cInk2", "Service"),
 ]
-WASH = {"cOk": "cOkWash", "cWarn": "cWarnWash", "cStop": "cStopWash", "cSteel": "cSteelWash", "cJcb": "cJcbWash",
+WASH = {"cJcbText": "cJcbWash", "cOk": "cOkWash", "cWarn": "cWarnWash", "cStop": "cStopWash", "cSteel": "cSteelWash", "cJcb": "cJcbWash",
         "cInk2": "cGreyWash", "cInk3": "cGreyWash"}
 
 # navigation: module (must be in Labs.Modules, CORE = always), key, label, icon, admin-only
@@ -106,9 +155,9 @@ def formulas():
             'fMono = "Consolas, \'Courier New\', monospace";',
             "", "// ---------- Images (backhoe watermark from the lab photo, JCB badge, icons) ----------",
             "imgWelcome = %s;" % FQ(jpg_uri("wm-c-welcome.jpg")),
-            "imgCanvas = %s;" % FQ(jpg_uri("wm-c-canvas.jpg")),
+            "imgCanvas = %s;" % FQ(jpg_uri(OPT["canvas"] or "wm-c-canvas.jpg")),
             "imgLogo = %s;" % FQ(svg_uri(LOGO)),
-            "imgGhost = %s;" % FQ("data:image/png;base64," + base64.b64encode(open(os.path.join(IMG, "ghost-tile.png"), "rb").read()).decode()),
+            "imgGhost = %s;" % FQ("data:image/png;base64," + base64.b64encode(open(os.path.join(IMG, OPT["ghost"]), "rb").read()).decode()),
             "imgAvatar = %s;" % FQ(svg_uri("<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><circle cx='40' cy='40' r='40' fill='#FCB026'/></svg>")),
             "imgDot = %s;" % FQ(svg_uri("<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20'><circle cx='10' cy='10' r='6' fill='#3CC47C'/></svg>"))]
     icons = sorted({i for _, _, _, i, _ in NAV} | {i for _, _, i in ADMIN_NAV} |
@@ -127,13 +176,13 @@ def formulas():
     rows = []
     for i, (mod, key, label, ico, adm) in enumerate(NAV):
         k = "ico" + "".join(p.title() for p in ico.split("-"))
-        rows.append('{Seq: %d, Module: "%s", Key: "%s", Label: "%s", Ico: %s, IcoOn: %sDark, Admin: %s}'
-                    % (i, mod, key, label, k, k, "true" if adm else "false"))
+        rows.append('{Seq: %d, Module: "%s", Key: "%s", Label: "%s", Ico: %s, IcoOn: %s%s, Admin: %s}'
+                    % (i, mod, key, label, k, k, OPT["nav_on_icon"], "true" if adm else "false"))
     out.append("nfNav = Table(\n    " + ",\n    ".join(rows) + ");")
     rows = []
     for i, (key, label, ico) in enumerate(ADMIN_NAV):
         k = "ico" + "".join(p.title() for p in ico.split("-"))
-        rows.append('{Seq: %d, Key: "%s", Label: "%s", Ico: %s, IcoOn: %sDark}' % (i, key, label, k, k))
+        rows.append('{Seq: %d, Key: "%s", Label: "%s", Ico: %s, IcoOn: %s%s}' % (i, key, label, k, k, OPT["nav_on_icon"]))
     out.append("nfNavAdmin = Table(\n    " + ",\n    ".join(rows) + ");")
     out.append("nfLabIcon = Table(" + ", ".join('{K: "%s", I: ico%s, D: ico%sDark}' % (k, k.title(), k.title())
                                                 for k in ("cable", "cpu", "printer", "box", "wrench", "layers")) + ");")

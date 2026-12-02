@@ -7,6 +7,7 @@ every stock change; request numbers come from the highest Title of the lab (text
 from pa import Ctl, box, lbl, rect, btn, inp, dd, date, gallery, img, q, tc, MONO, UI, TIMER
 from ui3 import (H, pill, tag, sec, head, card, kpis, Col, table, field, chips, drawer, money, money2, money_short,
                  num, fdate, noon, SCREENS, W)
+from fx3 import OPT
 from fx3 import (INIT, STATE, LOAD_ITEMS, enter_lab, role_expr, APP_NAME, ORG, NAV_SCREEN)
 
 ADMIN, LEAD, MGR = "gIsAdmin", "gIsLead", "gIsMgr"
@@ -64,18 +65,19 @@ def hist(req, action):
 def topbar(K):
     on_lab = "!IsBlank(gLab)"
     return [
-        rect("tpBg" + K, 0, 0, 1366, 60, "cTop"),
-        rect("tpLn" + K, 0, 59, 1366, 1, "cLine"),
+        rect("tpBg" + K, 0, 0, 1366, 60, "cTopBg"),
+        rect("tpLn" + K, 0, 60 - OPT["edge_top"], 1366, OPT["edge_top"], "cTopEdge"),
         img("tpLogo" + K, 24, 15, 56, 30, "imgLogo"),
-        lbl("tpApp" + K, q(APP_NAME), 92, 9, 300, 24, size=14, bold=True, color="cInk"),
-        lbl("tpOrg" + K, q(ORG), 92, 31, 300, 18, size=10, color="cInk3"),
+        lbl("tpApp" + K, q(APP_NAME), 92, 9, 300, 24, size=14, bold=True, color="cTopInk"),
+        lbl("tpOrg" + K, q(ORG), 92, 31, 300, 18, size=10, color="cTopInk3"),
         btn("tpLabs" + K, '"All Labs"', 996, 14, 112, 32, 'Set(gLab, ""); Navigate(scrLabs, ScreenTransition.Fade)',
-            kind="secondary", size=10, visible=on_lab, extra={"Tooltip": q("Back to the lab picker")}),
+            kind="secondary", size=10, visible=on_lab, extra={"Tooltip": q("Back to the lab picker"), "Fill": "cTopBtn",
+                                                              "Color": "cTopBtnInk", "BorderColor": "cTopBtnLine"}),
         img("tpAv" + K, 1124, 13, 34, 34, "imgAvatar"),
         lbl("tpAvT" + K, "gMeInit", 1124, 13, 34, 34, size=11, bold=True, color="cOnJcb", align="Center"),
-        lbl("tpNm" + K, "gMeName", 1168, 10, 186, 20, size=11, bold=True, color="cInk"),
+        lbl("tpNm" + K, "gMeName", 1168, 10, 186, 20, size=11, bold=True, color="cTopInk"),
         lbl("tpRl" + K, 'If(IsBlank(gLab), "Signed in with Microsoft", gRole & " · " & gLabRec.LabName)', 1168, 30, 186, 18,
-            size=9, color="cInk3"),
+            size=9, color="cTopInk3"),
     ]
 
 
@@ -86,46 +88,52 @@ def rail(K, key):
            'JobStatus = "QUEUED")), 0)' % OPEN_REQ)
     row = [
         btn("rnB" + K, "ThisItem.Label", 12, 4, 212, 36, nav_to("ThisItem.Key"), kind="ghost", size=11, align="Left",
-            radius=8, extra={"PaddingLeft": 44, "Fill": "If(%s, cJcb, cClear)" % act, "Color": "If(%s, cOnJcb, cInk2)" % act,
-                             "HoverFill": "If(%s, cJcb, cJcbWash)" % act, "HoverColor": "If(%s, cOnJcb, cInk)" % act,
+            radius=8, extra={"PaddingLeft": 44, "Fill": "If(%s, cNavOn, cClear)" % act, "Color": "If(%s, cNavOnInk, cRailInk2)" % act,
+                             "HoverFill": "If(%s, cNavOn, cNavHover)" % act, "HoverColor": "If(%s, cNavOnInk, cRailInk)" % act,
+                             "PressedFill": "If(%s, cNavOn, cNavHover)" % act, "PressedColor": "If(%s, cNavOnInk, cRailInk)" % act,
                              "FontWeight": "If(%s, FontWeight.Bold, FontWeight.Semibold)" % act}),
         img("rnI" + K, 26, 13, 18, 18, "If(%s, ThisItem.IcoOn, ThisItem.Ico)" % act),
         btn("rnC" + K, cnt, 186, 13, 28, 18, nav_to("ThisItem.Key"), kind="ghost", size=9, radius=9,
-            visible="%s > 0" % cnt, extra={"Fill": "If(%s, cOnJcb, cJcb)" % act, "Color": "If(%s, cJcb, cOnJcb)" % act,
+            visible="%s > 0" % cnt, extra={"Fill": "If(%s, cNavOnChip, cJcb)" % act, "Color": "If(%s, cNavOnChipInk, cOnJcb)" % act,
                                           "PaddingLeft": 0, "PaddingRight": 0}),
     ]
     arow = [
         btn("raB" + K, "ThisItem.Label", 12, 4, 212, 36, nav_to("ThisItem.Key"), kind="ghost", size=11, align="Left",
-            radius=8, extra={"PaddingLeft": 44, "Fill": "If(%s, cJcb, cClear)" % act, "Color": "If(%s, cOnJcb, cInk2)" % act,
-                             "HoverFill": "If(%s, cJcb, cJcbWash)" % act, "HoverColor": "If(%s, cOnJcb, cInk)" % act,
+            radius=8, extra={"PaddingLeft": 44, "Fill": "If(%s, cNavOn, cClear)" % act, "Color": "If(%s, cNavOnInk, cRailInk2)" % act,
+                             "HoverFill": "If(%s, cNavOn, cNavHover)" % act, "HoverColor": "If(%s, cNavOnInk, cRailInk)" % act,
+                             "PressedFill": "If(%s, cNavOn, cNavHover)" % act, "PressedColor": "If(%s, cNavOnInk, cRailInk)" % act,
                              "FontWeight": "If(%s, FontWeight.Bold, FontWeight.Semibold)" % act}),
         img("raI" + K, 26, 13, 18, 18, "If(%s, ThisItem.IcoOn, ThisItem.Ico)" % act),
     ]
     navitems = 'Filter(nfNav, (Module = "CORE" || Module in %s) && (!Admin || gIsAdmin || gIsMgr))' % MODS
     ay = "172 + CountRows(rn%sGal.AllItems) * 44 + 14" % K
     return [
-        rect("rlBg" + K, 0, 60, 236, 708, "cRail"),
-        rect("rlLn" + K, 235, 60, 1, 708, "cLine"),
+        rect("rlBg" + K, 0, 60, 236, 708, "cRailBg"),
+        rect("rlLn" + K, 236 - OPT["edge_rail"], 60, OPT["edge_rail"], 708, "cRailEdge"),
         box("rlLab" + K, 12, 76, 212, 62, [
             box("rlLabI" + K, 12, 14, 34, 34, [img("rlLabG" + K, 8, 8, 18, 18, 'LookUp(nfLabIcon, K = gLabRec.IconKey).D')],
                 fill="cJcb", border="cJcb", radius=8),
-            lbl("rlLabN" + K, "gLabRec.LabName", 56, 10, 150, 22, size=12, bold=True, color="cInk"),
-            lbl("rlLabF" + K, "gLabRec.FullName", 56, 31, 154, 22, size=8, color="cInk3"),
-        ], fill="cPanel2", border="cLine", radius=10),
-        lbl("rlW" + K, '"WORKSPACE"', 24, 150, 180, 18, size=9, bold=True, color="cInk3"),
+            lbl("rlLabN" + K, "gLabRec.LabName", 56, 10, 150, 22, size=12, bold=True, color="cRailInk"),
+            lbl("rlLabF" + K, "gLabRec.FullName", 56, 31, 154, 22, size=8, color="cRailInk3"),
+        ], fill="cRailPanel", border="cRailLine", radius=10),
+        lbl("rlW" + K, '"WORKSPACE"', 24, 150, 180, 18, size=9, bold=True, color="cRailInk3"),
         gallery("rn%sGal" % K, 0, 172, 236, "CountRows(%s) * 44" % navitems, navitems, 44, row,
                 extra={"ShowScrollbar": "false"}),
-        lbl("rlA" + K, '"LAB ADMIN"', 24, ay, 180, 18, size=9, bold=True, color="cInk3", visible="gIsAdmin || gIsMgr"),
+        lbl("rlA" + K, '"LAB ADMIN"', 24, ay, 180, 18, size=9, bold=True, color="cRailInk3", visible="gIsAdmin || gIsMgr"),
         gallery("ra%sGal" % K, 0, "%s + 22" % ay, 236, "CountRows(nfNavAdmin) * 44", "nfNavAdmin", 44, arow,
                 visible="gIsAdmin || gIsMgr", extra={"ShowScrollbar": "false"}),
     ]
 
 
+def canvas(K):
+    """Backhoe watermark behind the page (only in looks that have one; the white looks have a plain page)."""
+    return [img("cv" + K, 0, 60, 1366, 708, "imgCanvas", extra={"ImagePosition": "ImagePosition.Fill"})] if OPT["canvas"] else []
+
+
 def shell(K, scr, key, content, overlay=None, on_visible=None):
     body = box("body" + K, 236, 60, 1130, 708, content, fill="cClear", border="cClear", thick=0, auto=True,
                gap=16, pad=24, scroll=True)
-    kids = [img("cv" + K, 0, 60, 1366, 708, "imgCanvas", extra={"ImagePosition": "ImagePosition.Fill"}),
-            body] + rail(K, key) + topbar(K) + (overlay or [])
+    kids = canvas(K) + [body] + rail(K, key) + topbar(K) + (overlay or [])
     root = box("root" + K, 0, 0, 1366, 768, kids, fill="cBg", border="cBg", thick=0)
     SCREENS.append((scr, root, on_visible))
     return root
@@ -138,19 +146,19 @@ def scr_welcome():
     kids = [
         img("bg" + K, 0, 0, 1366, 768, "imgWelcome", extra={"ImagePosition": "ImagePosition.Fill"}),
         img("lg" + K, 623, 196, 120, 64, "imgLogo"),
-        H("t" + K, q(APP_NAME), 283, 288, 800, 52, size=32, align="Center"),
+        H("t" + K, q(APP_NAME), 283, 288, 800, 52, size=32, align="Center", color="cTopInk"),
         lbl("s" + K, q("JCB Design Centre · stock, requests and equipment for every lab"), 283, 342, 800, 24, size=12,
-            color="cInk2", align="Center"),
+            color="RGBA(194, 197, 204, 1)", align="Center"),
         box("me" + K, 463, 398, 440, 92, [
             img("meA" + K, 18, 23, 46, 46, "imgAvatar"),
             lbl("meI" + K, "gMeInit", 18, 23, 46, 46, size=14, bold=True, color="cOnJcb", align="Center"),
-            lbl("meN" + K, "gMeName", 80, 16, 340, 22, size=13, bold=True, color="cInk"),
-            lbl("meE" + K, "gMe", 80, 38, 340, 18, size=10, color="cInk3"),
+            lbl("meN" + K, "gMeName", 80, 16, 340, 22, size=13, bold=True, color="cTopInk"),
+            lbl("meE" + K, "gMe", 80, 38, 340, 18, size=10, color="cTopInk3"),
             img("meD" + K, 78, 60, 16, 16, "imgDot"),
             lbl("meS" + K, q("Signed in with your JCB Microsoft account"), 98, 58, 320, 20, size=10, bold=True, color="cOk"),
-        ], fill="RGBA(24, 25, 28, 0.92)", border="cLine", radius=12),
+        ], fill="RGBA(24, 25, 28, 0.92)", border="RGBA(255, 255, 255, 0.10)", radius=12),
         btn("go" + K, '"Continue  →"', 463, 506, 440, 48, go, size=13, radius=8),
-        lbl("v" + K, '"Version " & nfAppVersion & "  ·  JCB India, Pune"', 0, 728, 1366, 22, size=9, color="cInk3",
+        lbl("v" + K, '"Version " & nfAppVersion & "  ·  JCB India, Pune"', 0, 728, 1366, 22, size=9, color="cTopInk3",
             align="Center"),
     ]
     root = box("root" + K, 0, 0, 1366, 768, kids, fill="cBg", border="cBg", thick=0)
@@ -173,8 +181,8 @@ def scr_labs():
     real = "!ThisItem.Ghost"
     tile = [
         btn("tbg" + K, '""', 12, 0, "Parent.TemplateWidth - 24", 290, "false", kind="ghost", radius=14, visible=real,
-            extra={"DisplayMode": "DisplayMode.Disabled", "DisabledFill": "cPanel", "DisabledBorderColor": "cLine",
-                   "BorderThickness": 1}),
+            extra={"DisplayMode": "DisplayMode.Disabled", "DisabledFill": "cPanel", "DisabledBorderColor": "cFrame",
+                   "BorderThickness": OPT["frame"]}),
         img("tgh" + K, 12, 0, "Parent.TemplateWidth - 24", 290, "imgGhost", visible="ThisItem.Ghost",
             extra={"ImagePosition": "ImagePosition.Fill", "BorderColor": "cLine2", "BorderThickness": 1,
                    "BorderStyle": "BorderStyle.Dashed"}),
@@ -203,7 +211,7 @@ def scr_labs():
                  visible=real, extra={"Tooltip": '"Open " & %s.LabName' % L})]
     hello = ('"Good " & If(Hour(Now()) < 12, "morning", Hour(Now()) < 17, "afternoon", "evening") & ", " & '
              'First(Split(gMeName, " ")).Value')
-    kids = [img("cv" + K, 0, 60, 1366, 708, "imgCanvas", extra={"ImagePosition": "ImagePosition.Fill"}),
+    kids = canvas(K) + [
             H("hi" + K, hello, 56, 80, 900, 40, size=24),
             lbl("hs" + K, q("Choose a lab to open its stock, requests and equipment."), 56, 120, 900, 22, size=12,
                 color="cInk2", semibold=True),
@@ -244,7 +252,7 @@ def scr_home():
          '"parts and materials at zero"', 'If(CountRows(Filter(colItems, %s)) > 0, cStop, cInk)' % OUT)])
     # titles of the first three tiles depend on the lab's modules
     for i, t in enumerate((t1t, t2t, t3t)):
-        k.children[i].children[1].props["Text"] = t
+        next(c for c in k.children[i].children if c.name.endswith("T")).props["Text"] = t
     mine = 'RaisedByEmail = gMe'
     act_items = ('Sort(Filter(colReq, If(gIsAdmin || gIsMgr, Status in ["SUBMITTED", "APPROVED", "RESERVED", "PART ISSUED"], '
                  '%s && %s)), Title, SortOrder.Descending)' % (mine, OPEN_REQ))
@@ -1397,7 +1405,7 @@ def scr_check():
         lbl("ckH" + K, '"Not connected: in Studio, Data > Add data > SharePoint > your site > tick the list. 2000 rows: raise Settings > '
                        'Data row limit to 2000 (lists above that need filtering, which the app does)."', 24, 494, 846, 40, size=10,
             color="cInk3", wrap=True)], fill="cPanel", border="cLine", radius=14)
-    kids = [img("cv" + K, 0, 60, 1366, 708, "imgCanvas", extra={"ImagePosition": "ImagePosition.Fill"}), tbl,
+    kids = canvas(K) + [tbl,
             btn("bk" + K, '"‹  Back"', 1150, 140, 110, 40, 'If(IsBlank(gLab), Navigate(scrLabs, ScreenTransition.None), '
                                                          'Navigate(scrHome, ScreenTransition.None))', kind="secondary"),
             btn("rf" + K, '"Check Again"', 1150, 190, 110, 40, INIT, size=10)] + topbar(K)

@@ -30,6 +30,30 @@ cStopWash = RGBA(255, 107, 107, 0.12);
 cWarnWash = RGBA(240, 163, 58, 0.14);
 cSteelWash = RGBA(122, 167, 255, 0.13);
 cGreyWash = RGBA(255, 255, 255, 0.07);
+cHead = RGBA(255, 255, 255, 0.03);
+cBtn2 = RGBA(255, 255, 255, 0.08);
+cJcbText = RGBA(252, 176, 38, 1);
+cFrame = RGBA(255, 255, 255, 0.08);
+cStrip = RGBA(0, 0, 0, 0);
+cTopBg = RGBA(15, 16, 18, 0.94);
+cTopInk = RGBA(243, 243, 243, 1);
+cTopInk3 = RGBA(138, 143, 152, 1);
+cTopEdge = RGBA(255, 255, 255, 0.08);
+cTopBtn = RGBA(255, 255, 255, 0.08);
+cTopBtnInk = RGBA(243, 243, 243, 1);
+cTopBtnLine = RGBA(255, 255, 255, 0.16);
+cRailBg = RGBA(20, 21, 24, 0.97);
+cRailInk = RGBA(243, 243, 243, 1);
+cRailInk2 = RGBA(194, 197, 204, 1);
+cRailInk3 = RGBA(138, 143, 152, 1);
+cRailPanel = RGBA(31, 32, 36, 1);
+cRailLine = RGBA(255, 255, 255, 0.08);
+cRailEdge = RGBA(255, 255, 255, 0.08);
+cNavOn = RGBA(252, 176, 38, 1);
+cNavOnInk = RGBA(17, 18, 20, 1);
+cNavHover = RGBA(252, 176, 38, 0.14);
+cNavOnChip = RGBA(17, 18, 20, 1);
+cNavOnChipInk = RGBA(252, 176, 38, 1);
 fUI = "Lato, 'Segoe UI', sans-serif";
 fHead = "'Lato Black', Lato, 'Segoe UI', sans-serif";
 fMono = "Consolas, 'Courier New', monospace";
@@ -156,8 +180,8 @@ nfPill = Table(
     {K: "SHORTAGE", C: cWarn, W: cWarnWash, D: "Shortage"},
     {K: "NEW PART", C: cSteel, W: cSteelWash, D: "New Part"},
     {K: "SUBMITTED", C: cSteel, W: cSteelWash, D: "Submitted"},
-    {K: "APPROVED", C: cJcb, W: cJcbWash, D: "Approved"},
-    {K: "RESERVED", C: cJcb, W: cJcbWash, D: "Reserved"},
+    {K: "APPROVED", C: cJcbText, W: cJcbWash, D: "Approved"},
+    {K: "RESERVED", C: cJcbText, W: cJcbWash, D: "Reserved"},
     {K: "PART ISSUED", C: cWarn, W: cWarnWash, D: "Part Issued"},
     {K: "ISSUED", C: cOk, W: cOkWash, D: "Issued"},
     {K: "COMPLETED", C: cInk2, W: cGreyWash, D: "Completed"},
@@ -165,7 +189,7 @@ nfPill = Table(
     {K: "CANCELLED", C: cInk3, W: cGreyWash, D: "Cancelled"},
     {K: "REQUIRED", C: cStop, W: cStopWash, D: "Required"},
     {K: "PR RAISED", C: cSteel, W: cSteelWash, D: "PR Raised"},
-    {K: "PO RAISED", C: cJcb, W: cJcbWash, D: "PO Raised"},
+    {K: "PO RAISED", C: cJcbText, W: cJcbWash, D: "PO Raised"},
     {K: "DELIVERED", C: cOk, W: cOkWash, D: "Delivered"},
     {K: "RECEIVED", C: cInk2, W: cGreyWash, D: "Received"},
     {K: "RECEIPT", C: cOk, W: cOkWash, D: "Receipt"},
@@ -185,8 +209,8 @@ nfPill = Table(
     {K: "ACTIVE", C: cOk, W: cOkWash, D: "Active"},
     {K: "DRAFT", C: cInk2, W: cGreyWash, D: "Draft"},
     {K: "OUT", C: cSteel, W: cSteelWash, D: "Out"},
-    {K: "LAB LEAD", C: cJcb, W: cJcbWash, D: "Lab Lead"},
-    {K: "LAB ADMIN", C: cJcb, W: cJcbWash, D: "Lab Admin"},
+    {K: "LAB LEAD", C: cJcbText, W: cJcbWash, D: "Lab Lead"},
+    {K: "LAB ADMIN", C: cJcbText, W: cJcbWash, D: "Lab Admin"},
     {K: "MANAGER", C: cSteel, W: cSteelWash, D: "Manager"},
     {K: "MEMBER", C: cInk2, W: cGreyWash, D: "Member"},
     {K: "OK", C: cOk, W: cOkWash, D: "OK"},

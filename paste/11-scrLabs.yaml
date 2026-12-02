@@ -86,7 +86,7 @@
                   BorderColor: =cClear
                   BorderThickness: =1
                   Color: =cInk2
-                  DisabledBorderColor: =cLine
+                  DisabledBorderColor: =cFrame
                   DisabledColor: =cInk3
                   DisabledFill: =cPanel
                   DisplayMode: =DisplayMode.Disabled
@@ -530,8 +530,8 @@
       - tpBgLb:
           Control: Rectangle
           Properties:
-            BorderColor: =cTop
-            Fill: =cTop
+            BorderColor: =cTopBg
+            Fill: =cTopBg
             Height: =60
             Width: =1366
             X: =0
@@ -539,8 +539,8 @@
       - tpLnLb:
           Control: Rectangle
           Properties:
-            BorderColor: =cLine
-            Fill: =cLine
+            BorderColor: =cTopEdge
+            Fill: =cTopEdge
             Height: =1
             Width: =1366
             X: =0
@@ -559,7 +559,7 @@
           Control: Label
           Properties:
             Align: =Align.Left
-            Color: =cInk
+            Color: =cTopInk
             Font: =fUI
             FontWeight: =FontWeight.Bold
             Height: =24
@@ -577,7 +577,7 @@
           Control: Label
           Properties:
             Align: =Align.Left
-            Color: =cInk3
+            Color: =cTopInk3
             Font: =fUI
             FontWeight: =FontWeight.Normal
             Height: =18
@@ -595,13 +595,13 @@
           Control: Classic/Button
           Properties:
             Align: =Align.Center
-            BorderColor: =cLine2
+            BorderColor: =cTopBtnLine
             BorderThickness: =1
-            Color: =cInk
+            Color: =cTopBtnInk
             DisabledBorderColor: =cLine
             DisabledColor: =cInk3
             DisabledFill: =RGBA(255,255,255,0.05)
-            Fill: =RGBA(255,255,255,0.08)
+            Fill: =cTopBtn
             FocusedBorderColor: =cJcb
             FocusedBorderThickness: =2
             Font: =fUI
@@ -659,7 +659,7 @@
           Control: Label
           Properties:
             Align: =Align.Left
-            Color: =cInk
+            Color: =cTopInk
             Font: =fUI
             FontWeight: =FontWeight.Bold
             Height: =20
@@ -677,7 +677,7 @@
           Control: Label
           Properties:
             Align: =Align.Left
-            Color: =cInk3
+            Color: =cTopInk3
             Font: =fUI
             FontWeight: =FontWeight.Normal
             Height: =18
