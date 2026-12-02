@@ -15,16 +15,6 @@
       X: =0
       Y: =0
     Children:
-      - cvJc:
-          Control: Image
-          Properties:
-            BorderColor: =RGBA(0,0,0,0)
-            Height: =708
-            Image: =imgCanvas
-            ImagePosition: =ImagePosition.Fill
-            Width: =1366
-            X: =0
-            Y: =60
       - bodyJc:
           Control: GroupContainer
           Variant: AutoLayout
@@ -151,16 +141,16 @@
                       Variant: ManualLayout
                       Properties:
                         BorderColor: =cFrame
-                        BorderThickness: =1
+                        BorderThickness: =2
                         DropShadow: =DropShadow.None
                         Fill: =cPanel
                         FillPortions: =34
                         Height: =600
                         LayoutMinHeight: =600
-                        RadiusBottomLeft: =12
-                        RadiusBottomRight: =12
-                        RadiusTopLeft: =12
-                        RadiusTopRight: =12
+                        RadiusBottomLeft: =10
+                        RadiusBottomRight: =10
+                        RadiusTopLeft: =10
+                        RadiusTopRight: =10
                       Children:
                         - cdIJcTt:
                             Control: Label
@@ -417,16 +407,16 @@
                       Variant: ManualLayout
                       Properties:
                         BorderColor: =cFrame
-                        BorderThickness: =1
+                        BorderThickness: =2
                         DropShadow: =DropShadow.None
                         Fill: =cPanel
                         FillPortions: =66
                         Height: =600
                         LayoutMinHeight: =600
-                        RadiusBottomLeft: =12
-                        RadiusBottomRight: =12
-                        RadiusTopLeft: =12
-                        RadiusTopRight: =12
+                        RadiusBottomLeft: =10
+                        RadiusBottomRight: =10
+                        RadiusTopLeft: =10
+                        RadiusTopRight: =10
                       Children:
                         - cdEJcTt:
                             Control: Label

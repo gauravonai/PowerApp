@@ -15,7 +15,7 @@ IMG = os.path.join(ROOT, "tools", "mock", "v3", "img")
 
 APP_NAME = "Lab Inventory"
 ORG = "JCB Design Centre, Pune"
-APP_VERSION = "3.0 · 01-Dec-2026"
+APP_VERSION = "3.0 · 02-Dec-2026"
 
 # Night Site palette (look C): graphite surfaces, JCB yellow accents, light inputs with dark text (v2 rule)
 NIGHT = {
@@ -76,7 +76,7 @@ THEMES = {
           "canvas": "wm-light-soft.jpg", "ghost": "ghost-light.png", "nav_on_icon": "", "edge_top": 3, "edge_rail": 1,
           "frame": 1, "radius": 6, "strip": 3, "label": "C · Black Bar, White Rail"},
 }
-THEME = os.environ.get("LI_THEME", "night")
+THEME = os.environ.get("LI_THEME", "b")      # user chose B (02-Dec-2026); "night" = the earlier dark look
 OPT = THEMES[THEME]
 PALETTE = OPT["palette"]
 

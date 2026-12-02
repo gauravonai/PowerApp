@@ -180,9 +180,9 @@ def scr_labs():
              (my_open, '"My open requests"', "cInk")]
     real = "!ThisItem.Ghost"
     tile = [
-        btn("tbg" + K, '""', 12, 0, "Parent.TemplateWidth - 24", 290, "false", kind="ghost", radius=14, visible=real,
+        btn("tbg" + K, '""', 12, 0, "Parent.TemplateWidth - 24", 290, "false", kind="ghost", radius=OPT["radius"], visible=real,
             extra={"DisplayMode": "DisplayMode.Disabled", "DisabledFill": "cPanel", "DisabledBorderColor": "cFrame",
-                   "BorderThickness": OPT["frame"]}),
+                   "Fill": "cPanel", "BorderColor": "cFrame", "BorderThickness": OPT["frame"]}),
         img("tgh" + K, 12, 0, "Parent.TemplateWidth - 24", 290, "imgGhost", visible="ThisItem.Ghost",
             extra={"ImagePosition": "ImagePosition.Fill", "BorderColor": "cLine2", "BorderThickness": 1,
                    "BorderStyle": "BorderStyle.Dashed"}),
@@ -925,8 +925,9 @@ def scr_print():
     K = "Pj"
     mats = 'Sort(Filter(colItems, Kind = "Material" && Active <> "No"), OnHand / Max(1, Coalesce(ReorderLevel, 1)), SortOrder.Ascending)'
     mrow = [
-        btn("mB" + K, '""', 0, 0, "Parent.TemplateWidth - 14", 96, "false", kind="ghost", radius=12,
-            extra={"DisplayMode": "DisplayMode.Disabled", "DisabledFill": "cPanel", "DisabledBorderColor": "cLine", "BorderThickness": 1}),
+        btn("mB" + K, '""', 0, 0, "Parent.TemplateWidth - 14", 96, "false", kind="ghost", radius=OPT["radius"],
+            extra={"DisplayMode": "DisplayMode.Disabled", "DisabledFill": "cPanel", "DisabledBorderColor": "cFrame",
+                   "Fill": "cPanel", "BorderColor": "cFrame", "BorderThickness": OPT["frame"]}),
         lbl("mN" + K, "ThisItem.Description", 16, 10, "Parent.TemplateWidth - 44", 22, size=11, bold=True),
         lbl("mT" + K, 'ThisItem.Title & If(IsBlank(ThisItem.Location), "", " · " & ThisItem.Location)', 16, 30, "Parent.TemplateWidth - 44", 18,
             size=9, color="cInk3"),

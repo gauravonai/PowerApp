@@ -25,16 +25,6 @@ Screens:
             X: =0
             Y: =0
           Children:
-            - cvHm:
-                Control: Image
-                Properties:
-                  BorderColor: =RGBA(0,0,0,0)
-                  Height: =708
-                  Image: =imgCanvas
-                  ImagePosition: =ImagePosition.Fill
-                  Width: =1366
-                  X: =0
-                  Y: =60
             - bodyHm:
                 Control: GroupContainer
                 Variant: AutoLayout
@@ -228,15 +218,15 @@ Screens:
                             Variant: ManualLayout
                             Properties:
                               BorderColor: =cFrame
-                              BorderThickness: =1
+                              BorderThickness: =2
                               DropShadow: =DropShadow.None
                               Fill: =cPanel
                               FillPortions: =1
                               LayoutMinWidth: =150
-                              RadiusBottomLeft: =12
-                              RadiusBottomRight: =12
-                              RadiusTopLeft: =12
-                              RadiusTopRight: =12
+                              RadiusBottomLeft: =10
+                              RadiusBottomRight: =10
+                              RadiusTopLeft: =10
+                              RadiusTopRight: =10
                             Children:
                               - kpHm0I:
                                   Control: Image
@@ -307,15 +297,15 @@ Screens:
                             Variant: ManualLayout
                             Properties:
                               BorderColor: =cFrame
-                              BorderThickness: =1
+                              BorderThickness: =2
                               DropShadow: =DropShadow.None
                               Fill: =cPanel
                               FillPortions: =1
                               LayoutMinWidth: =150
-                              RadiusBottomLeft: =12
-                              RadiusBottomRight: =12
-                              RadiusTopLeft: =12
-                              RadiusTopRight: =12
+                              RadiusBottomLeft: =10
+                              RadiusBottomRight: =10
+                              RadiusTopLeft: =10
+                              RadiusTopRight: =10
                             Children:
                               - kpHm1I:
                                   Control: Image
@@ -386,15 +376,15 @@ Screens:
                             Variant: ManualLayout
                             Properties:
                               BorderColor: =cFrame
-                              BorderThickness: =1
+                              BorderThickness: =2
                               DropShadow: =DropShadow.None
                               Fill: =cPanel
                               FillPortions: =1
                               LayoutMinWidth: =150
-                              RadiusBottomLeft: =12
-                              RadiusBottomRight: =12
-                              RadiusTopLeft: =12
-                              RadiusTopRight: =12
+                              RadiusBottomLeft: =10
+                              RadiusBottomRight: =10
+                              RadiusTopLeft: =10
+                              RadiusTopRight: =10
                             Children:
                               - kpHm2I:
                                   Control: Image
@@ -465,15 +455,15 @@ Screens:
                             Variant: ManualLayout
                             Properties:
                               BorderColor: =cFrame
-                              BorderThickness: =1
+                              BorderThickness: =2
                               DropShadow: =DropShadow.None
                               Fill: =cPanel
                               FillPortions: =1
                               LayoutMinWidth: =150
-                              RadiusBottomLeft: =12
-                              RadiusBottomRight: =12
-                              RadiusTopLeft: =12
-                              RadiusTopRight: =12
+                              RadiusBottomLeft: =10
+                              RadiusBottomRight: =10
+                              RadiusTopLeft: =10
+                              RadiusTopRight: =10
                             Children:
                               - kpHm3I:
                                   Control: Image
@@ -568,16 +558,16 @@ Screens:
                             Variant: ManualLayout
                             Properties:
                               BorderColor: =cFrame
-                              BorderThickness: =1
+                              BorderThickness: =2
                               DropShadow: =DropShadow.None
                               Fill: =cPanel
                               FillPortions: =58
                               Height: =404
                               LayoutMinHeight: =404
-                              RadiusBottomLeft: =12
-                              RadiusBottomRight: =12
-                              RadiusTopLeft: =12
-                              RadiusTopRight: =12
+                              RadiusBottomLeft: =10
+                              RadiusBottomRight: =10
+                              RadiusTopLeft: =10
+                              RadiusTopRight: =10
                               Visible: =("REQUESTS" in gLabRec.Modules)
                             Children:
                               - cdAHmTt:
@@ -923,16 +913,16 @@ Screens:
                             Variant: ManualLayout
                             Properties:
                               BorderColor: =cFrame
-                              BorderThickness: =1
+                              BorderThickness: =2
                               DropShadow: =DropShadow.None
                               Fill: =cPanel
                               FillPortions: =58
                               Height: =404
                               LayoutMinHeight: =404
-                              RadiusBottomLeft: =12
-                              RadiusBottomRight: =12
-                              RadiusTopLeft: =12
-                              RadiusTopRight: =12
+                              RadiusBottomLeft: =10
+                              RadiusBottomRight: =10
+                              RadiusTopLeft: =10
+                              RadiusTopRight: =10
                               Visible: =!("REQUESTS" in gLabRec.Modules) && ("PRINT" in gLabRec.Modules)
                             Children:
                               - cdJHmTt:
@@ -1225,16 +1215,16 @@ Screens:
                             Variant: ManualLayout
                             Properties:
                               BorderColor: =cFrame
-                              BorderThickness: =1
+                              BorderThickness: =2
                               DropShadow: =DropShadow.None
                               Fill: =cPanel
                               FillPortions: =42
                               Height: =404
                               LayoutMinHeight: =404
-                              RadiusBottomLeft: =12
-                              RadiusBottomRight: =12
-                              RadiusTopLeft: =12
-                              RadiusTopRight: =12
+                              RadiusBottomLeft: =10
+                              RadiusBottomRight: =10
+                              RadiusTopLeft: =10
+                              RadiusTopRight: =10
                             Children:
                               - cdLHmTt:
                                   Control: Label

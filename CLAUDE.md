@@ -7,8 +7,9 @@
 - Run `bash tools/v3/run_v3.sh` (all checks + 22 shots in tools/out/png3); `PACK=1` also packs
   `app/Lab-Inventory-v<APP_VERSION>.msapp` (APP_VERSION in fx3.py). Same rules: screenshots first, OK, then msapp.
 - No custom login: Microsoft sign-in (`User().Email`); role per lab from LabMembers (Title = lower-case email,
-  Lab or ALL, Role Member/Lab Admin/Lab Lead/Manager; not listed = Member). Look = "Night Site" (graphite + JCB yellow
-  + dim backhoe watermark). Labs: EDS (Electrical Distribution System), E&C (Electronics & Control), 3DP; 3 blurred
+  Lab or ALL, Role Member/Lab Admin/Lab Lead/Manager; not listed = Member). Look = **B "Amber Outline"** (user pick,
+  02-Dec-2026): black top bar + black rail, light grey page, white cards/lab tiles with 2px amber border, dark-text
+  statuses. Looks live in fx3.THEMES (`LI_THEME=night|a|b|c`, default b); `tools/v3/theme_shots.sh` renders them. Labs: EDS (Electrical Distribution System), E&C (Electronics & Control), 3DP; 3 blurred
   future tiles. Delegation: filter with `=` on Lab/Title/RequestNo; numbers from highest Title (zero-padded).
 
 # v2 (below) = EDS Lab Material Portal on Excel — kept for history; its import rules still apply to v3.

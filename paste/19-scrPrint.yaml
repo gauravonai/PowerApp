@@ -15,16 +15,6 @@
       X: =0
       Y: =0
     Children:
-      - cvPj:
-          Control: Image
-          Properties:
-            BorderColor: =RGBA(0,0,0,0)
-            Height: =708
-            Image: =imgCanvas
-            ImagePosition: =ImagePosition.Fill
-            Width: =1366
-            X: =0
-            Y: =60
       - bodyPj:
           Control: GroupContainer
           Variant: AutoLayout
@@ -192,14 +182,14 @@
                             Control: Classic/Button
                             Properties:
                               Align: =Align.Center
-                              BorderColor: =cClear
-                              BorderThickness: =1
+                              BorderColor: =cFrame
+                              BorderThickness: =2
                               Color: =cInk2
-                              DisabledBorderColor: =cLine
+                              DisabledBorderColor: =cFrame
                               DisabledColor: =cInk3
                               DisabledFill: =cPanel
                               DisplayMode: =DisplayMode.Disabled
-                              Fill: =cClear
+                              Fill: =cPanel
                               FocusedBorderColor: =cJcb
                               FocusedBorderThickness: =2
                               Font: =fUI
@@ -214,10 +204,10 @@
                               PressedBorderColor: =cClear
                               PressedColor: =cJcb
                               PressedFill: =cJcbWash
-                              RadiusBottomLeft: =12
-                              RadiusBottomRight: =12
-                              RadiusTopLeft: =12
-                              RadiusTopRight: =12
+                              RadiusBottomLeft: =10
+                              RadiusBottomRight: =10
+                              RadiusTopLeft: =10
+                              RadiusTopRight: =10
                               Size: =11
                               Text: =""
                               Width: =Parent.TemplateWidth - 14
@@ -472,16 +462,16 @@
                 Variant: ManualLayout
                 Properties:
                   BorderColor: =cFrame
-                  BorderThickness: =1
+                  BorderThickness: =2
                   DropShadow: =DropShadow.None
                   Fill: =cPanel
                   FillPortions: =0
                   Height: =440
                   LayoutMinHeight: =440
-                  RadiusBottomLeft: =12
-                  RadiusBottomRight: =12
-                  RadiusTopLeft: =12
-                  RadiusTopRight: =12
+                  RadiusBottomLeft: =10
+                  RadiusBottomRight: =10
+                  RadiusTopLeft: =10
+                  RadiusTopRight: =10
                 Children:
                   - cdQPjTt:
                       Control: Label
@@ -1444,7 +1434,7 @@
           Variant: ManualLayout
           Properties:
             BorderColor: =cFrame
-            BorderThickness: =1
+            BorderThickness: =2
             DropShadow: =DropShadow.None
             Fill: =cPanel2
             Height: =708
@@ -1927,7 +1917,7 @@
           Variant: ManualLayout
           Properties:
             BorderColor: =cFrame
-            BorderThickness: =1
+            BorderThickness: =2
             DropShadow: =DropShadow.None
             Fill: =cPanel2
             Height: =708
@@ -2362,7 +2352,7 @@
           Variant: ManualLayout
           Properties:
             BorderColor: =cFrame
-            BorderThickness: =1
+            BorderThickness: =2
             DropShadow: =DropShadow.None
             Fill: =cPanel2
             Height: =708

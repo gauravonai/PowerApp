@@ -25,16 +25,6 @@ Screens:
             X: =0
             Y: =0
           Children:
-            - cvNr:
-                Control: Image
-                Properties:
-                  BorderColor: =RGBA(0,0,0,0)
-                  Height: =708
-                  Image: =imgCanvas
-                  ImagePosition: =ImagePosition.Fill
-                  Width: =1366
-                  X: =0
-                  Y: =60
             - bodyNr:
                 Control: GroupContainer
                 Variant: AutoLayout
@@ -136,16 +126,16 @@ Screens:
                       Variant: ManualLayout
                       Properties:
                         BorderColor: =cFrame
-                        BorderThickness: =1
+                        BorderThickness: =2
                         DropShadow: =DropShadow.None
                         Fill: =cPanel
                         FillPortions: =0
                         Height: =236
                         LayoutMinHeight: =236
-                        RadiusBottomLeft: =12
-                        RadiusBottomRight: =12
-                        RadiusTopLeft: =12
-                        RadiusTopRight: =12
+                        RadiusBottomLeft: =10
+                        RadiusBottomRight: =10
+                        RadiusTopLeft: =10
+                        RadiusTopRight: =10
                       Children:
                         - cdPNrTt:
                             Control: Label
@@ -334,16 +324,16 @@ Screens:
                       Variant: ManualLayout
                       Properties:
                         BorderColor: =cFrame
-                        BorderThickness: =1
+                        BorderThickness: =2
                         DropShadow: =DropShadow.None
                         Fill: =cPanel
                         FillPortions: =0
                         Height: =Min(120 + 46 * 6, 124 + 46 * CountRows(colBom))
                         LayoutMinHeight: =Min(120 + 46 * 6, 124 + 46 * CountRows(colBom))
-                        RadiusBottomLeft: =12
-                        RadiusBottomRight: =12
-                        RadiusTopLeft: =12
-                        RadiusTopRight: =12
+                        RadiusBottomLeft: =10
+                        RadiusBottomRight: =10
+                        RadiusTopLeft: =10
+                        RadiusTopRight: =10
                         Visible: =CountRows(colBom) > 0
                       Children:
                         - cdRNrTt:
@@ -902,16 +892,16 @@ Screens:
                       Variant: ManualLayout
                       Properties:
                         BorderColor: =cFrame
-                        BorderThickness: =1
+                        BorderThickness: =2
                         DropShadow: =DropShadow.None
                         Fill: =cPanel
                         FillPortions: =0
                         Height: =350
                         LayoutMinHeight: =350
-                        RadiusBottomLeft: =12
-                        RadiusBottomRight: =12
-                        RadiusTopLeft: =12
-                        RadiusTopRight: =12
+                        RadiusBottomLeft: =10
+                        RadiusBottomRight: =10
+                        RadiusTopLeft: =10
+                        RadiusTopRight: =10
                         Visible: =CountRows(colBom) > 0
                       Children:
                         - cdDNrTt:

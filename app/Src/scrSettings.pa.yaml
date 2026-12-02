@@ -25,16 +25,6 @@ Screens:
             X: =0
             Y: =0
           Children:
-            - cvSe:
-                Control: Image
-                Properties:
-                  BorderColor: =RGBA(0,0,0,0)
-                  Height: =708
-                  Image: =imgCanvas
-                  ImagePosition: =ImagePosition.Fill
-                  Width: =1366
-                  X: =0
-                  Y: =60
             - bodySe:
                 Control: GroupContainer
                 Variant: AutoLayout
@@ -136,16 +126,16 @@ Screens:
                       Variant: ManualLayout
                       Properties:
                         BorderColor: =cFrame
-                        BorderThickness: =1
+                        BorderThickness: =2
                         DropShadow: =DropShadow.None
                         Fill: =cPanel
                         FillPortions: =0
                         Height: =230
                         LayoutMinHeight: =230
-                        RadiusBottomLeft: =12
-                        RadiusBottomRight: =12
-                        RadiusTopLeft: =12
-                        RadiusTopRight: =12
+                        RadiusBottomLeft: =10
+                        RadiusBottomRight: =10
+                        RadiusTopLeft: =10
+                        RadiusTopRight: =10
                         Visible: =gIsLead
                       Children:
                         - cdLbSeTt:
@@ -655,16 +645,16 @@ Screens:
                       Variant: ManualLayout
                       Properties:
                         BorderColor: =cFrame
-                        BorderThickness: =1
+                        BorderThickness: =2
                         DropShadow: =DropShadow.None
                         Fill: =cPanel
                         FillPortions: =0
                         Height: =470
                         LayoutMinHeight: =470
-                        RadiusBottomLeft: =12
-                        RadiusBottomRight: =12
-                        RadiusTopLeft: =12
-                        RadiusTopRight: =12
+                        RadiusBottomLeft: =10
+                        RadiusBottomRight: =10
+                        RadiusTopLeft: =10
+                        RadiusTopRight: =10
                       Children:
                         - cdStSeTt:
                             Control: Label
@@ -975,16 +965,16 @@ Screens:
                       Variant: ManualLayout
                       Properties:
                         BorderColor: =cFrame
-                        BorderThickness: =1
+                        BorderThickness: =2
                         DropShadow: =DropShadow.None
                         Fill: =cPanel
                         FillPortions: =0
                         Height: =140
                         LayoutMinHeight: =140
-                        RadiusBottomLeft: =12
-                        RadiusBottomRight: =12
-                        RadiusTopLeft: =12
-                        RadiusTopRight: =12
+                        RadiusBottomLeft: =10
+                        RadiusBottomRight: =10
+                        RadiusTopLeft: =10
+                        RadiusTopRight: =10
                         Visible: =gIsLead
                       Children:
                         - cdNlSeTt:
