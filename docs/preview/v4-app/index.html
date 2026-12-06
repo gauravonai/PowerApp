@@ -140,7 +140,7 @@ input[type=checkbox].ck{width:22px;height:22px;accent-color:var(--blk)}
 <header class="top">
  <h1>Lab Inventory: the working prototype</h1>
  <p>This page works like the app will. Raise a request, approve it line by line, hand it over, buy what is short, receive it. Everything you do is kept in this browser. Nothing is sent anywhere. The emails the app would send appear under the bell.</p>
- <nav class="tabs" id="tabs"><a href="#app">App</a><a href="#how">How it works</a><a href="#decisions">Your decisions</a></nav>
+ <nav class="tabs" id="tabs"><a href="#app">App</a><a href="#how">How it works</a><a href="#decisions">Your decisions</a><a href="#audit">Audit: v2 · v3 · now</a></nav>
 </header>
 
 <section class="band view" id="v-app">
@@ -152,6 +152,7 @@ input[type=checkbox].ck{width:22px;height:22px;accent-color:var(--blk)}
 
 <section class="band view" id="v-how"><div id="how"></div></section>
 <section class="band view" id="v-decisions"><div id="dec"></div></section>
+<section class="band view" id="v-audit"><div id="aud"></div></section>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
@@ -720,8 +721,93 @@ const OPENQ=[['L1 · Direct list editing','You chose “decide later”. Everyon
 $('how').innerHTML=how;
 $('dec').innerHTML=`<h2>Your answers, built into the prototype</h2><p class="lead">Each row is a rule the prototype follows. Six points still need you (below).</p><div class="doc scroll"><table class="st2"><thead><tr><th>Topic</th><th>What the app does</th><th>From</th></tr></thead><tbody>${D.map(d=>`<tr><td><b>${esc(d[0])}</b></td><td>${esc(d[1])}</td><td class="mu">${esc(d[2])}</td></tr>`).join('')}</tbody></table></div>
 <h2 style="margin-top:22px">Still open</h2>${OPENQ.map(q=>`<div class="warnbox" style="margin-bottom:8px"><b>${esc(q[0])}</b><br>${esc(q[1])}</div>`).join('')}`;
-function tab(){const h=location.hash.slice(1);const t=['app','how','decisions'].includes(h)?h:'app';document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+t))}
-window.addEventListener('hashchange',tab);tab();render();
+function tab(){const h=location.hash.slice(1);const t=['app','how','decisions','audit'].includes(h)?h:'app';document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+t))}
+window.addEventListener('hashchange',tab);
+/* ============ audit: v2 vs v3 vs prototype ============ */
+const AU=[
+['Sign-in','Sign-in','Username + password, Register, Forgot Password','Microsoft 365, automatic','Microsoft 365, automatic','D','v2 chose passwords because several people share one store PC. Decide D1.'],
+['Sign-in','Request access / register','Yes, Role = Pending','Not needed','Not needed','K','Everyone with a JCB account is an Engineer.'],
+['Sign-in','Several roles for one person','Comma list + View as switch','Highest role only','Powers add up','K',''],
+['Sign-in','View As (see the app as someone else)','Yes','No','Text only','M','You said yes (A9). Needed to test each role before release.'],
+['Sign-in','Team & roles page','Lab Lead; reset password','Lab Lead, any lab','Lab Admin own lab; All-labs only you','K',''],
+['Sign-in','Nobody approves own request','No','No','Yes','K',''],
+['Stock','Search stock','Search + category + status filters','Search','Search only','M','Add the category and status filters back.'],
+['Stock','How on-hand is kept','Sum of every movement','OnHand column','OnHand column + held','K','Faster, works past 2000 rows.'],
+['Stock','Add item','Yes','Yes','Yes','K',''],
+['Stock','Edit item / retire item','Retire','Edit + Active flag','Missing','M','Price, shelf, reorder level change; retire old parts. Every edit logged.'],
+['Stock','Goods in with PO / FOC no., landing date, reference type','Yes (Material Inward)','Reference only','Reference only','M','Bring back PO / FOC and landing date.'],
+['Stock','Adjust / scrap with reason','Yes','Yes','Yes + Manager above ₹ limit','K',''],
+['Stock','Stock take','No','No','Yes, quarterly','K','New.'],
+['Stock','Bought unit → stock unit (reel → metre)','No','No','Yes','K','New.'],
+['Stock','Lot and expiry','No','No','Yes, chosen items','K','New.'],
+['Stock','High-demand parts (times issued, last out)','Yes','No','Missing','M','Add as a report.'],
+['Stock','Transactions with filters (dates, type, person)','Yes','List','List only','M','Add filters.'],
+['Stock','Auto refresh every 2 min + “Synced hh:mm”','Yes','Refresh button','Not shown','M','Keep v2 behaviour in the build.'],
+['Requests','BOM paste reader (Sr, units, NBSP, repeats)','Yes','Yes','Yes','K',''],
+['Requests','BOM Excel file import','No','No','Yes','K','Needs one Power Automate flow + Office Script.'],
+['Requests','Stock check before raising, estimated value','BOM Compare page','Inside New Request','Inside New Request','K',''],
+['Requests','Request fields','11: machine/variant, harness, build stage, BU, BU contact, cost centre, DC contact, circuits, project, required by, scope','Same columns, 3 mandatory','Only 5','M','You said keep v3 (B8): show all 11, 3 mandatory.'],
+['Requests','Note for the store','Yes','No','Missing','M',''],
+['Requests','Urgent priority','No','No','Yes','K',''],
+['Requests','Approve / reject','Yes','Yes','Yes','K',''],
+['Requests','Reject reason, send back, edit before approval','No','No','Yes','K',''],
+['Requests','Approve per line, change quantity, tick + select all','No','No','Yes','K','Your idea.'],
+['Requests','Reserve then release','Two steps','Two steps','Approve = hold, then Hand Over','K','One step fewer.'],
+['Requests','Shortfall','Separate SHT request','Auto purchase line','Linked buy line, auto-held on arrival','K',''],
+['Requests','Collected by, return unused, auto-close','No','No','Yes','K',''],
+['Requests','Print / PDF of a request','Yes','No','Missing','D','Decide D7.'],
+['Requests','Engineers see only own requests','Yes','No (all)','Yes','K',''],
+['Purchasing','Purchase list from shortfalls','Yes','Yes','Yes','K',''],
+['Purchasing','Brand New Part form (HSN 8 digits, plant code, make/model, approval queue)','Yes','Kind = NEW PART only','Request line only','D','Decide D2: purchase team may need HSN and plant.'],
+['Purchasing','PR / PO amounts, approved by/date, PO copy link','Yes','PR/PO no., vendor, amount','PR/PO no., vendor','M','Add amounts and PO link at least.'],
+['Purchasing','Investment type, ownership, service type','Yes','No','No','D','Decide D4.'],
+['Purchasing','Manager approves PR','Yes','No','No','D','You chose email to purchase team (G1). Decide D3.'],
+['Purchasing','FOC (free of charge) receipts','Yes','No','No','D','Decide D4.'],
+['Purchasing','Service purchases (not parts)','Service type','Kind SERVICE','No','D','Decide D4.'],
+['Purchasing','Email lines to purchase team','No','No','Yes','K',''],
+['Purchasing','Part deliveries','Qty confirmed','No','Yes','K',''],
+['Purchasing','Budget per lab per year','No','No','Yes','K',''],
+['Costing','Cost sheet with finance-locked assumptions (depreciation, electricity, manpower, circuits/hour, AMC, transport)','Yes','Rates in Lab Settings','Material + labour only','M','Finance agreed v2 formula: bring it back, per lab rates.'],
+['Costing','Invoice list: FY billed value, drafts, issue','Yes','Yes','Missing','M',''],
+['Costing','Invoice numbering','IDC EDS/26-27/NNN, resets 1 April','EDS-JC-00001','None','D','Decide D5.'],
+['Costing','Harness label photos on job card (camera)','Yes','No','No','D','Decide D6. You said no item photos (C11); job photos are different.'],
+['Costing','Job card PDF','Yes','Yes','Yes','K',''],
+['Equipment','Issue / return','No','Yes','Yes + location','K',''],
+['Equipment','Booking calendar','No','No','Yes','K',''],
+['Equipment','Calibration','Yes','Yes','Dropped','X','You said no calibration (D4). Confirm: v2 and v3 had it. D8.'],
+['Licences','Seats, expiry warning','Count, 45 days','Count','Named holders, 60 days, seat requests','K',''],
+['Licences','Vendor, annual cost, annual spend','Yes','Annual cost','Missing','M',''],
+['3D print','Print jobs, material deducted','No','Yes','Yes','K',''],
+['Dashboards','Engineer home','Yes','Yes','Yes','K',''],
+['Dashboards','Manager: ongoing / upcoming projects, revenue (invoices)','Yes','No','Missing','M','Add projects and revenue to Manager Dashboard.'],
+['Dashboards','Manager: spend vs budget, purchasing age, cross-lab','No','No','Yes','K',''],
+['Dashboards','Reports + Excel export','High Demand only','No','7 reports','K',''],
+['Dashboards','Email notifications','No','No','Yes','K',''],
+['Platform','Labs','EDS only','EDS, E&C, 3DP + future','Same','K',''],
+['Platform','Data','Excel in OneDrive (2000-row, _1 problems)','SharePoint Lists','SharePoint Lists','K',''],
+['Platform','Old HTA desktop tool kept working','Yes','No','No','D','Decide D9: retire the HTA.'],
+['Platform','Phone layout','Camera only','No','Yes','K',''],
+['Platform','System Check','18 rows','Yes','Yes','K',''],
+['Platform','Help / About','About page','No','Help per role','K','']];
+const VD={K:['ok','Covered'],M:['stop','Must add'],D:['amb','Decide'],X:['grey','Dropped by you']};
+const DQ=[['D1 · Shared store PC','v2 used passwords because one PC stays signed in while many people use it. With Microsoft sign-in the app sees only the PC’s account.','a) Store PC is used only by the Lab Admin; engineers use their own laptop or phone, and Hand Over records who collected (prototype today) · b) Store PC signs out after each use · c) Add a 4-digit PIN on top of Microsoft sign-in (adds complexity)','a'],
+['D2 · Brand New Part form','v2 had a full form with 8-digit HSN, plant code, make/model, approved by Lab Admin / Manager.','a) When a request line is a New Part, the Lab Admin fills HSN, plant, make/model on the purchase line · b) Keep a separate form for engineers like v2','a'],
+['D3 · Does a Manager approve purchases?','v2: Manager approved PRs. Your answer G1: email to the purchase team.','a) No, email only · b) Manager approves above a ₹ value before the email','b'],
+['D4 · FOC, services, investment type','v2 tracked free-of-charge receipts, service purchases, investment type and ownership.','a) Only FOC (receipt with FOC no.) · b) FOC + services · c) All of v2','a'],
+['D5 · Job card numbering','v2: IDC EDS/26-27/NNN, restarting each 1 April (finance format).','a) Keep the finance format per lab: IDC EDS/26-27/001, IDC EC/26-27/001 · b) EDS-JC-00001','a'],
+['D6 · Harness label photos','v2 attached photos of the harness label to the invoice from the camera.','a) Keep on job cards only · b) Drop','a'],
+['D7 · Print a request','v2 could print / PDF a request for the store.','a) Yes, PDF of the request and its lines · b) No','a'],
+['D8 · Calibration','You said no calibration tracking; v2 and v3 had it (E&C instruments usually need it).','a) Drop · b) Keep: due date + reminder only','b'],
+['D9 · Old HTA tool','v2 kept statuses so the HTA still worked. The new app moves to SharePoint.','a) Retire the HTA at go-live · b) Run both for a month','a'],
+['D10 · Old data','Workbook: 418 parts, 775 movements, 99 people, old requests.','a) Import parts, stock and people; start requests fresh · b) Also import old requests as closed history','a']];
+function audit(){const f=S.af||'';const rows=AU.filter(r=>!f||r[5]===f);const cnt=k=>AU.filter(r=>r[5]===k).length;
+ $('aud').innerHTML=`<h2>What v2 had, what v3 has, what the prototype has</h2><p class="lead">Read from the v2 app itself (26 screens in EDS-Lab-Portal.msapp), docs/09, the v3 app and its setup guide, and the earlier build session’s record in the repository. <b>${cnt('M')} must add</b> before building, <b>${cnt('D')} to decide</b>, ${cnt('K')} covered, ${cnt('X')} dropped by you.</p>
+ <div class="chips" style="margin-bottom:12px">${[['','All · '+AU.length],['M','Must add · '+cnt('M')],['D','Decide · '+cnt('D')],['K','Covered · '+cnt('K')],['X','Dropped · '+cnt('X')]].map(c=>`<button class="${f===c[0]?'on':''}" data-a="af" data-x="${c[0]}">${c[1]}</button>`).join('')}</div>
+ <div class="doc scroll" style="padding:0"><table class="st2"><thead><tr><th>Area</th><th>Feature</th><th>v2 EDS Portal (Excel)</th><th>v3 Lab Inventory</th><th>Prototype now</th><th>Verdict</th><th>Note</th></tr></thead><tbody>${rows.map(r=>`<tr><td class="mu">${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td><td><span class="pill p-${VD[r[5]][0]}">${VD[r[5]][1]}</span></td><td class="mu">${esc(r[6])}</td></tr>`).join('')}</tbody></table></div>
+ <h2 style="margin-top:24px">Decide: 10 points, each with my suggestion</h2>${DQ.map(d=>`<div class="doc"><h3>${esc(d[0])}</h3><p style="margin:0 0 6px">${esc(d[1])}</p><p class="mu" style="margin:0">${esc(d[2])}</p><p style="margin:6px 0 0;font-size:14px"><span class="pill p-ok">Suggested: ${esc(d[3])}</span></p></div>`).join('')}`}
+A.af=x=>{S.af=x;audit()};
+audit();
+tab();render();
 }
 </script>
 </body></html>
