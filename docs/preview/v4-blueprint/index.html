@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab Inventory Blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a working product mock-up plus an engineer's audit file; plain, exact, no decoration.
+   IDEA: the app itself, live: sign in as any person and see exactly what they can open and press.
+   PICTURE: the clickable app in look B (black chrome, grey page, white cards with amber outline).
+   COLOUR and TYPE: user's chosen look B; Lato like the app; status colours only where they mean something.
+   LAYOUT: tabs Prototype / Who can do what / Audit / Flows / Questions; prototype first, notes under it. */
+:root{color-scheme:light;--bg:#f5f5f3;--pg:#fff;--ink:#141518;--ink2:#42464e;--ink3:#70757e;--blk:#111214;--blk2:#1f2024;--amb:#FCB026;--ambT:#965c00;--ambW:#fcb0262e;--line:#11121417;--line2:#11121433;--ok:#15803d;--okW:#15803d1a;--warn:#b26200;--warnW:#f0a33a29;--stop:#c82626;--stopW:#c8262617;--steel:#2563eb;--steelW:#2563eb17;--grey:#1112140f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lato,"Segoe UI",sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--steel);outline-offset:2px}
+.top{background:var(--blk);color:#fff;padding:14px max(4vw,16px) 0}
+.top h1{margin:0;font-size:clamp(24px,3.2vw,36px);font-weight:900;line-height:1.1;text-wrap:balance}
+.top p{margin:6px 0 14px;color:#c2c5cc;max-width:880px;font-size:15px}
+.brand{display:flex;gap:12px;align-items:center;margin-bottom:10px;color:#c2c5cc;font-size:14px}
+.logo{display:inline-flex;align-items:center;gap:6px;border:2px solid #fff;border-radius:6px;padding:2px 8px;font-weight:900;color:#fff}
+.logo i{width:10px;height:10px;background:var(--amb);display:inline-block}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tabs a{flex:none;color:#c2c5cc;text-decoration:none;padding:12px 16px;border-radius:10px 10px 0 0;font-weight:700;font-size:15px}
+.tabs a.on{background:var(--bg);color:var(--ink)}
+.tabs a b{background:var(--amb);color:var(--blk);border-radius:20px;padding:0 7px;font-size:12px;margin-left:6px}
+.band{padding:22px max(4vw,16px) 48px;max-width:1320px;margin:0 auto}
+.view{display:none}.view.on{display:block}
+h2{font-size:26px;line-height:1.15;margin:0 0 6px;font-weight:900}
+h3{font-size:18px;margin:0 0 8px}
+.lead{color:var(--ink2);max-width:900px;margin:0 0 18px}
+.card{background:var(--pg);border:2px solid var(--amb);border-radius:10px;padding:16px}
+.muted{color:var(--ink3);font-size:14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-size:12px;color:var(--ink3);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--line2);background:#fcb02612;white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap}
+.pill{display:inline-block;border-radius:20px;padding:1px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.p-ok{color:var(--ok);background:var(--okW)}.p-warn{color:var(--warn);background:var(--warnW)}.p-stop{color:var(--stop);background:var(--stopW)}
+.p-steel{color:var(--steel);background:var(--steelW)}.p-amb{color:var(--ambT);background:var(--ambW)}.p-grey{color:var(--ink2);background:var(--grey)}
+.new{background:var(--steel);color:#fff;border-radius:4px;padding:0 6px;font-size:11px;font-weight:900;margin-left:6px;vertical-align:2px}
+/* who bar */
+.who{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.who span.l{font-weight:700;font-size:14px;color:var(--ink2);margin-right:4px}
+.chip{border:2px solid var(--line2);background:#fff;border-radius:22px;padding:6px 14px;min-height:40px;font-size:14px;text-align:left;line-height:1.2}
+.chip small{display:block;color:var(--ink3);font-size:12px}
+.chip.on{border-color:var(--blk);background:var(--blk);color:#fff}.chip.on small{color:var(--amb)}
+.tog{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink2);margin-left:auto}
+.tog input{width:20px;height:20px;accent-color:var(--blk)}
+/* app frame */
+.app{display:grid;grid-template-columns:200px minmax(0,1fr);grid-template-rows:52px auto;border-radius:12px;overflow:hidden;border:1px solid var(--blk);box-shadow:0 18px 40px -24px #0008;background:var(--bg);min-height:640px}
+.abar{grid-column:1/3;background:var(--blk);color:#fff;display:flex;align-items:center;gap:12px;padding:0 14px;border-bottom:1px solid #fff2}
+.abar .t{font-weight:900}.abar .s{color:#8a8f98;font-size:13px}
+.abar .me{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px}
+.av{width:30px;height:30px;border-radius:50%;background:var(--amb);color:var(--blk);display:grid;place-items:center;font-weight:900;font-size:12px;flex:none}
+.rail{background:var(--blk);color:#c2c5cc;padding:10px 8px;display:flex;flex-direction:column;gap:2px}
+.rail .h{font-size:11px;font-weight:900;color:#8a8f98;padding:12px 10px 4px;letter-spacing:.04em}
+.rail button{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:8px;font-size:14px;color:#f3f3f3;min-height:20px}
+.rail button:hover{background:var(--ambW)}
+.rail button.on{background:var(--amb);color:var(--blk);font-weight:700}
+.rail button.lock{color:#5b6068;cursor:help}
+.rail button .c{margin-left:auto;background:#ffffff1f;border-radius:10px;padding:0 7px;font-size:12px}
+.rail button.on .c{background:var(--blk);color:var(--amb)}
+.rail .lab{margin:6px 4px 2px;padding:8px 10px;border:1px solid #ffffff24;border-radius:8px;font-size:13px}
+.rail .lab b{color:var(--amb)}
+.main{padding:18px;display:flex;flex-direction:column;gap:14px}
+.ph{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.ph .k{font-size:12px;color:var(--ambT);font-weight:700}
+.ph h4{margin:0;font-size:24px;font-weight:900;line-height:1.1}
+.ph .sub{font-size:13px;color:var(--ink3)}
+.ph .r{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.b{border:0;border-radius:8px;padding:9px 16px;font-weight:700;font-size:14px;min-height:40px;background:var(--amb);color:var(--blk)}
+.b.s{background:#fff;border:1px solid var(--line2)}.b.d{background:#fff;color:var(--stop);border:1px solid var(--stop)}
+.b.g{background:transparent;color:var(--ambT);padding:6px 8px;min-height:32px}
+.b[disabled]{opacity:.45;cursor:not-allowed}
+.why{font-size:12px;color:var(--stop);display:block;margin-top:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.kpi{background:#fff;border:2px solid var(--amb);border-radius:10px;padding:12px 14px}
+.kpi .v{font-size:30px;font-weight:900;line-height:1.1}
+.kpi .t{font-size:13px;font-weight:700}.kpi .x{font-size:12px;color:var(--ink3)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px}
+.acard{background:#fff;border:2px solid var(--amb);border-radius:10px;overflow:hidden}
+.acard>.hd{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#fcb02612;font-weight:900;font-size:15px}
+.acard>.hd .r{margin-left:auto}
+.acard>.bd{padding:12px 14px}
+.acard table tr.click{cursor:pointer}.acard table tr.click:hover td{background:#fcb02617}
+.empty{padding:22px;text-align:center;color:var(--ink3);font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.tile{all:unset;cursor:pointer;background:#fff;border:2px solid var(--amb);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.tile:hover{box-shadow:0 8px 20px -12px #0006}
+.tile .nm{font-size:20px;font-weight:900}.tile .fn{font-size:12px;font-weight:700;color:var(--ink3)}
+.tile .rl{margin-top:auto;padding-top:8px;font-size:13px}
+.tile.ghost{opacity:.4;cursor:default;border-style:dashed}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.form label{font-size:12px;font-weight:700;color:var(--ink2);display:flex;flex-direction:column;gap:4px}
+.form input,.form select,.form textarea,.cnt{border:1px solid #babec6;border-radius:8px;padding:8px 10px;background:#fff;font-size:16px;min-height:40px}
+.cnt{width:90px;text-align:right}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--amb);margin-left:6px}
+.tl li{position:relative;padding:0 0 10px 16px;font-size:13px}
+.tl li::before{content:"";position:absolute;left:-7px;top:5px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--amb)}
+.bar{height:8px;background:var(--line2);border-radius:4px;overflow:hidden;width:100px;display:inline-block;vertical-align:middle}
+.bar i{display:block;height:100%;background:var(--warn)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--blk);color:#fff;padding:12px 18px;border-radius:10px;border-left:6px solid var(--amb);font-size:14px;max-width:min(560px,92vw);opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+.toast.on{opacity:1}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px}
+.notes h3{font-size:15px}.notes ul{margin:0;padding-left:18px;font-size:14px}
+.qchip{all:unset;cursor:pointer;display:inline-block;border:1px solid var(--ambT);color:var(--ambT);border-radius:14px;padding:2px 10px;font-size:13px;font-weight:700;margin:3px 4px 0 0}
+.qchip.done{background:var(--ok);border-color:var(--ok);color:#fff}
+/* matrix */
+.mx td.c{text-align:center;font-weight:900}.mx td.y{color:var(--ok)}.mx td.o{color:var(--warn)}.mx td.no{color:#b8bcc4}
+/* flows */
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:8px 0 4px}
+.st{background:#fff;border:2px solid var(--amb);border-radius:8px;padding:8px 10px;font-size:13px;min-width:120px;flex:1 1 120px}
+.st b{display:block;font-size:14px}.st span{color:var(--ink3)}
+.ar{align-self:center;color:var(--ambT);font-weight:900}
+.side{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--ink2)}
+/* questions */
+.qtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2}
+.prog{flex:1 1 220px;height:10px;background:var(--line2);border-radius:5px;overflow:hidden}.prog i{display:block;height:100%;background:var(--ok)}
+.qsec{margin:22px 0 8px}
+.q{background:#fff;border:1px solid var(--line2);border-left:5px solid var(--amb);border-radius:8px;padding:14px 16px;margin-bottom:10px}
+.q.ans{border-left-color:var(--ok)}
+.q .id{font-weight:900;color:var(--ambT);margin-right:6px}
+.q p{margin:0 0 4px;font-weight:700}.q .w{font-size:13px;color:var(--ink3);margin:0 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{border:1px solid var(--line2);background:#fff;border-radius:8px;padding:8px 12px;font-size:14px;min-height:40px;text-align:left}
+.opt.on{background:var(--blk);color:#fff;border-color:var(--blk)}
+.opt .rec{font-size:11px;color:var(--ok);font-weight:900;display:block}
+.opt.on .rec{color:var(--amb)}
+.q textarea{width:100%;margin-top:8px;border:1px solid #babec6;border-radius:8px;padding:8px 10px;font-size:16px;min-height:40px;resize:vertical}
+.sev{font-weight:900;font-size:12px;border-radius:4px;padding:1px 7px;white-space:nowrap}
+.sev.C{background:var(--stop);color:#fff}.sev.H{background:var(--warn);color:#fff}.sev.M{background:var(--grey);color:var(--ink2)}
+.out{width:100%;min-height:160px;font:13px/1.4 Consolas,monospace;border:1px solid var(--line2);border-radius:8px;padding:10px}
+@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr)}.abar{grid-column:1}.rail{flex-direction:row;overflow-x:auto;padding:6px}.rail .h,.rail .lab{display:none}.rail button{flex:none}.grid2{grid-template-columns:minmax(0,1fr)}.tog{margin-left:0}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--ink3);font-size:12px}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<header class="top">
+  <div class="brand"><span class="logo"><i></i>JCB</span> Design Centre, Pune · Lab Inventory · blueprint for the next version</div>
+  <h1>Every page, every person, every button: check it before anything is built</h1>
+  <p>Sign in as any of five sample people, click through the app, and see what each one can open and press. Then answer the questions. Nothing here is the real app; no data leaves this page.</p>
+  <nav class="tabs" id="tabs">
+    <a href="#proto">Prototype</a><a href="#access">Who can do what</a><a href="#audit">What v3 misses</a><a href="#flows">Flows</a><a href="#questions">Questions <b id="qcount">0</b></a>
+  </nav>
+</header>
+
+<section class="band view" id="v-proto">
+  <div class="who" id="who"></div>
+  <div class="app" id="app"></div>
+  <div class="notes" id="notes"></div>
+  <p class="muted">Sample data: part numbers from your EDS import workbook; people, requests, loans and print jobs are invented to show each case.</p>
+</section>
+
+<section class="band view" id="v-access">
+  <h2>Powers add up: one person can hold several roles</h2>
+  <p class="lead">v3 picks one role per lab (the highest), so a Lab Lead is not a Manager and a Manager cannot issue. Proposed: each role gives a set of powers; a person gets every power of every role they hold in that lab, plus any role marked <b>All labs</b>. One rule always wins: nobody approves their own request.</p>
+  <div class="card scroll"><table class="mx" id="matrix"></table></div>
+  <h3 style="margin-top:22px">What each sample person gets</h3>
+  <div class="card scroll"><table id="people"></table></div>
+</section>
+
+<section class="band view" id="v-audit">
+  <h2>What v3 misses: 24 findings (5 critical) from reading the code and the setup</h2>
+  <p class="lead">Each row says what goes wrong, with a real example, and the fix. <span class="sev C">Critical</span> = data can be wrong or someone gets power they should not have. <span class="sev H">High</span> = daily work breaks or is slow. <span class="sev M">Medium</span> = missing feature people will ask for.</p>
+  <div class="card scroll"><table class="stack" id="audit"></table></div>
+</section>
+
+<section class="band view" id="v-flows">
+  <h2>How work moves through the app</h2>
+  <p class="lead">Each box is a status. Under it: who moves it to the next box. Side exits are below each chain. Items marked <span class="new">NEW</span> depend on your answers.</p>
+  <div id="flowbox"></div>
+</section>
+
+<section class="band view" id="v-questions">
+  <h2>Questions before building</h2>
+  <p class="lead">Tap one option per question; the green "Suggested" one is what I would build if you have no preference. Add notes anywhere. Your answers stay in this browser. When done, press <b>Copy answers</b> and paste them into the chat.</p>
+  <div class="qtools"><div class="prog"><i id="progbar"></i></div><span id="progtxt" class="muted"></span>
+    <label class="tog" style="margin-left:0"><input type="checkbox" id="onlyOpen"> Unanswered only</label>
+    <button class="b s" id="takeRec">Use all suggestions for unanswered</button><button class="b" id="copyAns">Copy answers</button></div>
+  <textarea class="out" id="outbox" readonly hidden></textarea>
+  <div id="qlist"></div>
+</section>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const TODAY='2026-12-06';
+const fd=d=>d?new Date(d+'T00:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short'}):'—';
+const inr=n=>'₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2});
+
+/* ---------------- labs, people, roles ---------------- */
+const LABS=[
+ {c:'EDS',n:'EDS Lab',f:'Electrical Distribution System',b:'Harness parts, wires, connectors, tools. Check a BOM, request material, track release.',m:['STOCK','REQUESTS','PURCHASING','COSTING','LEDGER']},
+ {c:'EC',n:'E&C Lab',f:'Electronics & Control',b:'Analysers, CAN tools, instruments and software licences. Issue, return, calibration.',m:['STOCK','REQUESTS','EQUIPMENT','LICENCES','PURCHASING','LEDGER']},
+ {c:'3DP',n:'3D Printing Lab',f:'Additive Manufacturing',b:'Filament, resin and printer spares. Request a print, track material and orders.',m:['STOCK','PRINT','EQUIPMENT','PURCHASING','LEDGER']}];
+const PEOPLE=[
+ {id:'asha',n:'Asha Kulkarni',t:'Design Engineer',r:[]},
+ {id:'ravi',n:'Ravi Patil',t:'EDS store keeper',r:[['EDS','Lab Admin']]},
+ {id:'neha',n:'Neha Joshi',t:'E&C lead, helps in 3DP',r:[['EC','Lab Lead'],['3DP','Lab Admin']]},
+ {id:'vikram',n:'Vikram Rao',t:'Engineering Manager',r:[['ALL','Manager']]},
+ {id:'owner',n:'You',t:'App Owner + EDS Lab Lead',r:[['ALL','App Owner'],['EDS','Lab Lead']]}];
+const CAP={view:'See stock and lab pages',raise:'Raise a material request',cancel:'Cancel or edit own request before approval',borrow:'Ask to borrow equipment / see own loans',printReq:'Request a 3D print',
+ approve:"Approve or reject others' requests",reserve:'Reserve and issue material',receive:'Receive stock (goods in)',adjust:'Adjust or scrap stock',count:'Do a stock take',equip:'Issue / return equipment, calibration',
+ lic:'Manage software licences and seats',printRun:'Run the print queue',purch:'Raise and track purchasing',costing:'Make job cards / invoices',ledger:'See stock transactions',
+ reports:'Reports and Excel export',cross:'Dashboard across all labs',team:'Add people and set roles in own lab',settings:'Lab settings and rules',labs:'Add labs, appoint Lab Leads, give All-labs roles',check:'System Check and View As'};
+const ADMIN=['view','raise','cancel','borrow','printReq','approve','reserve','receive','adjust','count','equip','lic','printRun','purch','costing','ledger'];
+const RC={Member:['view','raise','cancel','borrow','printReq'],
+ 'Lab Admin':ADMIN,'Lab Lead':[...ADMIN,'reports','team','settings'],
+ Manager:['view','raise','cancel','borrow','printReq','approve','ledger','reports','cross'],
+ 'App Owner':Object.keys(CAP)};
+const ROLES=['Member','Lab Admin','Lab Lead','Manager','App Owner'];
+const rolesIn=(p,lab)=>{const r=p.r.filter(x=>x[0]===lab||x[0]==='ALL').map(x=>x[1]);return r.length?r:['Member']};
+const caps=(p,lab)=>new Set(['Member',...rolesIn(p,lab)].flatMap(r=>RC[r]));
+const anyCap=(p,c)=>LABS.some(l=>caps(p,l.c).has(c));
+
+/* ---------------- sample data ---------------- */
+const ITEMS={EDS:[['MC000RVT1CXX1SQ001','Revine Tech 1 sq mm cable, black','M','Rack A-2',12,50,28,0],['P_CON_GEN_ASLY_002','Insulation tape','NO','Utility area',10,800,319,40],
+ ['MC00001A5XXXXX001','Wire CLA 2 sq mm','M','Rack A-1',20.96,1000,1000,120],['7238/0003','8 way MDK3 radio power fem housing','NO','L-2',44.1,25,32,8],
+ ['7212/0013','2 way Junior Power Timer housing','NO','L-1',28.11,27,2,0],['7210/0100','TS090 black cavity seal','NO','Seal box',3.28,20,20,0],
+ ['7219/0221','62 way MCP 1.5K tab housing, blue key C','NO','D1-3',0,2,2,0],['7243/0714','21 way Leavyseal cover 90° NC20','NO','D1-1',0,10,0,0]],
+ EC:[['EC-CON-010','Jumper wires F-F 20 cm (pack)','NO','Drawer 3',120,10,4,0],['EC-CON-022','Solder wire 0.8 mm','KG','Drawer 1',2400,2,3,0],['EC-CON-031','DT 12 pin test lead','NO','Cab 2',850,5,0,0]],
+ '3DP':[['3DP-PLA-BLK','PLA filament black 1.75 mm','KG','Shelf P1',1450,5,7.4,1.2],['3DP-PETG-NAT','PETG filament natural','KG','Shelf P1',1800,4,2.1,0],['3DP-RES-GRY','Resin grey standard','L','Cabinet R',6200,2,1,0],['3DP-NOZ-04','Nozzle 0.4 mm','NO','Spares box',350,6,9,0]]};
+const EQUIP={EC:[['EC-EQ-001','Vector CANcase VN1630A','AVAILABLE','','','2027-03-10'],['EC-EQ-002','Fluke 289 multimeter','ISSUED','Asha Kulkarni','2026-12-02','2027-01-05'],
+ ['EC-EQ-003','Tektronix MDO34 oscilloscope','AVAILABLE','','','2026-12-20'],['EC-EQ-004','PicoScope 4425A','REPAIR','','','']],
+ '3DP':[['3DP-PR-01','Prusa MK4 printer','AVAILABLE','','',''],['3DP-PR-02','Formlabs Form 3+ printer','AVAILABLE','','',''],['3DP-EQ-07','Wash and cure station','ISSUED','Neha Joshi','2026-12-09','']]};
+const LIC=[['LIC-001','WinCC Professional',5,3,'2027-02-28'],['LIC-002','EPLAN Electric P8',2,2,'2026-12-31'],['LIC-003','TIA Portal V18',6,4,'2027-06-30']];
+let JOBS=[['3DP-PJ-00013','Connector holder x4','Ravi Patil','','PETG','QUEUED',0,'2026-12-10'],['3DP-PJ-00012','Bracket fixture v3','Asha Kulkarni','Prusa MK4','PLA','PRINTING',60,'2026-12-08'],['3DP-PJ-00011','Dash panel clip x10','Neha Joshi','Form 3+','Resin','DONE',100,'2026-12-05']];
+const PURCH={EDS:[['EDS-PUR-00005','62 way MCP tab housing, blue key C',10,'EDS-REQ-00029','REQUIRED','',''],['EDS-PUR-00004','2 way Junior Power Timer housing',25,'EDS-REQ-00027','PR RAISED','PR 1100234',''],['EDS-PUR-00003','21 way Leavyseal cover NC20',20,'','PO RAISED','PR 1100198','PO 4500871']],
+ EC:[['EC-PUR-00002','DT 12 pin test lead',5,'','REQUIRED','','']],'3DP':[['3DP-PUR-00003','Resin grey standard',4,'','APPROVED','PR 1100240','']]};
+const MOVES=[['06 Dec 10:42','EDS','7238/0003','ISSUE',-6,'EDS-REQ-00027','Ravi Patil'],['05 Dec 16:10','EDS','MC00001A5XXXXX001','RECEIPT',500,'PO 4500866','Ravi Patil'],['05 Dec 11:02','EC','EC-CON-031','ISSUE',-2,'EC-REQ-00004','Neha Joshi'],['04 Dec 15:30','3DP','3DP-PLA-BLK','ISSUE',-0.6,'3DP-PJ-00011','Neha Joshi'],['03 Dec 09:15','EDS','7210/0100','ADJUST-',-4,'Count 30 Nov','Ravi Patil']];
+let REQS=[
+ {no:'EDS-REQ-00031',lab:'EDS',by:'Asha Kulkarni',on:'2026-12-05',st:'SUBMITTED',mc:'3CX',hp:'332/F1234',pc:'PRJ-2241',need:'2026-12-12',lines:[['7238/0003','8 way MDK3 radio power fem housing',12,0,0],['MC00001A5XXXXX001','Wire CLA 2 sq mm',40,0,0],['7212/0013','2 way Junior Power Timer housing',6,0,0]],h:[['05 Dec 14:20','Asha Kulkarni','Submitted']]},
+ {no:'EDS-REQ-00030',lab:'EDS',by:'You',on:'2026-12-04',st:'SUBMITTED',mc:'JS220',hp:'332/F1301',pc:'PRJ-2250',need:'2026-12-15',lines:[['P_CON_GEN_ASLY_002','Insulation tape',10,0,0]],h:[['04 Dec 09:02','You','Submitted']]},
+ {no:'EDS-REQ-00029',lab:'EDS',by:'Ravi Patil',on:'2026-12-03',st:'APPROVED',mc:'4CX',hp:'332/F1188',pc:'PRJ-2238',need:'2026-12-09',lines:[['7219/0221','62 way MCP 1.5K tab housing, blue key C',12,0,0],['7210/0100','TS090 black cavity seal',8,0,0]],h:[['03 Dec 10:00','Ravi Patil','Submitted'],['03 Dec 12:40','You','Approved']]},
+ {no:'EC-REQ-00004',lab:'EC',by:'Asha Kulkarni',on:'2026-12-02',st:'RESERVED',mc:'Telematics rig',hp:'',pc:'PRJ-2199',need:'2026-12-08',lines:[['EC-CON-010','Jumper wires F-F 20 cm (pack)',2,2,0]],h:[['02 Dec 11:30','Asha Kulkarni','Submitted'],['02 Dec 15:05','Neha Joshi','Approved'],['02 Dec 15:06','Neha Joshi','Reserved 2']]}];
+const TEAM=[['asha.kulkarni@jcb.com','Asha Kulkarni','—','Member (not listed)'],['ravi.patil@jcb.com','Ravi Patil','EDS','Lab Admin'],['neha.joshi@jcb.com','Neha Joshi','EC','Lab Lead'],['neha.joshi@jcb.com','Neha Joshi','3DP','Lab Admin'],['vikram.rao@jcb.com','Vikram Rao','ALL','Manager'],['you@jcb.com','You','ALL','App Owner'],['you@jcb.com','You','EDS','Lab Lead']];
+
+const PILL={SUBMITTED:'steel',APPROVED:'amb',RESERVED:'amb','PART ISSUED':'warn',ISSUED:'ok',COMPLETED:'grey',REJECTED:'stop',CANCELLED:'grey','SENT BACK':'warn',
+ AVAILABLE:'ok',REPAIR:'warn',OVERDUE:'stop',QUEUED:'grey',PRINTING:'steel',DONE:'ok',COLLECTED:'grey',REQUIRED:'stop','PR RAISED':'steel','PO RAISED':'amb',DELIVERED:'ok',RECEIVED:'grey',
+ 'IN STOCK':'ok','LOW STOCK':'warn','OUT OF STOCK':'stop',RECEIPT:'ok',ISSUE:'steel','ADJUST-':'warn',EXPIRING:'warn',ACTIVE:'ok','CAL DUE':'warn',OK:'ok',CHECK:'warn'};
+const tc=s=>s.toLowerCase().replace(/(^|[\s-])\w/g,m=>m.toUpperCase());
+const pill=s=>`<span class="pill p-${PILL[s]||'grey'}">${esc(s==='DONE'?'Done · Collect':tc(s))}</span>`;
+const istat=i=>i[6]<=0?'OUT OF STOCK':i[6]<=i[5]?'LOW STOCK':'IN STOCK';
+
+/* ---------------- state ---------------- */
+let S={p:PEOPLE[0],lab:null,pg:'labs',req:null,showLocked:false};
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),3200)};
+
+/* pages: title, module (null = global), needed power, shown in rail */
+const PG={labs:{t:'Choose a Lab',g:1},my:{t:'My Stuff',g:1,nw:1},inbox:{t:'Approvals Inbox',g:1,cap:'approve',nw:1},all:{t:'All Labs Dashboard',g:1,cap:'cross',nw:1},
+ home:{t:'Overview'},stock:{t:'Stock',m:'STOCK'},req:{t:'Requests',m:'REQUESTS'},newreq:{t:'New Request',m:'REQUESTS',cap:'raise',hide:1},reqd:{t:'Request',m:'REQUESTS',hide:1},
+ equip:{t:'Equipment',m:'EQUIPMENT'},lic:{t:'Software Licences',m:'LICENCES'},print:{t:'Print Jobs',m:'PRINT'},purch:{t:'Purchasing',m:'PURCHASING',cap:'purch'},
+ count:{t:'Stock Take',m:'STOCK',cap:'count',nw:1},cost:{t:'Job Costing',m:'COSTING',cap:'costing'},ledger:{t:'Stock Transactions',m:'LEDGER',cap:'ledger'},reports:{t:'Reports',cap:'reports',nw:1},
+ team:{t:'Team & Roles',adm:1,cap:'team'},settings:{t:'Lab Settings',adm:1,cap:'settings'},check:{t:'System Check',adm:1,cap:'check'}};
+function lockReason(k){const g=PG[k];if(!g)return'';const L=S.lab&&LABS.find(l=>l.c===S.lab);
+ if(!g.g&&!L)return'Open a lab first';
+ if(g.m&&L&&!L.m.includes(g.m))return`${L.n} does not use ${g.t} (Lab Settings → modules)`;
+ if(g.cap){const ok=g.g?anyCap(S.p,g.cap):caps(S.p,S.lab).has(g.cap);if(!ok)return`Needs: ${CAP[g.cap]}. ${S.p.n==='You'?'':S.p.n.split(' ')[0]+' does not have it here.'}`}
+ return''}
+function go(k,extra){if(lockReason(k)){toast(lockReason(k));return}S.pg=k;Object.assign(S,extra||{});render()}
+
+/* ---------------- shell ---------------- */
+function rail(){const L=S.lab&&LABS.find(l=>l.c===S.lab);const cnt=k=>{
+  if(k==='req'&&L){const c=caps(S.p,S.lab).has('approve')?REQS.filter(r=>r.lab===S.lab&&r.st==='SUBMITTED'&&r.by!==S.p.n).length:REQS.filter(r=>r.lab===S.lab&&r.by===S.p.n&&!['COMPLETED','REJECTED','CANCELLED'].includes(r.st)).length;return c}
+  if(k==='inbox')return REQS.filter(r=>r.st==='SUBMITTED'&&r.by!==S.p.n&&caps(S.p,r.lab).has('approve')).length;
+  if(k==='my')return REQS.filter(r=>r.by===S.p.n&&!['COMPLETED','REJECTED','CANCELLED'].includes(r.st)).length+Object.values(EQUIP).flat().filter(e=>e[3]===S.p.n).length;return 0};
+ const b=k=>{const why=lockReason(k);if(PG[k].hide)return'';if(why&&!S.showLocked)return'';const c=why?0:cnt(k);
+  return `<button class="${S.pg===k?'on':''} ${why?'lock':''}" data-go="${k}" title="${esc(why)}">${why?'🔒 ':''}${esc(PG[k].t)}${PG[k].nw?'<span class="new">NEW</span>':''}${c?`<span class="c">${c}</span>`:''}</button>`};
+ let h='<div class="h">EVERYWHERE</div>'+['labs','my','inbox','all'].map(b).join('');
+ if(L){h+=`<div class="lab">Lab: <b>${esc(L.n)}</b><br><span style="font-size:12px">${esc(rolesIn(S.p,S.lab).join(' + '))}</span></div>`;
+  h+='<div class="h">THIS LAB</div>'+['home','stock','req','equip','lic','print','purch','count','cost','ledger','reports'].map(b).join('');
+  const a=['team','settings','check'].map(b).join('');if(a)h+='<div class="h">LAB ADMIN</div>'+a}
+ return h}
+function render(){const p=S.p;const L=S.lab&&LABS.find(l=>l.c===S.lab);
+ $('who').innerHTML='<span class="l">Signed in as</span>'+PEOPLE.map(x=>`<button class="chip ${x===p?'on':''}" data-who="${x.id}">${esc(x.n)}<small>${esc(x.t)}</small></button>`).join('')+
+  `<label class="tog"><input type="checkbox" id="showLocked" ${S.showLocked?'checked':''}> Show pages this person cannot open</label>`;
+ const ini=p.n==='You'?'YO':p.n.split(' ').map(w=>w[0]).join('');
+ $('app').innerHTML=`<div class="abar"><span class="logo"><i></i>JCB</span><span class="t">Lab Inventory</span><span class="s">${L?esc(L.n):'Design Centre, Pune'}</span>
+  <span class="me"><span>${esc(p.n)} · <span style="color:#fcb026">${esc(L?rolesIn(p,S.lab).join(' + '):p.r.length?'roles in '+[...new Set(p.r.map(r=>r[0]))].join(', '):'Member')}</span></span><span class="av">${esc(ini)}</span></span></div>
+  <nav class="rail">${rail()}</nav><main class="main">${(VIEWS[S.pg]||VIEWS.labs)()}</main>`;
+ notes()}
+
+/* ---------------- helpers for views ---------------- */
+const head=(k,t,sub,right='')=>`<div class="ph"><div><div class="k">${esc(k)}</div><h4>${esc(t)}</h4><div class="sub">${esc(sub)}</div></div><div class="r">${right}</div></div>`;
+const card=(t,body,right='')=>`<div class="acard"><div class="hd">${t}<span class="r">${right}</span></div>${body}</div>`;
+const tbl=(cols,rows,click)=>rows.length?`<div class="scroll"><table class="stack"><thead><tr>${cols.map(c=>`<th class="${c[1]||''}">${esc(c[0])}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr ${click?`class="click" ${click(r)}`:''}>${r.cells.map((c,i)=>`<td class="${cols[i][1]||''}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<div class="empty">Nothing here</div>';
+const btn=(label,cap,act,kind='',extraWhy='')=>{const ok=cap===true||(cap&&caps(S.p,S.lab).has(cap));const why=extraWhy||(!ok?`Needs: ${CAP[cap]}`:'');
+ if(why&&!S.showLocked&&!extraWhy)return'';return `<span><button class="b ${kind}" data-act="${act}" ${why?'disabled':''}>${esc(label)}</button>${why?`<span class="why">${esc(why)}</span>`:''}</span>`};
+const L=()=>LABS.find(l=>l.c===S.lab);
+const reqRow=r=>({cells:[`<b>${esc(r.no)}</b><br><span class="muted">${esc(r.hp||r.mc)}</span>`,`${esc(r.by)}<br><span class="muted">${fd(r.on)}</span>`,esc(r.lab),pill(r.st)],no:r.no});
+const reqCols=[['Request'],['Raised by'],['Lab'],['Status']];
+const openReq=r=>!['COMPLETED','REJECTED','CANCELLED'].includes(r.st);
+
+const VIEWS={
+labs(){const my=c=>REQS.filter(r=>r.lab===c&&r.by===S.p.n&&openReq(r)).length;
+ return head('Welcome, '+S.p.n.split(' ')[0],'Choose a lab','Signed in with Microsoft. Your role is shown on each lab.')+
+ `<div class="tiles">${LABS.map(l=>`<button class="tile" data-lab="${l.c}"><span class="nm">${esc(l.n)}</span><span class="fn">${esc(l.f)}</span><span class="muted">${esc(l.b)}</span><span class="rl">You: <b>${esc(rolesIn(S.p,l.c).join(' + '))}</b>${my(l.c)?` · ${my(l.c)} open request(s)`:''}</span></button>`).join('')}
+ <div class="tile ghost"><span class="nm">+ Future lab</span><span class="muted">One row in the Labs list, no app change.</span></div></div>`},
+my(){const p=S.p.n;const rq=REQS.filter(r=>r.by===p);const ln=Object.entries(EQUIP).flatMap(([lab,a])=>a.filter(e=>e[3]===p).map(e=>[lab,...e]));const jb=JOBS.filter(j=>j[2]===p);
+ return head('Everything of yours, all labs','My Stuff','Requests, things you borrowed, print jobs. Overdue first.')+
+ `<div class="grid2">${card('My requests',tbl(reqCols,rq.map(reqRow),r=>`data-req="${r.no}"`))}
+ ${card('Borrowed by me',tbl([['Item'],['Due back','n'],['']],ln.map(e=>({cells:[`<b>${esc(e[2])}</b><br><span class="muted">${esc(e[1])} · ${esc(e[0])}</span>`,fd(e[5]),e[5]<TODAY?pill('OVERDUE'):pill('ISSUED')]}))))}</div>`+
+ card('My print jobs',tbl([['Job'],['Printer'],['Status']],jb.map(j=>({cells:[`<b>${esc(j[0])}</b><br><span class="muted">${esc(j[1])}</span>`,esc(j[3]||'Not set'),pill(j[5])]}))))},
+inbox(){const r=REQS.filter(x=>x.st==='SUBMITTED'&&caps(S.p,x.lab).has('approve'));
+ return head('Across every lab you approve for','Approvals Inbox','One list, oldest first. Your own requests are shown but locked.')+
+ card('Waiting for a decision · '+r.filter(x=>x.by!==S.p.n).length,tbl([['Request'],['Raised by'],['Lab'],['Status'],['']],r.map(x=>({cells:[...reqRow(x).cells,x.by===S.p.n?'<span class="why">Yours: someone else approves</span>':'<span class="muted">Open ›</span>'],no:x.no})),x=>`data-req="${x.no}"`))},
+all(){return head('Read-only, every lab','All Labs Dashboard','For managers: one screen instead of opening each lab.')+
+ `<div class="scroll"><table class="stack" style="background:#fff;border:2px solid var(--amb);border-radius:10px"><thead><tr><th>Lab</th><th class="n">Open requests</th><th class="n">Waiting approval</th><th class="n">Low / out</th><th class="n">Equipment overdue</th><th class="n">Purchasing open</th></tr></thead><tbody>${LABS.map(l=>`<tr><td><b>${esc(l.n)}</b></td><td class="n">${REQS.filter(r=>r.lab===l.c&&openReq(r)).length}</td><td class="n">${REQS.filter(r=>r.lab===l.c&&r.st==='SUBMITTED').length}</td><td class="n">${(ITEMS[l.c]||[]).filter(i=>istat(i)!=='IN STOCK').length}</td><td class="n">${(EQUIP[l.c]||[]).filter(e=>e[2]==='ISSUED'&&e[4]<TODAY).length}</td><td class="n">${(PURCH[l.c]||[]).filter(x=>x[4]!=='RECEIVED').length}</td></tr>`).join('')}</tbody></table></div>`},
+home(){const l=L(),c=caps(S.p,S.lab),it=ITEMS[S.lab]||[],rq=REQS.filter(r=>r.lab===S.lab);const act=c.has('approve')||c.has('reserve');
+ const list=act?rq.filter(r=>['SUBMITTED','APPROVED','RESERVED','PART ISSUED'].includes(r.st)):rq.filter(r=>r.by===S.p.n&&openReq(r));
+ const k=(v,t,x,col='')=>`<div class="kpi"><div class="v" style="color:${col}">${v}</div><div class="t">${esc(t)}</div><div class="x">${esc(x)}</div></div>`;
+ const low=it.filter(i=>istat(i)!=='IN STOCK');
+ return head(l.n+' · '+l.f,'Overview','Live from the lab lists',`${btn('↻ Refresh',true,'refresh','s')}${l.m.includes('REQUESTS')?btn('+ New Request','raise','newreq'):l.m.includes('PRINT')?btn('+ New Print Request','printReq','newprint'):''}`)+
+ `<div class="kpis">${k(rq.filter(openReq).length,'Open requests',rq.filter(r=>r.st==='SUBMITTED').length+' waiting for approval')}${k((EQUIP[S.lab]||[]).filter(e=>e[2]==='ISSUED').length,'Equipment out','issued to people')}${k(low.length,'Low stock',' at or below reorder level',low.length?'var(--warn)':'')}${k(it.filter(i=>i[6]<=0).length,'Out of stock','parts at zero',it.some(i=>i[6]<=0)?'var(--stop)':'')}</div>
+ <div class="grid2">${l.m.includes('REQUESTS')?card(act?'Needs your action':'Your open requests',tbl(reqCols,list.map(reqRow),r=>`data-req="${r.no}"`),'<button class="b g" data-go="req">All requests ›</button>'):card('Print queue',tbl([['Job'],['By'],['Status']],JOBS.map(j=>({cells:[`<b>${esc(j[0])}</b><br><span class="muted">${esc(j[1])}</span>`,esc(j[2]),pill(j[5])]}))))}
+ ${card('Low and out of stock',tbl([['Part'],['On hand','n'],['Level']],low.map(i=>({cells:[`<b>${esc(i[0])}</b><br><span class="muted">${esc(i[1])}</span>`,`${i[6]} / ${i[5]}`,`<span class="bar"><i style="width:${Math.max(4,Math.min(100,100*i[6]/Math.max(1,i[5])))}%;background:${i[6]<=0?'var(--stop)':'var(--warn)'}"></i></span>`]}))))}</div>`},
+stock(){const c=caps(S.p,S.lab);const it=ITEMS[S.lab]||[];
+ return head(L().n,'Stock','Free = on hand − reserved. Stock is never typed in; it moves only through receipts, issues, returns and adjustments.',btn('+ Add Item','receive','additem','s')+btn('Stock Movement','receive','move'))+
+ card('Items · '+it.length,tbl([['Part'],['Location'],['UOM'],['On hand','n'],['Reserved','n'],['Free','n'],['Unit cost','n'],['Status']],it.map(i=>({cells:[`<b>${esc(i[0])}</b><br><span class="muted">${esc(i[1])}</span>`,esc(i[3]),esc(i[2]),i[6],i[7],(i[6]-i[7]).toFixed(i[2]==='NO'?0:1),i[4]?inr(i[4]):'<span class="why">no price</span>',pill(istat(i))]}))),c.has('receive')?'':'<span class="muted">View only</span>')},
+req(){const c=caps(S.p,S.lab);const rq=REQS.filter(r=>r.lab===S.lab&&(c.has('approve')||c.has('reserve')||r.by===S.p.n));
+ return head(L().n,'Requests',c.has('approve')||c.has('reserve')?'Every request in this lab':'Only your own requests (others are private)',btn('+ New Request','raise','newreq'))+card('Requests · '+rq.length,tbl(reqCols,rq.map(reqRow),r=>`data-req="${r.no}"`))},
+newreq(){return head(L().n,'New Request','Step 1: paste the BOM. Step 2: check stock. Step 3: project details. Step 4: submit.')+
+ card('1 · Paste BOM (part number first, quantity last)',`<div class="bd"><textarea class="out" style="min-height:90px">7238/0003\t12\nMC00001A5XXXXX001\t40\n7212/0013\t6</textarea><p class="muted">Or type lines one by one. Excel copy, comma or semicolon all work.</p></div>`)+
+ card('2 · Stock check',tbl([['Part'],['Need','n'],['Free','n'],['Result']],[['7238/0003',12,24,'AVAILABLE'],['MC00001A5XXXXX001',40,880,'AVAILABLE'],['7212/0013',6,2,'SHORTAGE']].map(x=>({cells:[`<b>${x[0]}</b>`,x[1],x[2],`<span class="pill p-${x[3]==='AVAILABLE'?'ok':'warn'}">${tc(x[3])}</span>`]}))))+
+ card('3 · Project details',`<div class="bd form"><label>Project code *<input value="PRJ-2241"></label><label>Machine<input value="3CX"></label><label>Harness part no. * (EDS)<input value="332/F1234"></label><label>Cost centre <span class="new">ASK</span><input></label><label>Required by *<input type="date" value="2026-12-12"></label><label>Priority <span class="new">NEW</span><select><option>Normal</option><option>Urgent</option></select></label></div>`)+
+ `<div class="ph"><div class="r">${btn('Submit Request','raise','submit')}</div></div>`},
+reqd(){const r=REQS.find(x=>x.no===S.req)||REQS[0];const c=caps(S.p,r.lab);const mine=r.by===S.p.n;const st=r.st;let a='';
+ if(mine&&st==='SUBMITTED')a+=btn('Edit','cancel','edit','s')+btn('Cancel Request','cancel','cancel','d');
+ if(st==='SUBMITTED'){if(mine&&c.has('approve'))a+='<span class="why" style="align-self:center">🔒 You raised this, so you cannot approve it. Another approver decides.</span>';else a+=btn('Send Back','approve','sendback','s')+btn('Reject','approve','reject','d')+btn('Approve','approve','approve')}
+ if(['APPROVED','RESERVED','PART ISSUED'].includes(st))a+=btn(st==='APPROVED'?'Reserve Stock':'Reserve Again','reserve','reserve','s');
+ if(['RESERVED','PART ISSUED'].includes(st))a+=btn('Issue Material','reserve','issue');
+ if(st==='ISSUED')a+=btn('Return Unused','reserve','return','s')+btn('Mark Completed','reserve','complete');
+ const hint={SUBMITTED:'Waiting for approval.',APPROVED:'Approved. The store reserves stock next.',RESERVED:'Stock is held. Collect it from the store.','PART ISSUED':'Part handed over; the rest is coming.',ISSUED:'Everything handed over.',REJECTED:'Rejected.',CANCELLED:'Cancelled.','SENT BACK':'Sent back for changes: edit and submit again.'}[st]||'';
+ return head(r.lab+' · raised by '+r.by+' on '+fd(r.on),r.no,`${r.mc} · ${r.hp||'—'} · ${r.pc} · needed by ${fd(r.need)}`,pill(st))+
+ `<div class="ph"><span class="muted">${esc(hint)}</span><div class="r">${a||'<span class="muted">No action for you at this step.</span>'}</div></div>`+
+ `<div class="grid2">${card('Lines · '+r.lines.length,tbl([['Part'],['Asked','n'],['Reserved','n'],['Issued','n']],r.lines.map(x=>({cells:[`<b>${esc(x[0])}</b><br><span class="muted">${esc(x[1])}</span>`,x[2],x[3],x[4]]}))))}
+ ${card('History',`<div class="bd"><ul class="tl">${r.h.map(e=>`<li><b>${esc(e[2])}</b><br><span class="muted">${esc(e[0])} · ${esc(e[1])}</span></li>`).join('')}</ul></div>`)}</div>`},
+equip(){const e=EQUIP[S.lab]||[];return head(L().n,'Equipment','Who has what, when it is due back, when it needs calibration.',btn('+ Add Equipment','equip','additem','s'))+
+ card('Equipment · '+e.length,tbl([['Asset'],['Status'],['Holder'],['Due back','n'],['Calibration','n'],['']],e.map(x=>{const od=x[2]==='ISSUED'&&x[4]<TODAY,cd=x[5]&&x[5]<='2027-01-05';
+ return{cells:[`<b>${esc(x[0])}</b><br><span class="muted">${esc(x[1])}</span>`,pill(od?'OVERDUE':x[2]),esc(x[3]||'—'),fd(x[4]),x[5]?(cd?pill('CAL DUE')+' ':'')+fd(x[5]):'—',
+ x[2]==='AVAILABLE'?btn('Issue','equip','eissue','s')+btn('Book','borrow','book','g'):x[2]==='ISSUED'?btn('Return','equip','ereturn','s'):'']}})))},
+lic(){return head(L().n,'Software Licences','Seats in use and renewal dates.',btn('+ Add Licence','lic','additem','s'))+
+ card('Licences',tbl([['Software'],['Seats','n'],['Renews','n'],['Status'],['Seat holders']],LIC.map(x=>({cells:[`<b>${esc(x[1])}</b><br><span class="muted">${esc(x[0])}</span>`,`${x[3]} / ${x[2]}`,fd(x[4]),pill(x[4]<='2027-01-05'?'EXPIRING':'ACTIVE'),'<span class="muted">Named holders? see Q E1</span>']}))))},
+print(){const c=caps(S.p,S.lab);return head(L().n,'Print Jobs','Queue, progress, collection. Material used comes off stock when a job is marked done.',btn('+ New Print Request','printReq','newprint'))+
+ card('Jobs',tbl([['Job'],['Requested by'],['Printer / material'],['Needed','n'],['Progress'],['Status'],['']],JOBS.map(j=>({cells:[`<b>${esc(j[0])}</b><br><span class="muted">${esc(j[1])}</span>`,esc(j[2]),esc((j[3]||'Not set')+' · '+j[4]),fd(j[7]),`<span class="bar"><i style="width:${j[6]}%;background:var(--steel)"></i></span> ${j[6]}%`,pill(j[5]),
+ j[5]==='QUEUED'?btn('Start','printRun','pstart','s'):j[5]==='PRINTING'?btn('Done','printRun','pdone','s'):j[5]==='DONE'?btn('Collected','printRun','pcol','s'):'']}))))},
+purch(){const p=PURCH[S.lab]||[];return head(L().n,'Purchasing','Shortfalls from requests land here by themselves. Track PR → PO → delivery → received into stock.',btn('+ Purchase Line','purch','addp','s'))+
+ card('Open lines · '+p.length,tbl([['Line'],['Qty','n'],['For request'],['PR / PO'],['Stage'],['']],p.map(x=>({cells:[`<b>${esc(x[0])}</b><br><span class="muted">${esc(x[1])}</span>`,x[2],esc(x[3]||'—'),esc([x[5],x[6]].filter(Boolean).join(' · ')||'—'),pill(x[4]),btn('Next Stage','purch','pnext','s')]}))))},
+count(){const it=ITEMS[S.lab]||[];return head(L().n,'Stock Take','Count shelves, type what you see. Differences go to the Lab Lead before stock changes.',btn('Submit Count for Approval','count','csubmit'))+
+ card('Count sheet · Rack and bin order',tbl([['Part'],['Location'],['System','n'],['Counted','n'],['Difference','n']],it.map((i,n)=>({cells:[`<b>${esc(i[0])}</b><br><span class="muted">${esc(i[1])}</span>`,esc(i[3]),i[6],`<input class="cnt" inputmode="decimal" value="${n===5?16:i[6]}" aria-label="Counted ${esc(i[0])}">`,n===5?'<b style="color:var(--stop)">−4</b>':'0']}))))},
+cost(){return head(L().n,'Job Costing','Job card per request: material at unit cost + assembly + transport, using the lab rates.',btn('+ New Job Card','costing','addjc'))+
+ card('Job cards',tbl([['Job card'],['Request'],['Material','n'],['Assembly','n'],['Total','n'],['Status']],[['EDS-JC-00007','EDS-REQ-00027',1840.5,2400,4640.5,'ISSUED'],['EDS-JC-00008','EDS-REQ-00029',0,0,0,'DRAFT']].map(x=>({cells:[`<b>${x[0]}</b>`,x[1],inr(x[2]),inr(x[3]),`<b>${inr(x[4])}</b>`,`<span class="pill p-grey">${tc(x[5])}</span>`]}))))},
+ledger(){return head(L().n,'Stock Transactions','Every stock change, who made it and why. Nobody can edit or delete a row.',btn('Export to Excel','reports','export','s'))+
+ card('Latest',tbl([['When'],['Part'],['Type'],['Qty','n'],['Reference'],['By']],MOVES.filter(m=>m[1]===S.lab).map(m=>({cells:[esc(m[0]),`<b>${esc(m[2])}</b>`,pill(m[3]),m[4]>0?'+'+m[4]:m[4],esc(m[5]),esc(m[6])]}))))},
+reports(){const d=[['PRJ-2241',18400],['PRJ-2238',9200],['PRJ-2199',4100],['PRJ-2250',1200]];const mx=18400;
+ return head(L()?L().n:'All labs','Reports','Pick a report, pick a month, export to Excel.',btn('Export to Excel','reports','export'))+
+ `<div class="grid2">${card('Material issued by project · Nov 2026',`<div class="bd">${d.map(x=>`<div style="display:grid;grid-template-columns:90px minmax(0,1fr) 80px;gap:8px;align-items:center;margin:6px 0;font-size:13px"><b>${x[0]}</b><span style="height:14px;background:var(--amb);border-radius:3px;width:${100*x[1]/mx}%"></span><span style="text-align:right">${inr(x[1])}</span></div>`).join('')}</div>`)}
+ ${card('Other reports',`<div class="bd"><ul style="margin:0;padding-left:18px;font-size:14px"><li>Stock value by category</li><li>Consumption by person / project / month</li><li>Overdue equipment and calibration</li><li>Purchasing age (days in each stage)</li><li>Slow-moving and dead stock</li><li>Stock-take differences</li></ul><p class="muted">Which of these you need: Q J1.</p></div>`)}</div>`},
+team(){const c=caps(S.p,S.lab);const own=c.has('labs');const rows=TEAM.filter(t=>t[2]===S.lab||t[2]==='ALL');
+ return head('Lab admin','Team & Roles','Roles follow the Microsoft sign-in. No passwords. Not listed = Member.',btn('+ Add Person','team','addperson'))+
+ `<div class="acard" style="border-color:var(--steel)"><div class="bd" style="color:var(--steel);font-size:14px">${own?'App Owner: you can appoint Lab Leads and give All-labs roles.':'Lab Lead: you can add Members, Lab Admins and Managers <b>for this lab only</b>. Lab Leads and All-labs roles are set by the App Owner. You cannot change your own row.'}</div></div>`+
+ card('People · '+rows.length,tbl([['Person'],['Lab'],['Role'],['']],rows.map(t=>{const lockRow=(t[2]==='ALL'||t[3]==='Lab Lead')&&!own;const self=t[1]===S.p.n;
+ return{cells:[`<b>${esc(t[1])}</b><br><span class="muted">${esc(t[0])}</span>`,t[2]==='ALL'?'All labs':esc(t[2]),`<span class="pill p-amb">${esc(t[3])}</span>`,
+ self?'<span class="muted">You</span>':lockRow?'<span class="muted">🔒 App Owner only</span>':btn('Change','team','chrole','s')+btn('Remove','team','rmrole','d')]}})))},
+settings(){return head('Lab admin','Lab Settings','Rules live here, not in code: change them without a new app version.',btn('Save','settings','save'))+
+ `<div class="grid2">${card('Modules this lab uses',`<div class="bd form">${['Stock','Requests','Equipment','Licences','Print jobs','Purchasing','Job costing','Transactions','Stock take'].map(m=>`<label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" ${L().m.join().toLowerCase().includes(m.split(' ')[0].toLowerCase())?'checked':''}> ${m}</label>`).join('')}</div>`)}
+ ${card('Rules <span class="new">NEW</span>',`<div class="bd form"><label>Low stock at % of reorder level<input value="20"></label><label>Requests above this value need a Manager too (₹)<input value="25000"></label><label>Loan days by default<input value="7"></label><label>Calibration reminder (days before)<input value="30"></label><label>Mandatory on a request<select><option>Project code, Harness PN</option></select></label><label>Notify by<select><option>Outlook email</option><option>Teams</option><option>Both</option></select></label></div>`)}</div>`},
+check(){const rows=[['Labs','3 rows','OK'],['LabMembers','99 rows','OK'],['LabItems','422 rows','OK'],['LabMoves','775 rows','OK'],['LabRequests','31 rows','OK'],['Office 365 Users','You','OK'],['Power Fx 1.0','On','OK'],['Data row limit','2000','OK'],['Your roles',S.p.r.map(r=>r[0]+': '+r[1]).join(', ')||'Member everywhere','OK'],['Requests in this lab vs limit','31 / 2000','OK']];
+ return head('App Owner','System Check','Every list as this app sees it, plus “View As”.',btn('View As…','check','viewas','s'))+card('Checks',tbl([['Check'],['Value'],['']],rows.map(r=>({cells:[`<b>${esc(r[0])}</b>`,esc(r[1]),pill(r[2])]}))))}
+};
+
+/* ---------------- actions ---------------- */
+const now=()=>new Date().toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}).replace(',','');
+function act(a){const r=REQS.find(x=>x.no===S.req);const step=(st,msg,what)=>{r.st=st;r.h.push([now(),S.p.n,what||tc(st)]);toast(r.no+' '+msg);render()};
+ const M={approve:()=>step('APPROVED','approved. The requester gets an email (Q I2).'),reject:()=>{step('REJECTED','rejected. Reason required (Q B5).','Rejected: reason typed by approver')},
+  sendback:()=>step('SENT BACK','sent back for changes.','Sent back: please split the wire into two lines'),cancel:()=>step('CANCELLED','cancelled.'),
+  edit:()=>toast('Edit opens the same form as New Request, only until it is approved (Q B7).'),
+  reserve:()=>{r.lines.forEach(l=>{const it=(ITEMS[r.lab]||[]).find(i=>i[0]===l[0]);const free=it?Math.max(0,it[6]-it[7]):0;const t=Math.min(free,l[2]-l[3]-l[4]);l[3]+=t;if(it)it[7]+=t});
+   step('RESERVED','stock reserved. Short lines went to Purchasing.','Reserved what was free; short lines to Purchasing')},
+  issue:()=>{r.lines.forEach(l=>{const it=(ITEMS[r.lab]||[]).find(i=>i[0]===l[0]);if(it){it[6]-=l[3];it[7]-=l[3]}l[4]+=l[3];l[3]=0});const done=r.lines.every(l=>l[4]>=l[2]);
+   step(done?'ISSUED':'PART ISSUED',done?'fully issued. Collected by recorded (Q B9).':'part issued; the rest waits for stock.','Issued to '+r.by)},
+  return:()=>toast('Return Unused: type what came back per line; stock goes up and the job cost goes down (Q B10).'),complete:()=>step('COMPLETED','closed.'),
+  submit:()=>{const n='EDS-REQ-000'+(32+REQS.length-4);REQS.unshift({no:n,lab:S.lab,by:S.p.n,on:TODAY,st:'SUBMITTED',mc:'3CX',hp:'332/F1234',pc:'PRJ-2241',need:'2026-12-12',lines:[['7238/0003','8 way MDK3 radio power fem housing',12,0,0],['MC00001A5XXXXX001','Wire CLA 2 sq mm',40,0,0],['7212/0013','2 way Junior Power Timer housing',6,0,0]],h:[[now(),S.p.n,'Submitted']]});S.req=n;S.pg='reqd';toast(n+' submitted. The approvers get an email.');render()},
+  refresh:()=>toast('Up to date.'),newreq:()=>go('newreq'),newprint:()=>{if(!S.lab||!L().m.includes('PRINT')){S.lab='3DP'}go('print');toast('New print request: name, file link, material, quantity, needed by.')},
+  pstart:()=>toast('Job started on a printer.'),pdone:()=>toast('Marked done; material used comes off stock; requester gets a “collect it” message.'),pcol:()=>toast('Collected.'),
+  csubmit:()=>toast('Count sent to the Lab Lead: 1 difference (TS090 seal, −4). Stock changes only after approval.'),
+  viewas:()=>toast('View As: pick a person; the app shows exactly their pages and buttons. Nothing is saved while viewing.'),
+  addperson:()=>toast(caps(S.p,S.lab).has('labs')?'Add person: any role, any lab, including All labs.':'Add person: role list offers Member, Lab Admin, Manager; lab is fixed to this lab.'),
+  export:()=>toast('Downloads an .xlsx of what is on screen.')};
+ (M[a]||(()=>toast('Opens the form for this action.')))()}
+
+/* ---------------- notes under the prototype ---------------- */
+const NOTE={
+ labs:['Tiles show your role per lab.','Same as v3.','Lab tile shows how many of your requests are open.',['A1','A3','L3']],
+ my:['Engineer had to open each lab and dig for their requests and loans.','One page: all my requests, borrowed items, print jobs, overdue first.','Missing in v3.',['A10','D2']],
+ inbox:['Manager opens every lab to find work.','One list of everything waiting for my decision, in all labs.','Own requests locked.',['B1','B2','B4']],
+ all:['No cross-lab view.','Read-only table per lab for managers.','Numbers click through to the lab.',['J3','A7']],
+ home:['Same KPIs for everyone.','Admins see “Needs your action”; engineers see their own requests.','Same as v3, kept.',['K1']],
+ stock:['Items, free stock, status.','Adds “no price” flag, photos and barcodes if you want them.','Stock still never typed in.',['C1','C2','C3','C10','C11','C12']],
+ req:['Everyone in the lab saw every request.','Engineers see only their own; admins see all.','Privacy choice is yours.',['B13','B8']],
+ newreq:['Paste BOM, check, submit.','Adds priority and cost centre if you want them.','Same flow, fewer clicks.',['B8','B11','B12']],
+ reqd:['Approve button showed on your own request; reject had no reason; no “send back”.','Self-approval blocked, reject needs a reason, Send Back, Edit before approval, Return Unused.','Try it: sign in as You and open EDS-REQ-00030.',['B1','B3','B4','B5','B6','B7','B9','B10']],
+ equip:['Issue / return / calibration.','Adds advance booking, overdue reminders, certificate upload.','Asha’s multimeter is overdue: see My Stuff.',['D1','D2','D3','D4','D5','D6']],
+ lic:['Seat count only.','Named seat holders, renewal reminders.','Licence keys are never stored.',['E1','E2','E3','E4']],
+ print:['Queue and progress.','Optional approval, auto material deduction, cost to project.','',['F1','F2','F3','F4','F5']],
+ purch:['Everyone could see it.','Only store, lead, owner; manager optional.','Tracks PR/PO numbers from SAP.',['G1','G2','G3','G4','G5']],
+ count:['Did not exist: corrections one by one with no approval.','Count sheet in shelf order, differences approved by the Lab Lead.','',['C5','C6']],
+ cost:['EDS only.','Same, other labs if you want.','',['H1','H2','H3']],
+ ledger:['Admin-only list.','Adds Excel export; rows can never be edited.','',['L1','L2']],
+ reports:['Did not exist.','Pick-a-report page with Excel export.','',['J1','J2']],
+ team:['Any Lab Lead could make anyone an All-labs Lab Lead, and edit All-labs rows from inside one lab.','Lab Lead: own lab, no Lead or All-labs roles. App Owner sets those. Role changes are logged.','Try it as Neha (Lab Lead E&C), then as You.',['A3','A4','A5','A6','A9','A10']],
+ settings:['Modules and low-stock %.','Rules move here: approval limit, loan days, reminders, mandatory fields, notification channel.','So small changes need no new app version.',['L6','I1','I2']],
+ check:['System Check.','Adds View As for testing every role without other people’s logins.','',['A9']]};
+function notes(){const n=NOTE[S.pg]||NOTE.labs;const ans=loadA();
+ $('notes').innerHTML=`<div class="card"><h3>In v3</h3><p class="muted" style="margin:0">${esc(n[0])}</p></div><div class="card"><h3>Proposed</h3><p style="margin:0;font-size:14px">${esc(n[1])}</p>${n[2]?`<p class="muted" style="margin:6px 0 0">${esc(n[2])}</p>`:''}</div>
+ <div class="card"><h3>Your decisions for this page</h3>${n[3].map(q=>`<button class="qchip ${ans[q]&&ans[q].o!=null?'done':''}" data-q="${q}">${q}</button>`).join('')}</div>`}
+
+/* ---------------- access tab ---------------- */
+function access(){$('matrix').innerHTML=`<thead><tr><th>Power</th>${ROLES.map(r=>`<th style="text-align:center">${r}</th>`).join('')}</tr></thead><tbody>${Object.entries(CAP).map(([k,v])=>`<tr><td>${esc(v)}</td>${ROLES.map(r=>{const y=RC[r].includes(k);const own=k==='approve'&&y;return `<td class="c ${y?(own?'o':'y'):'no'}">${y?(own?'✓ not own':'✓'):'—'}</td>`}).join('')}</tr>`).join('')}</tbody>`;
+ $('people').innerHTML=`<thead><tr><th>Person</th>${LABS.map(l=>`<th>${esc(l.n)}</th>`).join('')}<th>Everywhere</th></tr></thead><tbody>${PEOPLE.map(p=>`<tr><td><b>${esc(p.n)}</b><br><span class="muted">${esc(p.t)}</span></td>${LABS.map(l=>`<td>${esc(rolesIn(p,l.c).join(' + '))}<br><span class="muted">${caps(p,l.c).size} of ${Object.keys(CAP).length} powers</span></td>`).join('')}<td>${['cross','labs','check'].filter(c=>anyCap(p,c)).map(c=>esc(CAP[c])).join('<br>')||'—'}</td></tr>`).join('')}</tbody>`}
+
+/* ---------------- audit ---------------- */
+const AUD=[
+['H','Roles','One role per lab: the highest wins (Lead > Admin > Manager). Works today only because v3 powers nest; any power given to Managers alone is lost.','Add a cross-lab dashboard for Managers: a Lab Lead who is also Manager never sees it, because the app treats them as Lab Lead only.','Powers = union of all roles held (see Who can do what).','A3'],
+['C','Approval','Approve button shows on your own request.','A Lab Admin raises EDS-REQ-00030 and approves it himself; no second person ever looks.','Hide/lock Approve when RaisedBy = me; Inbox shows it locked.','B4'],
+['C','Roles','Any Lab Lead can create Lab Leads and give “All labs” roles.','The 3DP Lab Lead adds a friend as Lab Lead for ALL labs: full control of EDS stock.','Only App Owner sets Lab Lead and All-labs; Lab Lead limited to own lab.','A4'],
+['C','Roles','Team page shows All-labs rows inside each lab with a working role dropdown and Remove.','From E&C Team page, a Lab Lead removes the Manager row (Lab = ALL): the Manager loses every lab.','All-labs rows read-only outside App Owner.','A5'],
+['C','Data','Everyone needs Edit on the SharePoint site, so anyone can open the list in SharePoint and change OnHand or delete moves.','An engineer edits OnHand from 2 to 200 in the browser; app and audit trail disagree, nobody knows.','Choose: accept + weekly check, or lock lists and write through Power Automate, or item permissions.','L1'],
+['C','Data','Request / purchase numbers come from “highest number + 1”. Two people pressing Submit in the same second get the same number.','Two engineers submit at 10:02:15: both become EDS-REQ-00032; lines of one show under the other.','Check after save and retry with next number; or use the list ID.','—'],
+['H','Data','Requests are loaded as one batch per lab, max 2000 rows.','After about 2000 EDS requests (2–4 years), the newest stop appearing in the app.','Load only open + last 12 months; archive by year.','L2'],
+['H','Approval','Reject has no reason; no “send back for changes”.','Request rejected for a typo; engineer starts again from scratch.','Reason box; Send Back status; edit allowed until approved.','B5'],
+['H','Approval','Approver cannot change quantities.','Engineer asks 500 m wire, 100 m is enough: admin must reject the whole request.','Approve per line with edited qty, logged.','B3'],
+['H','Notify','No email or Teams messages at all.','Approval waits 3 days because the Lab Admin did not open the app.','Power Automate (standard licence) sends the events you choose.','I1'],
+['H','People','Engineer has no single place for their requests and loans across labs.','Asha forgets the Fluke 289 is hers; it is 4 days overdue.','My Stuff page + reminder emails.','D2'],
+['H','People','Manager must open each lab to find approvals.','Manager approves EDS but never sees E&C requests waiting.','Approvals Inbox + All Labs Dashboard.','A7'],
+['H','Stock','No stock take: corrections are single adjustments without approval.','Store keeper “fixes” 30 items at year-end; no review.','Stock Take page, Lab Lead approves differences.','C5'],
+['H','Stock','No return of unused material against a request.','Leftover 60 m wire goes back on the shelf but stays “issued” to the project; stock too low, project cost too high.','Return Unused on the request.','B10'],
+['H','Stock','Item edits (price, reorder level, location) are not logged.','Unit cost changed from ₹44 to ₹4.4; all job cards after are wrong and nobody can see when.','Log every item change to LabMoves as EDIT rows.','—'],
+['H','Equipment','No advance booking; first come first served.','Two engineers need the CANcase on Monday; one finds out at the shelf.','Booking calendar per asset (optional).','D1'],
+['M','Stock','One unit per item; no buy-in-reel issue-in-metre.','Bought 1 reel = 500 m; typed as 1, issued as 40.','Purchase unit + conversion factor.','C2'],
+['M','Stock','No lot / expiry for resin, adhesive, chemicals.','Expired resin issued to a print job; print fails.','Optional lot + expiry on chosen items.','C3'],
+['M','Stock','No transfer between labs.','EDS lends 20 seals to E&C: done as scrap in one, receipt in other.','Transfer movement (out + in, one reference).','C7'],
+['M','Licences','Seat count only, not who holds each seat.','Licence renewal: nobody knows which 2 people use EPLAN.','Named seat holders.','E1'],
+['M','Reports','No reports or Excel export.','Month-end consumption by project done by hand from Transactions.','Reports page with export.','J1'],
+['M','Devices','Screens are fixed 1366×768 desktop; unusable on phone in the store.','Store keeper walks to a PC for every issue.','Phone layout for Issue, Receive, Stock Take, Scan.','K1'],
+['M','Testing','No View As: testing a role needs that person’s login.','You cannot see what an engineer sees before release.','View As for App Owner (read-only).','A9'],
+['M','Leavers','No leaver check.','Engineer leaves JCB with a ₹1.2 lakh scope on loan.','Leaver list: open loans and seats per person.','A10']];
+function audit(){$('audit').innerHTML=`<thead><tr><th>#</th><th>Level</th><th>Area</th><th>What is missing</th><th>Example of it going wrong</th><th>Fix</th><th>Ask</th></tr></thead><tbody>${AUD.map((a,i)=>`<tr><td>${i+1}</td><td><span class="sev ${a[0]}">${{C:'Critical',H:'High',M:'Medium'}[a[0]]}</span></td><td>${esc(a[1])}</td><td>${esc(a[2])}</td><td>${esc(a[3])}</td><td>${esc(a[4])}</td><td>${a[5]==='—'?'—':`<button class="qchip" data-q="${a[5]}">${a[5]}</button>`}</td></tr>`).join('')}</tbody>`}
+
+/* ---------------- flows ---------------- */
+const FLOWS=[
+['Material request',[['Submitted','Engineer'],['Approved','Approver (not self)'],['Reserved','Lab Admin'],['Part issued','Lab Admin, as stock arrives'],['Issued','Lab Admin; collected by recorded'],['Completed','Lab Admin or auto after N days']],['Send back → engineer edits → Submitted <span class="new">NEW</span>','Rejected (reason required) <span class="new">NEW</span>','Cancelled by engineer before approval','Return unused after issue <span class="new">NEW</span>','Shortage → Purchasing line, automatic']],
+['Equipment loan',[['Available','—'],['Booked','Engineer <span class="new">NEW</span>'],['Issued','Lab Admin; due date set'],['Overdue','Automatic; email to holder'],['Returned','Lab Admin; condition in']],['Repair → Available','Calibration due → sent out → Available, certificate attached <span class="new">NEW</span>']],
+['3D print job',[['Queued','Engineer'],['Approved','Lab Admin <span class="new">ASK</span>'],['Printing','Lab Admin; printer and material'],['Done','Material used comes off stock'],['Collected','Engineer or Lab Admin']],['Cancelled by engineer while queued','Failed print → re-queue, material logged as scrap']],
+['Purchasing',[['Required','Automatic from shortage, or Lab Admin'],['PR raised','Lab Admin types SAP PR no.'],['Approved','Outside app or Lab Lead <span class="new">ASK</span>'],['PO raised','PO no.'],['Delivered','Partial deliveries allowed <span class="new">ASK</span>'],['Received','Stock goes up, reserved for the request first']],['Rejected (reason)']],
+['Stock take',[['Count started','Lab Admin'],['Counted','Lab Admin, on phone or PC'],['Differences approved','Lab Lead'],['Stock adjusted','Automatic, one movement per difference']],['Recount requested by Lab Lead']],
+['Roles',[['Not listed','Member everywhere'],['Added by Lab Lead','Member / Lab Admin / Manager, own lab only'],['Added by App Owner','Lab Lead, any All-labs role'],['Leaves JCB','Leaver check: loans, seats, open requests <span class="new">NEW</span>']],['Every role change logged with who and when <span class="new">NEW</span>']]];
+function flows(){$('flowbox').innerHTML=FLOWS.map(f=>`<div class="card" style="margin-bottom:14px"><h3>${f[0]}</h3><div class="flow">${f[1].map((s,i)=>`${i?'<span class="ar">›</span>':''}<div class="st"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div><div class="side">${f[2].map(s=>`<span class="pill p-grey" style="white-space:normal">${s}</span>`).join('')}</div></div>`).join('')}
+
+/* ---------------- questions ---------------- */
+const Q=[
+['A','People, sign-in and roles'],
+['A1','About how many people will open the app in a month?','Sets how much data loads at start and how strict delegation must be.',['Under 50','50–150','150–500','More than 500'],1],
+['A2','Do people without a JCB Microsoft account need it (interns, vendors, contract staff)?','Microsoft sign-in only works for JCB accounts; guests need extra setup.',['No, JCB accounts only','Yes, a few guests'],0],
+['A3','When one person holds several roles, what should happen?','v3 keeps only the highest one, which is why pages felt wrong for some people.',['Powers add up (all roles together)','One active role at a time with a role switcher','Highest only, as v3'],0],
+['A4','Who may give roles?','v3 lets any Lab Lead give anything in any lab.',['App Owner only','Lab Lead for own lab (not Lab Lead, not All labs); App Owner the rest','Any Lab Lead, anything (v3)'],1],
+['A5','May a Lab Lead change or remove “All labs” rows (like a Manager) from their lab’s Team page?','In v3 they can, and it affects every lab.',['No, App Owner only','Yes'],0],
+['A6','Who is App Owner (super admin)? Write names in the notes.','Needs a backup so the app never depends on one person.',['Only me','Me + one backup','Every Lab Lead'],1],
+['A7','A Manager’s scope:','',['All labs','Only labs listed for them','Their department’s requests only'],1],
+['A8','Can a Manager do store work (receive, issue, adjust)?','',['No, view and approve only','Yes, same as Lab Admin'],0],
+['A9','Should the App Owner have “View As” to see the app exactly as another person (read-only)?','Lets you test every role before release without other logins.',['Yes','No'],0],
+['A10','When someone leaves JCB, what should the app do?','',['Leaver list: their loans, seats, open requests for the Lab Admin','Nothing; handled outside'],0],
+['A11','Must an engineer’s line manager or BU head approve, rather than lab people?','Office 365 can look up a person’s manager automatically.',['No, lab approvers only','Yes, line manager first, then lab','Only above a value'],0],
+['B','Requests and approval'],
+['B1','Who approves a material request?','',['Lab Admin','Lab Lead','Manager','Any of Lab Admin / Lead / Manager (v3)','No approval: store reserves directly'],3],
+['B2','Approval levels by value?','Example: above ₹25,000 a Manager approves too.',['One level always','Two levels above a value (write value in notes)','No approval below a value'],0],
+['B3','May the approver change quantities per line (approve less)?','',['Yes, change is logged and the engineer is told','No, approve or reject whole request'],0],
+['B4','Can anyone approve their own request?','',['Never','Lab Lead may','Anyone with approve power (v3)'],0],
+['B5','Must a rejection have a reason?','',['Yes, required','Optional'],0],
+['B6','Add “Send back for changes” (engineer fixes and re-submits same number)?','',['Yes','No'],0],
+['B7','Can the engineer edit a request after submitting?','',['Only before approval','Never; cancel and raise new','Until issue'],0],
+['B8','Which fields are mandatory on a request? (tick in notes; choose a baseline)','v3: project code; harness PN for EDS; required-by date.',['Keep v3','Add cost centre','Add cost centre + business unit + machine'],0],
+['B9','Can someone collect material for another person, and should the app record who collected?','',['Yes, record “collected by”','Only the requester collects'],0],
+['B10','Return unused material against the request (stock up, project cost down)?','',['Yes','No, use a plain Return movement'],0],
+['B11','Besides material, what else should be requested through the app?','',['Material only','Material + equipment borrow','Material + borrow + licence seat','Also services (cutting, crimping, testing)'],1],
+['B12','Urgent / priority flag on requests?','',['Yes, shows first in queues','No'],0],
+['B13','Can engineers see other people’s requests in the lab?','v3: yes, all.',['No, own only (admins see all)','Yes, all (v3)'],0],
+['B14','Auto-close Issued requests after how many days?','',['Never, Lab Admin closes','7 days','30 days'],1],
+['C','Stock'],
+['C1','Where is stock kept?','',['One shelf code per item (v3)','Same item in several bins','Several rooms / stores per lab'],0],
+['C2','Do you buy in one unit and issue in another (reel → metre, box → piece)?','',['Yes, need conversion','No'],0],
+['C3','Track lot number and expiry for some items (resin, glue, chemicals)?','',['Yes, on chosen items','No'],0],
+['C4','How often do you physically count stock?','',['Monthly','Quarterly','Yearly','Never / ad hoc'],1],
+['C5','Who approves stock-take differences?','',['Lab Lead','Manager','No approval'],0],
+['C6','Do adjust / scrap need approval above a quantity or value?','',['Yes, Lab Lead above ₹ value in notes','No'],0],
+['C7','Move stock between labs?','',['Yes, transfer','No'],1],
+['C8','Which price is used for cost?','',['Last purchase price (v3 unit cost)','Average of purchases','Fixed standard price'],0],
+['C9','When an item drops below reorder level:','',['Suggest only (list on Overview)','Create a Purchasing line automatically'],0],
+['C10','Barcode / QR labels to scan with a phone?','Power Apps on phone can scan; needs printed labels.',['Yes, scan to find, issue, count','Later','No'],1],
+['C11','Item photos?','',['Yes','No'],0],
+['C12','Who can add a new item to the master list?','',['Lab Admin','Lab Lead only','Anyone, Lab Admin approves'],0],
+['C13','Can engineers see unit prices?','',['No, only admins / managers','Yes'],0],
+['D','Equipment (E&C, 3DP)'],
+['D1','Book equipment in advance (calendar)?','',['Yes','No, first come first served (v3)'],0],
+['D2','Default loan period?','',['Same day','7 days','14 days','Set per item'],3],
+['D3','Who can take expensive equipment?','',['Anyone (Lab Admin issues)','Needs approval above value','Only trained people (list per item)'],0],
+['D4','Calibration: upload certificate and remind how many days before?','',['Yes, certificate + 30 days','Reminder only','No calibration tracking'],0],
+['D5','Can equipment leave the building (vehicle trial, field)?','',['Yes, record location','No, in-lab only'],0],
+['D6','Condition check with photo at issue and return?','',['Yes','Text only (v3)','No'],1],
+['E','Software licences'],
+['E1','Track who holds each seat (named users)?','',['Yes','Count only (v3)'],0],
+['E2','Renewal reminder how many days before?','',['30','60','90'],1],
+['E3','Can engineers request a seat in the app?','',['Yes','No'],0],
+['E4','Store licence keys in the app?','Lists are readable by every site member: keys would leak.',['Never','Yes'],0],
+['F','3D printing'],
+['F1','Which printers and materials? (write in notes)','Needed for drop-downs; nothing in your workbook yet.',['I will send a list','Use the sample list'],0],
+['F2','Does a print job need approval before printing?','',['Yes, Lab Admin','No'],1],
+['F3','Material used comes off stock when job is done?','',['Yes','No'],0],
+['F4','Charge print cost to the project?','',['Yes, material + machine hours','Material only','No'],1],
+['F5','How is the model file shared?','',['Link to SharePoint / OneDrive file','Attach to the job'],0],
+['G','Purchasing'],
+['G1','Where are PR and PO actually made?','',['SAP / ERP; app only tracks numbers','Email to purchase team','Inside the app'],0],
+['G2','Who can see Purchasing?','v3: everyone in the lab.',['Lab Admin, Lead, App Owner','+ Managers','Everyone'],1],
+['G3','Partial deliveries against one PO?','',['Yes','No'],0],
+['G4','Keep a vendor list?','',['Yes','Free text (v3)'],1],
+['G5','Track budget per lab per year?','',['Yes','No'],1],
+['H','Job costing (EDS)'],
+['H1','Job cards for other labs too?','',['EDS only','EDS + 3DP','All labs'],0],
+['H2','Who sets the rates (manpower, machine, electricity)?','',['Lab Lead in Lab Settings','App Owner only'],0],
+['H3','Job card output:','',['PDF to download','Email to BU contact','Screen only (v3)'],0],
+['I','Notifications'],
+['I1','How should people be told?','Uses Power Automate with the standard Outlook / Teams connector: no premium licence.',['Outlook email','Teams message','Both','None, in-app only (v3)'],0],
+['I2','Which events? (list in notes; choose a baseline)','Submitted → approver; approved / rejected / sent back / ready to collect → engineer; overdue, calibration, licence expiry, low stock → admin.',['All of these','Only request events','Only overdue / due reminders'],0],
+['I3','Instant or one daily summary?','',['Instant for requests, daily summary for reminders','All instant','All daily'],0],
+['J','Reports'],
+['J1','Which reports matter? (list in notes)','See Reports page for the menu.',['All six on the Reports page','Consumption by project + stock value only','None for now'],0],
+['J2','Excel export on every list?','',['Yes','Only on Reports'],0],
+['J3','A cross-lab dashboard for managers?','',['Yes','No'],0],
+['K','Devices and look'],
+['K1','Where is the app used?','',['PC only','PC + tablet in the store','PC + phone (store work on phone)'],2],
+['K2','Keep look B (black chrome, amber outline)?','',['Yes','Show me options again'],0],
+['K3','Weak Wi-Fi in the store?','Power Apps needs a connection; offline is complex.',['No problem','Sometimes; warn me before saving','Yes, needs offline'],0],
+['L','Data, safety and change'],
+['L1','SharePoint lets every site member edit lists directly, bypassing the app. What do you want?','Locking it needs Power Automate to do writes (standard licence) or a separate site.',['Accept, plus a weekly “changed outside the app” check','Lock: people get Read; app writes through Power Automate','Decide later'],0],
+['L2','Keep history how long?','',['Forever','5 years, then archive','2 years'],1],
+['L3','Who owns the SharePoint site and pays nothing extra? (names in notes)','',['IT owns, I am site owner','I own it','Not decided'],0],
+['L4','Who gives item lists for E&C and 3DP (only 3 items so far)?','',['I will send Excel','Lab Leads type them in the app'],0],
+['L5','Start with one pilot lab?','',['EDS first, others after 2 weeks','All three together'],0],
+['L6','Which things must change without a new app version? (choose a baseline)','Everything in Lab Settings changes without re-import.',['Approval limits, loan days, reminders, mandatory fields, categories, rates','Only rates and low-stock % (v3)'],0],
+['M','Release'],
+['M1','Target go-live date? (notes)','',['This month','Next month','No date yet'],2],
+['M2','Who tests before release? (names in notes)','One person per role is enough.',['One per role','Only me'],0],
+['M3','Training:','',['One-page guide per role','Short video','In-app help tips','All three'],0]];
+const KEY='li-blueprint-q';
+const loadA=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}};
+const saveA=a=>{try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}};
+const QS=Q.filter(q=>q.length>2);
+function qrender(){const a=loadA(),only=$('onlyOpen').checked;let h='';let sec='';
+ for(const q of Q){if(q.length===2){sec=q;h+=`<h3 class="qsec" data-sec="${q[0]}">${q[0]} · ${esc(q[1])}</h3>`;continue}
+  const v=a[q[0]]||{};if(only&&v.o!=null)continue;
+  h+=`<div class="q ${v.o!=null?'ans':''}" id="q-${q[0]}"><p><span class="id">${q[0]}</span>${esc(q[1])}</p>${q[2]?`<p class="w">${esc(q[2])}</p>`:''}<div class="opts">${q[3].map((o,i)=>`<button class="opt ${v.o===i?'on':''}" data-qa="${q[0]}" data-i="${i}">${i===q[4]?'<span class="rec">Suggested</span>':''}${esc(o)}</button>`).join('')}</div><textarea data-qn="${q[0]}" rows="1" placeholder="Notes (optional)">${esc(v.n||'')}</textarea></div>`}
+ $('qlist').innerHTML=h;qprog()}
+function qprog(){const a=loadA(),d=QS.filter(q=>a[q[0]]&&a[q[0]].o!=null).length;$('progbar').style.width=(100*d/QS.length)+'%';$('progtxt').textContent=`${d} of ${QS.length} answered`;$('qcount').textContent=QS.length-d}
+function setA(id,o,n){const a=loadA();a[id]=Object.assign(a[id]||{},o!=null?{o}:{},n!=null?{n}:{});saveA(a)}
+
+/* ---------------- tabs + events ---------------- */
+const TAB=['proto','access','audit','flows','questions'];
+function tab(){const h=location.hash.slice(1);const t=TAB.includes(h)?h:'proto';document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+t))}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-who],[data-go],[data-lab],[data-req],[data-act],[data-q],[data-qa]');if(!t)return;
+ if(t.dataset.who){S.p=PEOPLE.find(p=>p.id===t.dataset.who);if(lockReason(S.pg)){S.pg=S.lab?'home':'labs'}render()}
+ else if(t.dataset.go)go(t.dataset.go);
+ else if(t.dataset.lab){S.lab=t.dataset.lab;S.pg='home';render()}
+ else if(t.dataset.req){const r=REQS.find(x=>x.no===t.dataset.req);S.lab=r.lab;S.req=r.no;S.pg='reqd';render()}
+ else if(t.dataset.act){if(!t.disabled)act(t.dataset.act)}
+ else if(t.dataset.qa){setA(t.dataset.qa,+t.dataset.i);const card=t.closest('.q');card.classList.add('ans');card.querySelectorAll('.opt').forEach(o=>o.classList.toggle('on',o===t));qprog();notes()}
+ else if(t.dataset.q){location.hash='questions';$('onlyOpen').checked=false;qrender();requestAnimationFrame(()=>{const el=$('q-'+t.dataset.q);if(el){el.scrollIntoView({block:'center'});el.style.boxShadow='0 0 0 3px #2563eb';setTimeout(()=>el.style.boxShadow='',1600)}})}});
+document.addEventListener('change',e=>{if(e.target.id==='showLocked'){S.showLocked=e.target.checked;render()}if(e.target.id==='onlyOpen')qrender()});
+document.addEventListener('input',e=>{if(e.target.dataset.qn)setA(e.target.dataset.qn,null,e.target.value)});
+$('takeRec').addEventListener('click',()=>{const a=loadA();QS.forEach(q=>{if(!a[q[0]]||a[q[0]].o==null)a[q[0]]=Object.assign(a[q[0]]||{},{o:q[4]})});saveA(a);qrender();toast('Suggestions filled in for unanswered questions. Change any you disagree with.')});
+$('copyAns').addEventListener('click',async()=>{const a=loadA();const txt='Lab Inventory blueprint answers\n'+QS.map(q=>{const v=a[q[0]]||{};return `${q[0]}: ${v.o!=null?q[3][v.o]:'(no answer)'}${v.n?' | notes: '+v.n:''}`}).join('\n');
+ const o=$('outbox');o.hidden=false;o.value=txt;try{await navigator.clipboard.writeText(txt);toast('Copied. Paste it into the chat.')}catch(err){o.select();toast('Select all in the box below and copy it.')}});
+window.addEventListener('hashchange',tab);
+tab();render();access();audit();flows();qrender();
+}
+</script>
+</body></html>
