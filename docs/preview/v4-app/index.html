@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab Inventory Prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a shipped internal tool; plain words, exact numbers.
+   IDEA: the real app, working: every role, every step, saved in this browser.
+   PICTURE: the app itself in look B (black bar + rail, grey page, white cards, amber outline).
+   COLOUR and TYPE: user's look B; Lato as in the app; status colours only where they mean something.
+   LAYOUT: tabs App / How it works / Your decisions; demo strip above the app; phone view toggle. */
+:root{color-scheme:light;--bg:#f5f5f3;--ink:#141518;--ink2:#42464e;--ink3:#70757e;--blk:#111214;--amb:#FCB026;--ambT:#965c00;--ambW:#fcb0262e;--line:#11121417;--line2:#11121433;--ok:#15803d;--okW:#15803d1a;--warn:#b26200;--warnW:#f0a33a29;--stop:#c82626;--stopW:#c8262617;--steel:#2563eb;--steelW:#2563eb17;--grey:#1112140f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Lato,"Segoe UI",sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--steel);outline-offset:2px}
+.top{background:var(--blk);color:#fff;padding:14px max(3vw,14px) 0}
+.top h1{margin:0;font-size:clamp(22px,3vw,34px);font-weight:900;line-height:1.1;text-wrap:balance}
+.top p{margin:6px 0 12px;color:#c2c5cc;max-width:900px;font-size:15px}
+.logo{display:inline-flex;align-items:center;gap:6px;border:2px solid #fff;border-radius:6px;padding:1px 8px;font-weight:900;color:#fff;flex:none}
+.logo i{width:10px;height:10px;background:var(--amb);display:inline-block}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tabs a{flex:none;color:#c2c5cc;text-decoration:none;padding:11px 16px;border-radius:10px 10px 0 0;font-weight:700;font-size:15px}
+.tabs a.on{background:var(--bg);color:var(--ink)}
+.band{padding:18px max(3vw,14px) 48px;max-width:1400px;margin:0 auto}
+.view{display:none}.view.on{display:block}
+h2{font-size:26px;line-height:1.15;margin:0 0 6px;font-weight:900}h3{font-size:17px;margin:0 0 8px}
+.lead{color:var(--ink2);max-width:920px;margin:0 0 16px}
+.demo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;font-size:14px}
+.demo .l{font-weight:700;color:var(--ink2)}
+.chip{border:2px solid var(--line2);background:#fff;border-radius:22px;padding:5px 13px;min-height:40px;font-size:14px;text-align:left;line-height:1.2}
+.chip small{display:block;color:var(--ink3);font-size:12px}.chip.on{border-color:var(--blk);background:var(--blk);color:#fff}.chip.on small{color:var(--amb)}
+.sw{display:flex;gap:8px;align-items:center;margin-left:auto;flex-wrap:wrap}
+.sw label{display:flex;gap:6px;align-items:center;color:var(--ink2)}.sw input{width:20px;height:20px;accent-color:var(--blk)}
+/* app */
+.app{display:grid;grid-template-columns:210px minmax(0,1fr);grid-template-rows:54px auto;border-radius:12px;overflow:hidden;border:1px solid var(--blk);box-shadow:0 18px 40px -24px #0008;background:var(--bg);min-height:700px;position:relative}
+.abar{grid-column:1/3;background:var(--blk);color:#fff;display:flex;align-items:center;gap:10px;padding:0 12px;border-bottom:1px solid #fff2}
+.abar .t{font-weight:900;white-space:nowrap}.abar .s{color:#8a8f98;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.abar .me{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px}
+.abar .me .rl{color:var(--amb)}
+.bell{all:unset;cursor:pointer;position:relative;padding:8px;border-radius:8px;color:#fff;font-size:13px;display:flex;gap:4px;align-items:center}
+.bell:hover{background:#ffffff1a}.bell b{background:var(--amb);color:var(--blk);border-radius:10px;padding:0 6px;font-size:11px}
+.av{width:32px;height:32px;border-radius:50%;background:var(--amb);color:var(--blk);display:grid;place-items:center;font-weight:900;font-size:12px;flex:none}
+.rail{background:var(--blk);color:#c2c5cc;padding:10px 8px;display:flex;flex-direction:column;gap:2px}
+.rail .h{font-size:11px;font-weight:900;color:#8a8f98;padding:12px 10px 4px;letter-spacing:.04em}
+.rail button{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:8px;font-size:14px;color:#f3f3f3}
+.rail button:hover{background:var(--ambW)}.rail button.on{background:var(--amb);color:var(--blk);font-weight:700}
+.rail button .c{margin-left:auto;background:#ffffff26;border-radius:10px;padding:0 7px;font-size:12px}.rail button.on .c{background:var(--blk);color:var(--amb)}
+.rail .lab{margin:6px 4px 2px;padding:8px 10px;border:1px solid #ffffff24;border-radius:8px;font-size:13px}.rail .lab b{color:var(--amb)}
+.main{padding:18px;display:flex;flex-direction:column;gap:14px}
+.ph{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.ph .k{font-size:12px;color:var(--ambT);font-weight:700}.ph h4{margin:0;font-size:24px;font-weight:900;line-height:1.15}
+.ph .sub{font-size:13px;color:var(--ink3)}.ph .r{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.b{border:0;border-radius:8px;padding:8px 15px;font-weight:700;font-size:14px;min-height:40px;background:var(--amb);color:var(--blk);white-space:nowrap}
+.b.s{background:#fff;border:1px solid var(--line2)}.b.d{background:#fff;color:var(--stop);border:1px solid var(--stop)}
+.b.g{background:transparent;color:var(--ambT);padding:4px 8px;min-height:32px}.b.sm{min-height:32px;padding:4px 10px;font-size:13px}
+.b[disabled]{opacity:.45;cursor:not-allowed}
+.lock{font-size:13px;color:var(--stop);font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.kpi{all:unset;cursor:pointer;background:#fff;border:2px solid var(--amb);border-radius:10px;padding:12px 14px;display:block}
+.kpi:hover{box-shadow:0 6px 18px -12px #0007}
+.kpi .v{font-size:30px;font-weight:900;line-height:1.1}.kpi .t{font-size:13px;font-weight:700}.kpi .x{font-size:12px;color:var(--ink3)}
+.g2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px}.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:#fff;border:2px solid var(--amb);border-radius:10px;overflow:hidden}
+.card>.hd{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#fcb02612;font-weight:900;font-size:15px;flex-wrap:wrap}
+.card>.hd .r{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.card>.bd{padding:12px 14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-size:12px;color:var(--ink3);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--line2);white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.click{cursor:pointer}tr.click:hover td{background:#fcb02614}
+tr.off td{color:var(--ink3);background:#11121405}
+.mu{color:var(--ink3);font-size:13px}
+.empty{padding:22px;text-align:center;color:var(--ink3);font-size:14px}
+.pill{display:inline-block;border-radius:20px;padding:1px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.p-ok{color:var(--ok);background:var(--okW)}.p-warn{color:var(--warn);background:var(--warnW)}.p-stop{color:var(--stop);background:var(--stopW)}
+.p-steel{color:var(--steel);background:var(--steelW)}.p-amb{color:var(--ambT);background:var(--ambW)}.p-grey{color:var(--ink2);background:var(--grey)}
+.urg{background:var(--stop);color:#fff;border-radius:4px;padding:0 6px;font-size:11px;font-weight:900;margin-left:6px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.tile{all:unset;cursor:pointer;background:#fff;border:2px solid var(--amb);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.tile:hover{box-shadow:0 8px 20px -12px #0006}.tile .nm{font-size:21px;font-weight:900}.tile .fn{font-size:12px;font-weight:700;color:var(--ink3)}
+.tile .rl{margin-top:auto;padding-top:8px;font-size:13px}.tile.ghost{opacity:.45;cursor:default;border-style:dashed}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.form label,.fl{font-size:12px;font-weight:700;color:var(--ink2);display:flex;flex-direction:column;gap:4px}
+input.i,select.i,textarea.i{border:1px solid #babec6;border-radius:8px;padding:7px 10px;background:#fff;font-size:16px;min-height:40px;width:100%;font-weight:400;color:var(--ink)}
+input.q{width:84px;text-align:right;border:1px solid #babec6;border-radius:8px;padding:6px 8px;font-size:16px;min-height:38px}
+input.q:disabled{background:#f0f0ee;color:var(--ink3)}
+input[type=checkbox].ck{width:22px;height:22px;accent-color:var(--blk)}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:9px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;background:#fff;padding:8px 14px;font-size:14px;font-weight:700;min-height:40px}.seg button.on{background:var(--blk);color:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{border:1px solid var(--line2);background:#fff;border-radius:18px;padding:5px 12px;font-size:13px;font-weight:700;min-height:34px}
+.chips button.on{background:var(--blk);color:#fff;border-color:var(--blk)}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--amb);margin-left:6px}
+.tl li{position:relative;padding:0 0 10px 16px;font-size:13px}.tl li::before{content:"";position:absolute;left:-7px;top:5px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--amb)}
+.bar{height:8px;background:var(--line2);border-radius:4px;overflow:hidden;width:100%;min-width:60px;display:block}.bar i{display:block;height:100%}
+.note{border:1px solid var(--steel);background:var(--steelW);color:#1d4fbf;border-radius:10px;padding:10px 14px;font-size:14px}
+.warnbox{border:1px solid var(--warn);background:var(--warnW);color:#7a4300;border-radius:10px;padding:10px 14px;font-size:14px}
+.sumbar{position:sticky;bottom:0;background:var(--blk);color:#fff;border-radius:10px;padding:10px 14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:14px;z-index:2}
+.sumbar b{color:var(--amb)}.sumbar .r{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.drop{border:2px dashed var(--line2);border-radius:10px;padding:16px;text-align:center;background:#fafaf8}
+.drop.hot{border-color:var(--amb);background:var(--ambW)}
+.modal{position:absolute;inset:0;background:#11121466;display:flex;align-items:flex-start;justify-content:center;padding:40px 12px;z-index:5;overflow:auto}
+.mbox{background:#fff;border-radius:12px;border:2px solid var(--amb);width:min(720px,100%);box-shadow:0 30px 60px -20px #0008}
+.mbox .mh{padding:14px 18px;font-weight:900;font-size:18px;border-bottom:1px solid var(--line);display:flex;align-items:center}
+.mbox .mh button{margin-left:auto}
+.mbox .mb{padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.mbox .mf{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.splash{grid-column:1/3;display:grid;place-items:center;text-align:center;background:var(--blk);color:#fff;padding:40px}
+.splash .spin{width:42px;height:42px;border-radius:50%;border:4px solid #ffffff2b;border-top-color:var(--amb);animation:sp 1s linear infinite;margin:18px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+.mail{border:1px solid var(--line2);border-radius:8px;padding:10px 12px;font-size:14px}.mail .s{font-weight:900}.mail .m{color:var(--ink3);font-size:12px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--blk);color:#fff;padding:12px 18px;border-radius:10px;border-left:6px solid var(--amb);font-size:14px;max-width:min(600px,92vw);opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+.toast.on{opacity:1}
+.doc{background:#fff;border:2px solid var(--amb);border-radius:10px;padding:18px;margin-bottom:14px}
+.doc table td,.doc table th{font-size:14px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.st{background:#fff;border:2px solid var(--amb);border-radius:8px;padding:8px 10px;font-size:13px;flex:1 1 140px}.st b{display:block;font-size:14px}.st span{color:var(--ink3)}
+.ar{align-self:center;color:var(--ambT);font-weight:900}
+/* phone view */
+.app.phone{width:390px;max-width:100%;margin:0 auto;grid-template-columns:minmax(0,1fr);grid-template-rows:54px auto auto}
+.app.phone .abar{grid-column:1}.app.phone .abar .s,.app.phone .abar .me>span:first-child{display:none}
+.app.phone .rail{order:3;flex-direction:row;overflow-x:auto;position:sticky;bottom:0;padding:6px;z-index:3}
+.app.phone .rail .h,.app.phone .rail .lab{display:none}.app.phone .rail button{flex:none}
+.app.phone .main{padding:12px}.app.phone .g2{grid-template-columns:minmax(0,1fr)}.app.phone .splash{grid-column:1}
+.app.phone table.st2 thead{display:none}.app.phone table.st2 tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}
+.app.phone table.st2 td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.5em;text-align:start}
+.app.phone table.st2 td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8em;color:var(--ink3);font-size:12px}
+.app.phone table.st2 td:empty{display:none}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr);grid-template-rows:54px auto auto}.abar{grid-column:1}.abar .s{display:none}.splash{grid-column:1}
+ .rail{order:3;flex-direction:row;overflow-x:auto;position:sticky;bottom:0;padding:6px;z-index:3}.rail .h,.rail .lab{display:none}.rail button{flex:none}
+ .g2{grid-template-columns:minmax(0,1fr)}.sw{margin-left:0}}
+@media(max-width:600px){.abar .me>span:first-child{display:none}table.st2 thead{display:none}table.st2 tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}
+ table.st2 td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.5em;text-align:start}table.st2 td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8em;color:var(--ink3);font-size:12px}table.st2 td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}.splash .spin{animation:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('table.st2 td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head><body>
+<header class="top">
+ <h1>Lab Inventory: the working prototype</h1>
+ <p>This page works like the app will. Raise a request, approve it line by line, hand it over, buy what is short, receive it. Everything you do is kept in this browser. Nothing is sent anywhere. The emails the app would send appear under the bell.</p>
+ <nav class="tabs" id="tabs"><a href="#app">App</a><a href="#how">How it works</a><a href="#decisions">Your decisions</a></nav>
+</header>
+
+<section class="band view" id="v-app">
+ <div class="demo"><span class="l">Demo only, be:</span><span id="people" style="display:contents"></span>
+  <span class="sw"><label><input type="checkbox" id="phone"> Phone view</label><button class="b s sm" id="reset">Reset demo data</button></span></div>
+ <div class="app" id="app"></div>
+ <p class="mu">In the real app nobody chooses who they are: Power Apps signs them in with their JCB Microsoft 365 account. Part numbers come from your EDS workbook; people and requests are samples.</p>
+</section>
+
+<section class="band view" id="v-how"><div id="how"></div></section>
+<section class="band view" id="v-decisions"><div id="dec"></div></section>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+<script>
+{
+/* ============ basics ============ */
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const iso=d=>{const z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())};
+const TODAY=iso(new Date());
+const addD=(s,n)=>{const d=new Date(s+'T00:00');d.setDate(d.getDate()+n);return iso(d)};
+const days=(a,b)=>Math.round((new Date(b+'T00:00')-new Date(a+'T00:00'))/864e5);
+const fd=s=>s?new Date(s.slice(0,10)+'T00:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short'}):'—';
+const stamp=()=>new Date().toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}).replace(',','');
+const inr=n=>'₹'+Math.round(Number(n)||0).toLocaleString('en-IN');
+const num=v=>{const n=parseFloat(String(v).replace(/,/g,''));return isFinite(n)?n:0};
+const normPN=s=>String(s??'').replace(/[ ​‌‍﻿\t]/g,' ').trim().replace(/\s+/g,' ').toUpperCase();
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),3600)};
+const tc=s=>String(s).toLowerCase().replace(/(^|[\s-])\w/g,m=>m.toUpperCase());
+
+/* ============ fixed setup ============ */
+const LABS=[
+ {c:'EDS',n:'EDS Lab',f:'Electrical Distribution System',b:'Harness parts, wires, connectors, tools. Check a BOM, request material, track hand-over.',m:['STOCK','REQUESTS','PURCHASING','COSTING']},
+ {c:'EC',n:'E&C Lab',f:'Electronics & Control',b:'Analysers, CAN tools, instruments and software licences. Borrow, return, seats.',m:['STOCK','REQUESTS','EQUIPMENT','LICENCES','PURCHASING','COSTING']},
+ {c:'3DP',n:'3D Printing Lab',f:'Additive Manufacturing',b:'Filament, resin and printer spares. Request a print, track material and orders.',m:['STOCK','REQUESTS','PRINT','EQUIPMENT','PURCHASING','COSTING']}];
+const PEOPLE=[
+ {id:'asha',n:'Asha Kulkarni',e:'asha.kulkarni@jcb.com',t:'Engineer'},
+ {id:'ravi',n:'Ravi Patil',e:'ravi.patil@jcb.com',t:'Lab Admin · EDS'},
+ {id:'neha',n:'Neha Joshi',e:'neha.joshi@jcb.com',t:'Lab Admin E&C, 3DP + Manager'},
+ {id:'vikram',n:'Vikram Rao',e:'vikram.rao@jcb.com',t:'Manager · all labs'},
+ {id:'owner',n:'You',e:'you@jcb.com',t:'App Owner · everything',owner:true}];
+const ENG=['view','raise','borrow','printReq','seatReq'];
+const ADM=[...ENG,'approve','handover','stockEdit','count','purch','purchView','equip','lic','printRun','costing','ledger','reports','team','settings'];
+const MGR=[...ENG,'approve','purchView','ledger','reports','cross','decide','costView'];
+const ALLC=[...new Set([...ADM,...MGR,'check','teamAll','labs'])];
+
+/* ============ demo data ============ */
+function seed(){
+ const T=TODAY;
+ const it=(pn,desc,cat,uom,loc,cost,reorder,onhand,x={})=>({pn,desc,cat,uom,loc,cost,reorder,onhand,held:0,...x});
+ const items={
+  EDS:[it('MC000RVT1CXX1SQ001','Revine Tech 1 sq mm cable, black','Battery cable','M','Rack A-2',12,50,28,{buy:'Reel 100 M',f:100}),
+   it('P_CON_GEN_ASLY_002','Insulation tape','Consumables','NO','Utility area',10,800,319),
+   it('MC00001A5XXXXX001','Wire CLA 2 sq mm','Wire','M','Rack A-1',20.96,1000,1000,{buy:'Reel 500 M',f:500}),
+   it('7238/0003','8 way MDK3 radio power fem housing','Connectors','NO','L-2',44.1,25,32),
+   it('7212/0013','2 way Junior Power Timer housing','Connectors','NO','L-1',28.11,27,2),
+   it('7210/0100','TS090 black cavity seal','Seals','NO','Seal box',3.28,20,20,{buy:'Bag 100 NO',f:100}),
+   it('7219/0221','62 way MCP 1.5K tab housing, blue key C','Connectors','NO','D1-3',96,2,2),
+   it('7243/0714','21 way Leavyseal cover 90° NC20','Connectors','NO','D1-1',61.5,10,0),
+   it('P_ADH_LOC_243','Loctite 243 threadlocker 50 ml','Consumables','NO','Cabinet C',890,2,3,{lot:'L2309-14',exp:addD(T,40)})],
+  EC:[it('EC-CON-010','Jumper wires F-F 20 cm (pack)','Consumables','NO','Drawer 3',120,10,4),
+   it('EC-CON-022','Solder wire 0.8 mm','Consumables','KG','Drawer 1',2400,2,3),
+   it('EC-CON-031','DT 12 pin test lead','Test leads','NO','Cab 2',850,5,0)],
+  '3DP':[it('3DP-PLA-BLK','PLA filament black 1.75 mm','Filament','KG','Shelf P1',1450,5,7.4),
+   it('3DP-PETG-NAT','PETG filament natural','Filament','KG','Shelf P1',1800,4,2.1),
+   it('3DP-RES-GRY','Resin grey standard','Resin','L','Cabinet R',6200,2,1,{lot:'RG-0925',exp:addD(T,20)}),
+   it('3DP-NOZ-04','Nozzle 0.4 mm','Spares','NO','Spares box',350,6,9)]};
+ const find=(lab,pn)=>items[lab].find(i=>i.pn===pn);
+ const L=(lab,pn,asked,give,buy,held,issued,st,desc)=>{const i=find(lab,pn);return{pn,desc:i?i.desc:desc,uom:i?i.uom:'NO',cost:i?i.cost:0,asked,give,buy,held,issued,returned:0,got:0,ok:st!=='NO',note:st==='NO'?'Not needed for this stage':''}};
+ const R=(no,lab,by,ago,st,meta,lines,h)=>({no,lab,by,on:addD(T,-ago),st,...meta,lines,h});
+ const reqs=[
+  R('EDS-REQ-00031','EDS','Asha Kulkarni',1,'SUBMITTED',{pc:'PRJ-2241',mc:'3CX',hp:'332/F1234',need:addD(T,6),pri:'Normal'},
+   [L('EDS','7238/0003',12,0,0,0,0),L('EDS','MC00001A5XXXXX001',40,0,0,0,0),L('EDS','7212/0013',6,0,0,0,0),L('EDS','7243/0799',4,0,0,0,0,'','21 way Leavyseal cover 0° NC20')],
+   [[stamp(),'Asha Kulkarni','Submitted']]),
+  R('EDS-REQ-00030','EDS','Ravi Patil',2,'SUBMITTED',{pc:'PRJ-2250',mc:'JS220',hp:'332/F1301',need:addD(T,2),pri:'Urgent'},
+   [L('EDS','P_CON_GEN_ASLY_002',10,0,0,0,0),L('EDS','7210/0100',8,0,0,0,0)],[['04 Dec 09:02','Ravi Patil','Submitted (urgent)']]),
+  R('EDS-REQ-00029','EDS','Asha Kulkarni',4,'READY',{pc:'PRJ-2238',mc:'4CX',hp:'332/F1188',need:addD(T,3),pri:'Normal'},
+   [L('EDS','7219/0221',12,2,10,2,0),L('EDS','7210/0100',8,8,0,8,0)],[['02 Dec 10:00','Asha Kulkarni','Submitted'],['02 Dec 12:40','Ravi Patil','Approved: 10 ready, 10 to buy']]),
+  R('EDS-REQ-00027','EDS','Asha Kulkarni',6,'HANDED OVER',{pc:'PRJ-2199',mc:'3CX',hp:'332/F1102',need:addD(T,-3),pri:'Normal',done:addD(T,-3)},
+   [L('EDS','7238/0003',6,6,0,0,6)],[['30 Nov 09:20','Asha Kulkarni','Submitted'],['30 Nov 11:05','Ravi Patil','Approved'],['03 Dec 15:30','Ravi Patil','Handed over 6 · collected by Asha Kulkarni']]),
+  R('EC-REQ-00004','EC','Neha Joshi',1,'SUBMITTED',{pc:'PRJ-2260',mc:'Telematics rig',hp:'',need:addD(T,7),pri:'Normal'},
+   [L('EC','EC-CON-022',1,0,0,0,0),L('EC','EC-CON-031',2,0,0,0,0)],[['05 Dec 16:40','Neha Joshi','Submitted']]),
+  R('EC-REQ-00003','EC','Asha Kulkarni',3,'READY',{pc:'PRJ-2199',mc:'Telematics rig',hp:'',need:addD(T,1),pri:'Normal'},
+   [L('EC','EC-CON-010',2,2,0,2,0)],[['03 Dec 11:30','Asha Kulkarni','Submitted'],['03 Dec 15:05','Neha Joshi','Approved: 2 ready']])];
+ reqs.forEach(r=>r.lines.forEach(l=>{const i=find(r.lab,l.pn);if(i)i.held+=l.held}));
+ const P=(no,lab,item,qty,uom,req,stage,pr,po,recv,src,ago,vendor='')=>({no,lab,pn:item[0],desc:item[1],qty,uom,req,stage,pr,po,recv,src,on:addD(T,-ago),vendor,amt:0});
+ const purch=[P('EDS-PUR-00006','EDS',['7219/0221','62 way MCP 1.5K tab housing, blue key C'],10,'NO','EDS-REQ-00029','TO BUY','','',0,'Request',4),
+  P('EDS-PUR-00005','EDS',['7243/0714','21 way Leavyseal cover 90° NC20'],20,'NO','','PO RAISED','PR 1100198','PO 4500871',0,'Low stock',12,'Aptiv India'),
+  P('EDS-PUR-00004','EDS',['7212/0013','2 way Junior Power Timer housing'],25,'NO','','EMAILED','','',0,'Low stock',2),
+  P('EC-PUR-00002','EC',['EC-CON-031','DT 12 pin test lead'],5,'NO','','TO BUY','','',0,'Low stock',1),
+  P('3DP-PUR-00003','3DP',['3DP-RES-GRY','Resin grey standard'],4,'L','','PR RAISED','PR 1100240','',0,'Low stock',6)];
+ const equip=[
+  {id:'EC-EQ-001',lab:'EC',name:'Vector CANcase VN1630A',st:'AVAILABLE',days:7,holder:'',due:'',loc:'Cab 1',cond:'Good'},
+  {id:'EC-EQ-002',lab:'EC',name:'Fluke 289 multimeter',st:'OUT',days:3,holder:'Asha Kulkarni',due:addD(T,-4),loc:'Test track, Bay 2',cond:'Good'},
+  {id:'EC-EQ-003',lab:'EC',name:'Tektronix MDO34 oscilloscope',st:'AVAILABLE',days:2,holder:'',due:'',loc:'Bench 4',cond:'Good'},
+  {id:'EC-EQ-004',lab:'EC',name:'PicoScope 4425A',st:'REPAIR',days:7,holder:'',due:'',loc:'Sent to vendor',cond:'Channel B dead'},
+  {id:'3DP-EQ-07',lab:'3DP',name:'Wash and cure station (portable)',st:'OUT',days:5,holder:'Neha Joshi',due:addD(T,3),loc:'EDS Lab',cond:'Good'},
+  {id:'3DP-EQ-08',lab:'3DP',name:'Digital caliper 300 mm',st:'AVAILABLE',days:3,holder:'',due:'',loc:'Shelf T',cond:'Good'}];
+ const book=[{id:1,eq:'EC-EQ-001',by:'Asha Kulkarni',from:addD(T,2),to:addD(T,4),why:'CAN log on JS220',where:'Test track'}];
+ const lic=[{id:'LIC-001',lab:'EC',name:'WinCC Professional',seats:5,holders:['Neha Joshi','Asha Kulkarni','Arjun Mehta'],renew:addD(T,84)},
+  {id:'LIC-002',lab:'EC',name:'EPLAN Electric P8',seats:2,holders:['Arjun Mehta','Ravi Patil'],renew:addD(T,25)},
+  {id:'LIC-003',lab:'EC',name:'TIA Portal V18',seats:6,holders:['Neha Joshi','Arjun Mehta','Asha Kulkarni','Vikram Rao'],renew:addD(T,206)}];
+ const seatReq=[{lic:'LIC-002',by:'Asha Kulkarni',on:addD(T,-1)}];
+ const jobs=[{no:'3DP-PJ-00013',name:'Connector holder x4',by:'Ravi Patil',printer:'',mat:'3DP-PETG-NAT',est:0.3,used:0,st:'QUEUED',need:addD(T,4),link:'Design Centre › 3DP › holder_v2.stl'},
+  {no:'3DP-PJ-00012',name:'Bracket fixture v3',by:'Asha Kulkarni',printer:'Prusa MK4',mat:'3DP-PLA-BLK',est:0.6,used:0,st:'PRINTING',need:addD(T,2),link:'Design Centre › 3DP › bracket_v3.stl'},
+  {no:'3DP-PJ-00011',name:'Dash panel clip x10',by:'Neha Joshi',printer:'Form 3+',mat:'3DP-RES-GRY',est:0.2,used:0.2,st:'DONE',need:addD(T,-1),link:'Design Centre › 3DP › clip.stl'}];
+ const moves=[['03 Dec 15:30','EDS','7238/0003','ISSUE',-6,'EDS-REQ-00027','Ravi Patil','Collected by Asha Kulkarni'],
+  ['01 Dec 16:10','EDS','MC00001A5XXXXX001','RECEIPT',500,'PO 4500866','Ravi Patil','1 Reel 500 M'],
+  ['28 Nov 11:02','EC','EC-CON-031','ISSUE',-2,'EC-REQ-00002','Neha Joshi',''],
+  ['27 Nov 15:30','3DP','3DP-PLA-BLK','PRINT',-0.6,'3DP-PJ-00010','Neha Joshi','Material used'],
+  ['25 Nov 09:15','EDS','7210/0100','ADJUST-',-4,'Count Q3','Ravi Patil','Approved by Vikram Rao']];
+ const team=[{e:'ravi.patil@jcb.com',n:'Ravi Patil',lab:'EDS',admin:true,mgr:false},{e:'neha.joshi@jcb.com',n:'Neha Joshi',lab:'EC',admin:true,mgr:false},
+  {e:'neha.joshi@jcb.com',n:'Neha Joshi',lab:'3DP',admin:true,mgr:false},{e:'neha.joshi@jcb.com',n:'Neha Joshi',lab:'ALL',admin:false,mgr:true},
+  {e:'vikram.rao@jcb.com',n:'Vikram Rao',lab:'ALL',admin:false,mgr:true},{e:'arjun.mehta@jcb.com',n:'Arjun Mehta',lab:'EC',admin:false,mgr:false}];
+ const decide=[{id:1,kind:'ADJUST',lab:'EDS',by:'Ravi Patil',on:addD(T,-1),pn:'7238/0003',qty:-50,why:'Water damage in rack L-2',val:2205,st:'WAITING'}];
+ const settings={};LABS.forEach(l=>settings[l.c]={low:20,adj:2000,loan:7,renew:60,close:7,purchMail:'purchase.pune@jcb.com',budget:{EDS:600000,EC:400000,'3DP':250000}[l.c],
+  rate:{EDS:450,EC:600,'3DP':300}[l.c],cats:{EDS:'Wire, Connectors, Seals, Battery cable, Consumables',EC:'Consumables, Test leads',['3DP']:'Filament, Resin, Spares'}[l.c],nextCount:addD(T,{EDS:24,EC:55,'3DP':70}[l.c]),must:'Project code'+(l.c==='EDS'?', Harness part no.':'')+', Required by'});
+ const spent={EDS:342000,EC:110000,'3DP':198000};
+ const mail=[{to:'Ravi Patil, Vikram Rao, Neha Joshi, You',s:'EDS-REQ-00031 needs approval',b:'Asha Kulkarni asks for 4 lines (1 new part). Needed by '+fd(addD(T,6))+'.',at:stamp(),k:'now'},
+  {to:'Asha Kulkarni',s:'Fluke 289 multimeter is 4 days overdue',b:'Please return it to the E&C Lab or ask Neha Joshi for more time.',at:'06 Dec 08:00',k:'daily'}];
+ return{items,reqs,purch,equip,book,lic,seatReq,jobs,moves,team,decide,settings,spent,mail,seq:{}};
+}
+const KEY='li-proto-v4';
+let DB;try{DB=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!DB||!DB.items)DB=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
+let S={me:PEOPLE[0],lab:null,pg:'signin',req:null,chip:'',phone:false,modal:null,draft:null,ap:null,tab:'paste'};
+
+/* ============ roles ============ */
+function roleOf(p,lab){if(p.owner)return{admin:true,mgr:true,owner:true};const rows=DB.team.filter(r=>r.e===p.e&&(lab?(r.lab===lab||r.lab==='ALL'):true));
+ return{admin:rows.some(r=>r.admin),mgr:rows.some(r=>r.mgr)}}
+const roleTxt=(p,lab)=>{const r=roleOf(p,lab);if(r.owner)return'App Owner';const a=[];if(r.admin)a.push('Lab Admin');if(r.mgr)a.push('Manager');return a.length?a.join(' + '):'Engineer'};
+const caps=(p,lab)=>{const r=roleOf(p,lab);if(r.owner)return new Set(ALLC);return new Set([...ENG,...(r.admin?ADM:[]),...(r.mgr?MGR:[])])};
+const can=(c,lab=S.lab)=>caps(S.me,lab).has(c);
+const canAny=c=>LABS.some(l=>can(c,l.c));
+const approvers=lab=>[...new Set([...DB.team.filter(r=>(r.lab===lab||r.lab==='ALL')&&(r.admin||r.mgr)).map(r=>r.n),'You'])];
+const admins=lab=>[...new Set(DB.team.filter(r=>(r.lab===lab)&&r.admin).map(r=>r.n))];
+const mail=(to,s,b,k='now')=>{DB.mail.unshift({to:Array.isArray(to)?to.join(', '):to,s,b,at:stamp(),k})};
+
+/* ============ helpers ============ */
+const Lab=c=>LABS.find(l=>l.c===(c||S.lab));
+const items=(lab=S.lab)=>DB.items[lab]||[];
+const item=(lab,pn)=>items(lab).find(i=>normPN(i.pn)===normPN(pn));
+const free=i=>Math.max(0,+(i.onhand-i.held).toFixed(3));
+const istat=(i,lab=S.lab)=>i.onhand<=0?'OUT OF STOCK':i.onhand<=i.reorder*(1+(DB.settings[lab||'EDS'].low||0)/100)?'LOW STOCK':'IN STOCK';
+const nextNo=(lab,code,list)=>{const k=lab+code;const max=Math.max(0,...list.filter(x=>x.no&&x.no.startsWith(lab+'-'+code+'-')).map(x=>+x.no.slice(-5)));DB.seq[k]=Math.max(DB.seq[k]||0,max)+1;return lab+'-'+code+'-'+String(DB.seq[k]).padStart(5,'0')};
+const PL={SUBMITTED:['steel','Waiting Approval'],'SENT BACK':['warn','Sent Back'],REJECTED:['stop','Rejected'],CANCELLED:['grey','Cancelled'],READY:['ok','Ready to Collect'],'WAITING STOCK':['amb','Waiting for Stock'],
+ 'PART HANDED OVER':['amb','Part Handed Over'],'HANDED OVER':['ok','Handed Over'],CLOSED:['grey','Closed'],'IN STOCK':['ok','In Stock'],'LOW STOCK':['warn','Low Stock'],'OUT OF STOCK':['stop','Out of Stock'],
+ AVAILABLE:['ok','Available'],SHORT:['warn','Short'],'NEW PART':['steel','New Part'],OUT:['steel','Out'],OVERDUE:['stop','Overdue'],REPAIR:['warn','In Repair'],BOOKED:['amb','Booked'],
+ 'TO BUY':['stop','To Buy'],EMAILED:['steel','Emailed to Purchase'],'PR RAISED':['steel','PR Raised'],'PO RAISED':['amb','PO Raised'],'PART RECEIVED':['amb','Part Received'],RECEIVED:['grey','Received'],
+ QUEUED:['grey','Queued'],PRINTING:['steel','Printing'],DONE:['ok','Done · Collect'],COLLECTED:['grey','Collected'],RECEIPT:['ok','Receipt'],ISSUE:['steel','Issue'],RETURN:['ok','Return'],
+ 'ADJUST+':['steel','Adjust +'],'ADJUST-':['warn','Adjust −'],SCRAP:['stop','Scrap'],PRINT:['steel','Print'],WAITING:['amb','Waiting Decision'],APPROVED:['ok','Approved'],
+ 'NOT APPROVED':['grey','Not Approved'],'ON ORDER':['amb','On Order'],EXPIRING:['warn','Expiring'],ACTIVE:['ok','Active'],OK:['ok','OK'],PENDING:['steel','Pending']};
+const pill=k=>{const p=PL[k]||['grey',tc(k)];return`<span class="pill p-${p[0]}">${esc(p[1])}</span>`};
+const head=(k,t,sub,right='')=>`<div class="ph"><div><div class="k">${esc(k)}</div><h4>${t}</h4>${sub?`<div class="sub">${sub}</div>`:''}</div><div class="r">${right}</div></div>`;
+const card=(t,body,right='')=>`<div class="card"><div class="hd">${t}<span class="r">${right}</span></div>${body}</div>`;
+const B=(label,act,arg='',kind='',dis='')=>`<button class="b ${kind}" data-a="${act}" data-x="${esc(arg)}" ${dis?'disabled title="'+esc(dis)+'"':''}>${esc(label)}</button>`;
+function tbl(cols,rows,opt={}){if(!rows.length)return`<div class="empty">${esc(opt.empty||'Nothing here')}</div>`;
+ return`<div class="scroll"><table class="st2"><thead><tr>${cols.map(c=>`<th class="${c[1]||''}">${c[0]}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr ${r.go?`class="click ${r.cls||''}" data-a="${r.go[0]}" data-x="${esc(r.go[1])}"`:r.cls?`class="${r.cls}"`:''}>${r.c.map((c,i)=>`<td class="${cols[i][1]||''}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+const two=(a,b)=>`<b>${esc(a)}</b><br><span class="mu">${esc(b)}</span>`;
+const fq=(n,u)=>`${+(+n).toFixed(2)} ${esc(u||'')}`;
+
+/* ============ request logic ============ */
+const OPEN=['SUBMITTED','SENT BACK','READY','WAITING STOCK','PART HANDED OVER'];
+function recalc(r){if(['SUBMITTED','SENT BACK','REJECTED','CANCELLED','CLOSED'].includes(r.st))return;
+ const L=r.lines.filter(l=>l.ok&&(l.give+l.buy)>0);if(!L.length){r.st='REJECTED';return}
+ const want=L.reduce((s,l)=>s+l.give+l.buy,0),iss=L.reduce((s,l)=>s+l.issued,0),held=L.reduce((s,l)=>s+l.held,0);
+ if(iss>=want-1e-9){if(r.st!=='HANDED OVER'){r.st='HANDED OVER';r.done=TODAY}}else if(held>0)r.st='READY';else if(iss>0)r.st='PART HANDED OVER';else r.st='WAITING STOCK'}
+function autoClose(){DB.reqs.forEach(r=>{if(r.st==='HANDED OVER'&&r.done&&days(r.done,TODAY)>=DB.settings[r.lab].close){r.st='CLOSED';r.h.push([stamp(),'App','Closed automatically after '+DB.settings[r.lab].close+' days'])}})}
+const lineSt=(r,l)=>{if(['SUBMITTED','SENT BACK','CANCELLED'].includes(r.st))return item(r.lab,l.pn)?'PENDING':'NEW PART';if(!l.ok||(l.give+l.buy)<=0)return'NOT APPROVED';
+ if(l.issued>=l.give+l.buy)return'HANDED OVER';if(l.held>0)return'READY';return'ON ORDER'};
+const visibleReqs=lab=>DB.reqs.filter(r=>r.lab===lab&&(can('approve',lab)||can('handover',lab)||r.by===S.me.n));
+const sortReq=a=>a.sort((x,y)=>(y.pri==='Urgent')-(x.pri==='Urgent')||(x.on<y.on?1:-1));
+
+/* ============ pages ============ */
+const PG={labs:{t:'Labs',g:1},mine:{t:'My Stuff',g:1},dash:{t:'Manager Dashboard',g:1,c:'cross'},inbox:{t:'Approvals',g:1,c:'approve'},check:{t:'System Check',g:1,c:'check'},help:{t:'Help',g:1},
+ home:{t:'Home'},newreq:{t:'New Request',m:'REQUESTS',c:'raise'},reqs:{t:'Requests',m:'REQUESTS'},req:{t:'Request',m:'REQUESTS',hide:1},approve:{t:'Approve',m:'REQUESTS',c:'approve',hide:1},
+ stock:{t:'Stock',m:'STOCK'},count:{t:'Stock Take',m:'STOCK',c:'count'},purch:{t:'Purchasing',m:'PURCHASING',c:'purchView'},equip:{t:'Equipment',m:'EQUIPMENT'},lic:{t:'Software Licences',m:'LICENCES'},
+ print:{t:'Print Jobs',m:'PRINT'},cost:{t:'Job Costing',m:'COSTING',c:['costing','costView']},ledger:{t:'Transactions',c:'ledger'},reports:{t:'Reports',c:'reports'},team:{t:'Team & Roles',c:'team'},settings:{t:'Lab Settings',c:'settings'}};
+function allowed(k){const g=PG[k];if(!g)return false;if(k==='signin')return true;
+ const cs=[].concat(g.c||[]);if(g.g)return!cs.length||cs.some(canAny);if(!S.lab)return false;if(g.m&&!Lab().m.includes(g.m))return false;return!cs.length||cs.some(c=>can(c))}
+function go(k,x={}){Object.assign(S,x);if(!allowed(k)){toast('This page is not open for '+roleTxt(S.me,S.lab)+'.');return}S.pg=k;S.modal=null;window.scrollTo({top:Math.min(window.scrollY,$('app').offsetTop-10)});render()}
+
+function badge(k){const me=S.me.n;
+ if(k==='reqs')return can('approve')?DB.reqs.filter(r=>r.lab===S.lab&&r.st==='SUBMITTED'&&r.by!==me).length+(can('handover')?DB.reqs.filter(r=>r.lab===S.lab&&r.st==='READY').length:0):DB.reqs.filter(r=>r.lab===S.lab&&r.by===me&&OPEN.includes(r.st)).length;
+ if(k==='inbox')return DB.reqs.filter(r=>r.st==='SUBMITTED'&&r.by!==me&&can('approve',r.lab)).length+(canAny('decide')?DB.decide.filter(d=>d.st==='WAITING'&&d.by!==me).length:0);
+ if(k==='mine')return DB.reqs.filter(r=>r.by===me&&['READY','SENT BACK'].includes(r.st)).length+DB.equip.filter(e=>e.holder===me&&e.st==='OUT'&&e.due<TODAY).length;
+ if(k==='purch')return DB.purch.filter(p=>p.lab===S.lab&&p.stage==='TO BUY').length;return 0}
+function rail(){const b=k=>{if(PG[k].hide||!allowed(k))return'';const c=badge(k);const t=k==='home'?(can('approve')||can('handover')?'Overview':'Home'):PG[k].t;
+  return`<button class="${S.pg===k||(k==='reqs'&&['req','approve'].includes(S.pg))?'on':''}" data-a="go" data-x="${k}">${esc(t)}${c?`<span class="c">${c}</span>`:''}</button>`};
+ let h='<div class="h">EVERYWHERE</div>'+['labs','mine','dash','inbox'].map(b).join('');
+ if(S.lab){h+=`<div class="lab">Lab: <b>${esc(Lab().n)}</b><br><span style="font-size:12px">${esc(roleTxt(S.me,S.lab))}</span></div><div class="h">THIS LAB</div>`+['home','newreq','reqs','stock','equip','lic','print','purch','count','cost','ledger','reports'].map(b).join('');
+  const a=['team','settings'].map(b).join('');if(a)h+='<div class="h">LAB ADMIN</div>'+a}
+ h+='<div class="h">HELP</div>'+['help','check'].map(b).join('');return h}
+
+function render(){autoClose();save();
+ $('people').innerHTML=PEOPLE.map(p=>`<button class="chip ${p===S.me?'on':''}" data-a="who" data-x="${p.id}">${esc(p.n)}<small>${esc(p.t)}</small></button>`).join('');
+ const app=$('app');app.classList.toggle('phone',S.phone);
+ if(S.pg==='signin'){app.innerHTML=`<div class="abar"><span class="logo"><i></i>JCB</span><span class="t">Lab Inventory</span></div><div class="splash"><div><div style="font-size:22px;font-weight:900">Signing you in</div><div class="spin"></div><div style="color:#c2c5cc">with your JCB Microsoft 365 account · ${esc(S.me.e)}</div><p style="color:#8a8f98;font-size:13px;max-width:420px">No password, no registration. Only JCB accounts can open the app.</p></div></div>`;
+  clearTimeout(render.t);render.t=setTimeout(()=>{S.pg=S.lab?'home':'labs';render()},900);return}
+ const ini=S.me.n==='You'?'YO':S.me.n.split(' ').map(w=>w[0]).join('');const unread=DB.mail.length;
+ app.innerHTML=`<div class="abar"><span class="logo"><i></i>JCB</span><span class="t">Lab Inventory</span><span class="s">${S.lab?esc(Lab().n+' · '+Lab().f):'Design Centre, Pune'}</span>
+  <span class="me"><span>${esc(S.me.n)} · <span class="rl">${esc(S.lab?roleTxt(S.me,S.lab):S.me.owner?'App Owner':S.me.t)}</span></span><button class="bell" data-a="outbox" title="Emails the app sent">✉ <b>${unread}</b></button><span class="av">${esc(ini)}</span></span></div>
+  <nav class="rail">${rail()}</nav><main class="main">${(V[S.pg]||V.labs)()}</main>${S.modal?`<div class="modal" data-a="mclose-bg"><div class="mbox" role="dialog" aria-modal="true"><div class="mh">${S.modal.t}<button class="b g" data-a="mclose">✕</button></div><div class="mb">${S.modal.b}</div><div class="mf">${S.modal.f||''}</div></div></div>`:''}`;
+ if(S.pg==='approve')apSum();if(S.pg==='newreq')drSum()}
+
+/* ============ views ============ */
+const V={};
+V.labs=()=>{const me=S.me.n;return head('Welcome, '+(me==='You'?'App Owner':me.split(' ')[0]),'Choose a lab','Your role is shown on each lab. You can open any lab.')+
+ `<div class="tiles">${LABS.map(l=>{const ready=DB.reqs.filter(r=>r.lab===l.c&&r.by===me&&r.st==='READY').length;const todo=can('approve',l.c)?DB.reqs.filter(r=>r.lab===l.c&&r.st==='SUBMITTED'&&r.by!==me).length:0;
+ return`<button class="tile" data-a="lab" data-x="${l.c}"><span class="nm">${esc(l.n)}</span><span class="fn">${esc(l.f)}</span><span class="mu">${esc(l.b)}</span><span class="rl">You: <b>${esc(roleTxt(S.me,l.c))}</b>${ready?` · <span class="pill p-ok">${ready} ready to collect</span>`:''}${todo?` · <span class="pill p-steel">${todo} to approve</span>`:''}</span></button>`}).join('')}
+ <div class="tile ghost"><span class="nm">+ Future lab</span><span class="mu">The App Owner adds a lab in Lab Settings. No app change.</span></div></div>`};
+
+V.home=()=>{const c=can('approve')||can('handover');const me=S.me.n,lab=S.lab,s=DB.settings[lab];
+ if(!c){const mine=sortReq(DB.reqs.filter(r=>r.lab===lab&&r.by===me));const ready=mine.filter(r=>r.st==='READY');
+  return head(Lab().n,'Home','What you asked for and what is ready.',(Lab().m.includes('REQUESTS')?B('+ New Request','go','newreq'):'')+(Lab().m.includes('EQUIPMENT')?B('Book Equipment','go','equip','s'):'')+(Lab().m.includes('PRINT')?B('+ New Print','newprint','','s'):''))+
+  (ready.length?`<div class="note"><b>Ready to collect:</b> ${ready.map(r=>esc(r.no)).join(', ')}. Go to the ${esc(Lab().n)} store; the Lab Admin hands it over.</div>`:'')+
+  `<div class="g2">${card('My requests in this lab',tbl([['Request'],['Needed','n'],['Status']],mine.map(r=>({c:[two(r.no,r.pc+' · '+(r.hp||r.mc))+(r.pri==='Urgent'?'<span class="urg">URGENT</span>':''),fd(r.need),pill(r.st)],go:['open',r.no]})),{empty:'No requests yet. Press New Request.'}))}
+  ${card('Low and out of stock',tbl([['Part'],['Free','n']],items().filter(i=>istat(i)!=='IN STOCK').map(i=>({c:[two(i.pn,i.desc),fq(free(i),i.uom)]})),{empty:'All above reorder level'}))}</div>`}
+ const R=DB.reqs.filter(r=>r.lab===lab);const sub=R.filter(r=>r.st==='SUBMITTED');const low=items().filter(i=>istat(i)!=='IN STOCK');const pur=DB.purch.filter(p=>p.lab===lab);
+ const od=DB.equip.filter(e=>e.lab===lab&&e.st==='OUT'&&e.due<TODAY);const k=(v,t,x,go,col='')=>`<button class="kpi" data-a="${go[0]}" data-x="${go[1]}"><div class="v" style="color:${col}">${v}</div><div class="t">${esc(t)}</div><div class="x">${esc(x)}</div></button>`;
+ return head(Lab().n+' · '+Lab().f,'Overview','Everything that needs a person, in this lab.',(can('raise')&&Lab().m.includes('REQUESTS')?B('+ New Request','go','newreq','s'):''))+
+ `<div class="kpis">${k(sub.length,'To approve',sub.filter(r=>r.pri==='Urgent').length+' urgent',['chipgo','reqs:SUBMITTED'],sub.length?'var(--steel)':'')}
+ ${can('handover')?k(R.filter(r=>r.st==='READY').length,'Ready to hand over','held on the shelf',['chipgo','reqs:READY']):''}
+ ${k(R.filter(r=>['WAITING STOCK','PART HANDED OVER'].includes(r.st)).length,'Waiting for stock','approved, parts on order',['chipgo','reqs:WAITING STOCK'])}
+ ${can('purchView')?k(pur.filter(p=>p.stage==='TO BUY').length,'To buy','not yet emailed to purchase',['go','purch'],pur.some(p=>p.stage==='TO BUY')?'var(--stop)':''):''}
+ ${Lab().m.includes('EQUIPMENT')?k(od.length,'Equipment overdue','reminder emails go daily',['go','equip'],od.length?'var(--stop)':''):''}
+ ${k(low.length,'Low or out of stock','at or below reorder level',['go','stock'],low.length?'var(--warn)':'')}</div>
+ <div class="g2">${card('Needs your decision',tbl([['Request'],['Raised by'],['Status']],sortReq(R.filter(r=>r.st==='SUBMITTED'||(can('handover')&&r.st==='READY'))).map(r=>({c:[two(r.no,r.pc+' · '+r.lines.length+' lines')+(r.pri==='Urgent'?'<span class="urg">URGENT</span>':''),two(r.by,fd(r.on)),pill(r.st)],go:['open',r.no]})),{empty:'Nothing waiting'}),B('All requests ›','go','reqs','g'))}
+ ${card('Low and out of stock',tbl([['Part'],['Free','n'],['']],low.map(i=>({c:[two(i.pn,i.desc),fq(free(i),i.uom),DB.purch.some(p=>p.lab===lab&&normPN(p.pn)===normPN(i.pn)&&p.stage!=='RECEIVED')?'<span class="mu">On purchase list</span>':can('purch')?B('Buy','buylow',i.pn,'s sm'):'']})),{empty:'All above reorder level'}))}</div>`};
+
+/* ---------- new request ---------- */
+function newDraft(edit){const r=edit&&DB.reqs.find(x=>x.no===edit);return r?{edit:r.no,lines:r.lines.map(l=>({pn:l.pn,qty:l.asked,desc:l.desc})),pc:r.pc,mc:r.mc,hp:r.hp,need:r.need,pri:r.pri,cc:r.cc||''}:
+ {edit:null,lines:[],pc:'',mc:'',hp:'',need:addD(TODAY,7),pri:'Normal',cc:''}}
+function bomParse(text){const out=[];let skipped=0;text.split(/\r?\n/).forEach(row=>{const t=row.replace(/[ ​﻿]/g,' ').trim();if(!t)return;
+ const parts=t.split(/\t|;|,|\s{2,}/).map(x=>x.trim()).filter(Boolean);const nums=parts.map(num);let qi=-1;for(let i=parts.length-1;i>0;i--){if(/^\d+(\.\d+)?$/.test(parts[i].replace(/,/g,''))){qi=i;break}}
+ if(qi<0||!parts[0]){skipped++;return}out.push({pn:parts[0],qty:nums[qi],desc:parts.slice(1,qi).join(' ')})});return{lines:out,skipped}}
+function bomRows(rows){const hdr=rows.findIndex(r=>r.some(c=>/part|p\/?n|item|material/i.test(c))&&r.some(c=>/qty|quantity/i.test(c)));let pc=0,qc=-1,dc=-1,start=0;
+ if(hdr>=0){const h=rows[hdr].map(c=>String(c));pc=h.findIndex(c=>/part|p\/?n|item|material/i.test(c));qc=h.findIndex(c=>/qty|quantity/i.test(c));dc=h.findIndex(c=>/desc/i.test(c));start=hdr+1}
+ const out=[];let skipped=0;rows.slice(start).forEach(r=>{const pn=String(r[pc]??'').trim();let q=qc>=0?num(r[qc]):num([...r].reverse().find(c=>/^\s*\d+(\.\d+)?\s*$/.test(String(c))));if(!pn||!(q>0)){if(r.some(c=>String(c).trim()))skipped++;return}out.push({pn,qty:q,desc:dc>=0?String(r[dc]??''):''})});return{lines:out,skipped}}
+function addLines(res,src){const d=S.draft;let merged=0;res.lines.forEach(n=>{const ex=d.lines.find(l=>normPN(l.pn)===normPN(n.pn));if(ex){ex.qty+=n.qty;merged++}else d.lines.push({pn:normPN(n.pn),qty:n.qty,desc:n.desc})});
+ toast(`${src}: ${res.lines.length} line(s) read${merged?`, ${merged} repeated part(s) added together`:''}${res.skipped?`, ${res.skipped} row(s) skipped (no part or no quantity)`:''}.`);render()}
+V.newreq=()=>{if(!S.draft)S.draft=newDraft();const d=S.draft,lab=S.lab,s=DB.settings[lab];
+ const srcs=[['paste','Paste'],['file','Import Excel / CSV'],['type','Type a line']];
+ const src=`<div class="seg">${srcs.map(x=>`<button class="${S.tab===x[0]?'on':''}" data-a="tab" data-x="${x[0]}">${x[1]}</button>`).join('')}</div>`;
+ let body='';
+ if(S.tab==='paste')body=`<textarea class="i" id="bomtxt" rows="5" placeholder="Paste from Excel: part number first, quantity last. One part per line."></textarea><div style="display:flex;gap:8px;flex-wrap:wrap">${B('Add lines','bompaste')}${B('Use a sample BOM','bomsample','','s')}</div>`;
+ if(S.tab==='file')body=`<label class="drop" id="drop"><b>Choose or drop a BOM file</b><br><span class="mu">.xlsx, .xls or .csv · first sheet is read</span><br><input type="file" id="bomfile" accept=".xlsx,.xls,.csv" style="margin-top:10px"></label>
+  <div class="note"><b>BOM format the app reads</b> (headers in row 1, any order, extra columns ignored):<br><code>Part No</code> · <code>Qty</code> · <code>Description</code> (optional) · <code>UOM</code> (optional).<br>Header names may also be "Part Number", "Item", "Material", "Quantity". Repeated part numbers are added together. Rows without a quantity are skipped and counted.</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">${B('Copy blank template','tplcopy','','s')}${B('Try a sample file','bomsamplefile','','s')}</div>
+  <p class="mu" style="margin:0">Real app: the file is saved to the site's BOM Uploads folder, a Power Automate flow reads it with an Office Script and returns the lines in about 5 seconds. Standard licence, no premium.</p>`;
+ if(S.tab==='type')body=`<div class="form"><label>Part number<input class="i" id="tpn" list="pnl"></label><label>Quantity<input class="i" id="tq" inputmode="decimal"></label><label>&nbsp;${B('Add line','typeadd')}</label></div><datalist id="pnl">${items().map(i=>`<option value="${esc(i.pn)}">${esc(i.desc)}</option>`).join('')}</datalist>`;
+ const rows=d.lines.map((l,ix)=>{const i=item(lab,l.pn);const fr=i?free(i):0;const st=!i?'NEW PART':fr>=l.qty?'AVAILABLE':'SHORT';
+  return{c:[two(l.pn,i?i.desc:(l.desc||'Not in this lab’s stock list')),`<input class="q" data-a="dq" data-x="${ix}" value="${l.qty}" inputmode="decimal" aria-label="Quantity ${esc(l.pn)}">`,i?fq(fr,i.uom):'—',i&&can('view')?inr(i.cost*l.qty):'—',pill(st)+(st==='SHORT'?`<br><span class="mu">${+(l.qty-fr).toFixed(2)} short</span>`:''),B('✕','drm',ix,'g')]}});
+ return head(Lab().n,d.edit?'Edit '+d.edit:'New Request','1 · Add parts  2 · Check stock  3 · Project details  4 · Submit')+
+ card('1 · Add parts',`<div class="bd" style="display:flex;flex-direction:column;gap:10px">${src}${body}</div>`)+
+ card('2 · Stock check · '+d.lines.length+' line(s)',tbl([['Part'],['Need','n'],['Free now','n'],['Value','n'],['Result'],['']],rows,{empty:'No lines yet'}),d.lines.length?B('Clear all','dclear','','g'):'')+
+ card('3 · Project details',`<div class="bd form"><label>Project code *<input class="i" id="f_pc" value="${esc(d.pc)}"></label><label>Machine<input class="i" id="f_mc" value="${esc(d.mc)}"></label>
+  ${lab==='EDS'?`<label>Harness part no. *<input class="i" id="f_hp" value="${esc(d.hp)}"></label>`:''}<label>Required by *<input class="i" type="date" id="f_need" value="${esc(d.need)}"></label>
+  <label>Priority<select class="i" id="f_pri"><option ${d.pri==='Normal'?'selected':''}>Normal</option><option ${d.pri==='Urgent'?'selected':''}>Urgent</option></select></label></div><div class="bd mu" style="padding-top:0">Mandatory in this lab (Lab Settings): ${esc(s.must)}.</div>`)+
+ `<div class="sumbar" id="drsum"></div>`};
+function drSum(){const d=S.draft;const el=$('drsum');if(!el||!d)return;const n=d.lines.length,sh=d.lines.filter(l=>{const i=item(S.lab,l.pn);return i&&free(i)<l.qty}).length,nw=d.lines.filter(l=>!item(S.lab,l.pn)).length;
+ el.innerHTML=`<span><b>${n}</b> line(s) · <b>${sh}</b> short · <b>${nw}</b> new part(s). Short and new parts can still be requested: the Lab Admin buys them.</span><span class="r">${d.edit?B('Cancel edit','go','reqs','s'):''}${B(d.edit?'Save and Resubmit':'Submit Request','dsubmit','',n?'':'','')}</span>`}
+
+/* ---------- requests ---------- */
+V.reqs=()=>{const all=sortReq(visibleReqs(S.lab));const adm=can('approve')||can('handover');
+ const ch=adm?[['','All'],['SUBMITTED','To approve'],['READY','Ready'],['WAITING STOCK','Waiting stock'],['HANDED OVER','Handed over'],['CLOSED','Closed']]:[['','All'],['open','Open'],['CLOSED','Closed']];
+ const f=all.filter(r=>!S.chip||(S.chip==='open'?OPEN.includes(r.st):S.chip==='WAITING STOCK'?['WAITING STOCK','PART HANDED OVER'].includes(r.st):S.chip==='CLOSED'?['CLOSED','REJECTED','CANCELLED'].includes(r.st):r.st===S.chip));
+ return head(Lab().n,'Requests',adm?'Every request in this lab. Urgent first.':'Only your own requests.',can('raise')?B('+ New Request','go','newreq'):'')+
+ `<div class="chips">${ch.map(c=>`<button class="${S.chip===c[0]?'on':''}" data-a="chip" data-x="${c[0]}">${c[1]} · ${all.filter(r=>!c[0]||(c[0]==='open'?OPEN.includes(r.st):c[0]==='WAITING STOCK'?['WAITING STOCK','PART HANDED OVER'].includes(r.st):c[0]==='CLOSED'?['CLOSED','REJECTED','CANCELLED'].includes(r.st):r.st===c[0])).length}</button>`).join('')}</div>`+
+ card('Requests',tbl([['Request'],['Raised by'],['Lines','n'],['Needed','n'],['Status']],f.map(r=>({c:[two(r.no,r.pc+' · '+(r.hp||r.mc))+(r.pri==='Urgent'?'<span class="urg">URGENT</span>':''),two(r.by,fd(r.on)),r.lines.length,fd(r.need),pill(r.st)],go:['open',r.no]})),{empty:'No requests here'}))};
+V.req=()=>{const r=DB.reqs.find(x=>x.no===S.req);if(!r)return'<div class="empty">Request not found</div>';const mine=r.by===S.me.n,st=r.st;let a='',msg='';
+ const ap=can('approve',r.lab),ho=can('handover',r.lab);
+ if(mine&&['SUBMITTED','SENT BACK'].includes(st))a+=B(st==='SENT BACK'?'Edit and Resubmit':'Edit','edit',r.no,'s')+B('Cancel Request','rcancel',r.no,'d');
+ if(st==='SUBMITTED'&&ap){if(mine)msg='<span class="lock">🔒 You raised this request, so someone else approves it.</span>';else a+=B('Send Back','sendback',r.no,'s')+B('Reject','reject',r.no,'d')+B('Review and Approve','go','approve')}
+ if(ho&&r.lines.some(l=>l.held>0))a+=B('Hand Over','handover',r.no);
+ if(ho&&r.lines.some(l=>l.issued-l.returned>0)&&!['CLOSED'].includes(st))a+=B('Return Unused','retunused',r.no,'s');
+ if(ho&&st==='HANDED OVER')a+=B('Close Now','rclose',r.no,'s');
+ if((can('costing',r.lab)||can('costView',r.lab))&&r.lines.some(l=>l.issued>0))a+=B('Job Card','jobcard',r.no,'s');
+ const hint={SUBMITTED:'Waiting for approval by a Lab Admin or Manager of '+Lab(r.lab).n+'.','SENT BACK':'Sent back: change it and resubmit. The number stays the same.',READY:'Some or all parts are held for you. Collect them from the store.','WAITING STOCK':'Approved. Short parts are being bought; you get an email when they arrive.','PART HANDED OVER':'Part handed over; the rest is on order.','HANDED OVER':'Everything handed over. Bring unused parts back; the request closes '+DB.settings[r.lab].close+' days after hand-over ('+fd(addD(r.done||TODAY,DB.settings[r.lab].close))+').',CLOSED:'Closed.',REJECTED:'Rejected.',CANCELLED:'Cancelled.'}[st]||'';
+ const showA=!['SUBMITTED','SENT BACK','CANCELLED'].includes(st);
+ return head(r.lab+' · raised by '+r.by+' on '+fd(r.on),esc(r.no)+(r.pri==='Urgent'?' <span class="urg">URGENT</span>':''),esc(`${r.pc} · ${r.mc||'—'}${r.hp?' · '+r.hp:''} · needed by ${fd(r.need)}`),pill(st))+
+ `<div class="ph"><span class="mu">${esc(hint)}</span><div class="r">${msg}${a||(!msg?'<span class="mu">No action for you at this step.</span>':'')}</div></div>`+
+ `<div class="g2">${card('Lines · '+r.lines.length,tbl([['Part'],['Asked','n'],...(showA?[['Approved now','n'],['To buy','n'],['Ready','n'],['Handed over','n'],['Returned','n']]:[]),['Line']],r.lines.map(l=>({cls:lineSt(r,l)==='NOT APPROVED'?'off':'',c:[two(l.pn,l.desc)+(l.note?`<br><span class="mu">Note: ${esc(l.note)}</span>`:''),fq(l.asked,l.uom),...(showA?[l.ok?l.give:'—',l.ok?l.buy:'—',l.held,l.issued,l.returned]:[]),pill(lineSt(r,l))]}))))}
+ ${card('History',`<div class="bd"><ul class="tl">${r.h.map(e=>`<li><b>${esc(e[2])}</b><br><span class="mu">${esc(e[0])} · ${esc(e[1])}</span></li>`).join('')}</ul></div>`)}</div>`};
+
+/* ---------- approve per line ---------- */
+function apInit(r){S.ap={no:r.no,rows:r.lines.map(l=>{const i=item(r.lab,l.pn);const fr=i?free(i):0;const give=i?Math.min(l.asked,fr):0;return{tick:give>0||!i||fr<l.asked,give,buy:+(l.asked-give).toFixed(3),note:''}})}}
+V.approve=()=>{const r=DB.reqs.find(x=>x.no===S.req);if(!r||r.st!=='SUBMITTED')return V.req();if(r.by===S.me.n){return V.req()}
+ if(!S.ap||S.ap.no!==r.no)apInit(r);const A=S.ap;const all=A.rows.every(x=>x.tick);
+ const rows=r.lines.map((l,ix)=>{const i=item(r.lab,l.pn),x=A.rows[ix],fr=i?free(i):0;
+  return{cls:x.tick?'':'off',c:[`<input type="checkbox" class="ck" data-a="aptick" data-x="${ix}" ${x.tick?'checked':''} aria-label="Approve ${esc(l.pn)}">`,
+   two(l.pn,l.desc)+(i?'':' <span class="pill p-steel">New Part</span>')+(i&&i.exp&&days(TODAY,i.exp)<=60?`<br><span class="mu">Lot ${esc(i.lot)} · expires ${fd(i.exp)}</span>`:''),fq(l.asked,l.uom),i?fq(fr,i.uom):'—',
+   `<input class="q" data-a="apgive" data-x="${ix}" value="${x.give}" inputmode="decimal" ${!x.tick||!i?'disabled':''} aria-label="Approve now ${esc(l.pn)}">`,
+   `<input class="q" data-a="apbuy" data-x="${ix}" value="${x.buy}" inputmode="decimal" ${!x.tick?'disabled':''} aria-label="To buy ${esc(l.pn)}">`,
+   x.tick?(x.give>=l.asked?pill('AVAILABLE'):x.give>0?'<span class="pill p-amb">Part now, rest bought</span>':x.buy>0?'<span class="pill p-amb">All bought</span>':'<span class="pill p-stop">Nothing given</span>'):'<span class="pill p-grey">Not approved</span>',
+   `<input class="i" style="min-width:140px" data-a="apnote" data-x="${ix}" value="${esc(x.note)}" placeholder="${x.tick?'Note (optional)':'Reason (required)'}">`]}});
+ return head(r.lab+' · '+esc(r.by)+' · '+r.pc,'Approve '+esc(r.no),'Tick the lines you approve. Change quantities if needed. What is not on the shelf goes to Purchasing.',B('‹ Back to request','go','req','s'))+
+ `<div class="note">Rules: <b>Approve now</b> is held on the shelf for ${esc(r.by)} straight away (no separate reserve step). <b>To buy</b> becomes a Purchasing line linked to this request; when it is received it is held for ${esc(r.by.split(' ')[0])} automatically. An unticked line is not approved and needs a reason. ${esc(r.by.split(' ')[0])} gets one email with the result.</div>`+
+ `<div class="chips"><button data-a="apall" data-x="1">Tick all</button><button data-a="apall" data-x="0">Untick all</button><button data-a="apfill">Approve all that is on the shelf</button><button data-a="apbuyall">Send every short and new line to Purchasing</button></div>`+
+ card('Lines · '+r.lines.length,tbl([[`<input type="checkbox" class="ck" data-a="apall" data-x="${all?0:1}" ${all?'checked':''} aria-label="Select all">`],['Part'],['Asked','n'],['On shelf','n'],['Approve now','n'],['To buy','n'],['Result'],['Note']],rows))+
+ `<div class="sumbar" id="apsum"></div>`};
+function apSum(){const el=$('apsum');if(!el||!S.ap)return;const r=DB.reqs.find(x=>x.no===S.ap.no);const A=S.ap.rows;const t=A.filter(x=>x.tick);
+ el.innerHTML=`<span><b>${t.length}</b> of ${A.length} line(s) approved · <b>${+t.reduce((s,x)=>s+x.give,0).toFixed(2)}</b> unit(s) held now · <b>${t.filter(x=>x.buy>0).length}</b> line(s) to buy · <b>${A.length-t.length}</b> not approved</span>
+ <span class="r">${B('Send Back','sendback',r.no,'s')}${B('Reject All','reject',r.no,'d')}${B(t.length?'Approve '+t.length+' line(s)':'Approve','apgo','',t.length?'':'','')}</span>`}
+
+/* ---------- my stuff / manager / inbox ---------- */
+V.mine=()=>{const me=S.me.n;const R=sortReq(DB.reqs.filter(r=>r.by===me));const eq=DB.equip.filter(e=>e.holder===me);const bk=DB.book.filter(b=>b.by===me&&b.to>=TODAY);const jb=DB.jobs.filter(j=>j.by===me);const st=DB.lic.filter(l=>l.holders.includes(me));
+ return head('All labs','My Stuff','Everything of yours in one place. Ready and overdue first.')+
+ `<div class="g2">${card('My requests',tbl([['Request'],['Lab'],['Status']],R.map(r=>({c:[two(r.no,r.pc),esc(r.lab),pill(r.st)],go:['open',r.no]})),{empty:'No requests'}))}
+ ${card('Borrowed and booked',tbl([['Item'],['Dates','n'],['Status']],[...eq.map(e=>({c:[two(e.name,e.id+' · '+e.loc),'due '+fd(e.due),pill(e.due<TODAY?'OVERDUE':'OUT')]})),...bk.map(b=>{const e=DB.equip.find(x=>x.id===b.eq);return{c:[two(e.name,b.why),fd(b.from)+'–'+fd(b.to),pill('BOOKED')]}})],{empty:'Nothing borrowed'}))}</div>
+ <div class="g2">${card('My print jobs',tbl([['Job'],['Status']],jb.map(j=>({c:[two(j.no,j.name),pill(j.st)]})),{empty:'No print jobs'}))}${card('My software seats',tbl([['Software'],['Renews','n']],st.map(l=>({c:[two(l.name,l.id),fd(l.renew)]})),{empty:'No seats'}))}</div>`};
+V.dash=()=>{const me=S.me.n;const sub=DB.reqs.filter(r=>r.st==='SUBMITTED'&&r.by!==me);const dec=DB.decide.filter(d=>d.st==='WAITING'&&d.by!==me);
+ const val=l=>items(l).reduce((s,i)=>s+i.onhand*i.cost,0);
+ return head('All labs','Manager Dashboard','What needs you, and how each lab is doing this year.',B('Open Approvals','go','inbox'))+
+ `<div class="kpis">${[[sub.length,'Requests to approve',sub.filter(r=>r.pri==='Urgent').length+' urgent'],[dec.length,'Stock decisions','adjustments and stock-take differences'],
+ [DB.purch.filter(p=>p.stage!=='RECEIVED').length,'Purchase lines open','oldest '+Math.max(0,...DB.purch.filter(p=>p.stage!=='RECEIVED').map(p=>days(p.on,TODAY)))+' days'],
+ [DB.equip.filter(e=>e.st==='OUT'&&e.due<TODAY).length,'Equipment overdue','across labs'],[inr(LABS.reduce((s,l)=>s+val(l.c),0)),'Stock value','on hand × unit cost']].map(k=>`<button class="kpi" data-a="go" data-x="inbox"><div class="v">${k[0]}</div><div class="t">${k[1]}</div><div class="x">${k[2]}</div></button>`).join('')}</div>
+ ${card('Spend against budget · this financial year',tbl([['Lab'],['Spent','n'],['Budget','n'],[''],['Open requests','n'],['Low / out','n']],LABS.map(l=>{const s=DB.spent[l.c],b=DB.settings[l.c].budget,p=Math.round(100*s/b);
+ return{c:[`<b>${esc(l.n)}</b>`,inr(s),inr(b),`<span class="bar" style="min-width:120px"><i style="width:${Math.min(100,p)}%;background:${p>75?'var(--warn)':'var(--ok)'}"></i></span><span class="mu">${p}%</span>`,DB.reqs.filter(r=>r.lab===l.c&&OPEN.includes(r.st)).length,(DB.items[l.c]||[]).filter(i=>i.onhand<=i.reorder).length],go:['lab',l.c]}})))}
+ <div class="g2">${card('Material issued by project · last 30 days',`<div class="bd">${[['PRJ-2241',18400],['PRJ-2238',9200],['PRJ-2199',4100],['PRJ-2260',1200]].map(x=>`<div style="display:grid;grid-template-columns:90px minmax(0,1fr) 80px;gap:8px;align-items:center;margin:6px 0;font-size:13px"><b>${x[0]}</b><span class="bar"><i style="width:${100*x[1]/18400}%;background:var(--amb)"></i></span><span style="text-align:right">${inr(x[1])}</span></div>`).join('')}</div>`)}
+ ${card('Purchasing waiting longest',tbl([['Line'],['Stage'],['Days','n']],DB.purch.filter(p=>p.stage!=='RECEIVED').sort((a,b)=>a.on<b.on?-1:1).slice(0,5).map(p=>({c:[two(p.no,p.desc),pill(p.stage),days(p.on,TODAY)]}))))}</div>`};
+V.inbox=()=>{const me=S.me.n;const R=sortReq(DB.reqs.filter(r=>r.st==='SUBMITTED'&&can('approve',r.lab)));const D=DB.decide.filter(d=>d.st==='WAITING');
+ return head('All labs you approve for','Approvals','Urgent first. Your own items are shown but locked.')+
+ card('Requests · '+R.filter(r=>r.by!==me).length,tbl([['Request'],['Lab'],['Raised by'],['Lines','n'],['']],R.map(r=>({c:[two(r.no,r.pc)+(r.pri==='Urgent'?'<span class="urg">URGENT</span>':''),esc(r.lab),two(r.by,fd(r.on)),r.lines.length,r.by===me?'<span class="lock">🔒 Yours</span>':'<span class="mu">Review ›</span>'],go:['open',r.no]})),{empty:'Nothing waiting'}))+
+ (canAny('decide')?card('Stock decisions · '+D.length,tbl([['What'],['Lab'],['By'],['Value','n'],['']],D.map(d=>({c:[d.kind==='ADJUST'?two(`${d.qty>0?'+':''}${d.qty} × ${d.pn}`,d.why):two('Stock take',d.lines.length+' difference(s)'),esc(d.lab),esc(d.by),inr(d.val),d.by===me?'<span class="lock">🔒 Yours</span>':B('Approve','decok',d.id,'sm')+' '+B('Refuse','decno',d.id,'d sm')]})),{empty:'Nothing waiting'})):'')};
+
+/* ---------- stock ---------- */
+V.stock=()=>{const its=items();const q=(S.q||'').toUpperCase();const f=its.filter(i=>!q||i.pn.toUpperCase().includes(q)||i.desc.toUpperCase().includes(q)||i.loc.toUpperCase().includes(q));
+ return head(Lab().n,'Stock','Free = on hand − held for approved requests. Stock changes only by receipt, hand-over, return, print, adjustment.',
+ (can('stockEdit')?B('+ New Item','additem','','s')+B('Receive Goods','receive','','s')+B('Adjust / Scrap','adjust','','s'):'')+(can('purch')?B('Buy Low Stock','buyalllow',''):''))+
+ `<input class="i" id="sq" placeholder="Search part, description, shelf" value="${esc(S.q||'')}" style="max-width:420px">`+
+ card('Items · '+f.length,tbl([['Part'],['Shelf'],['On hand','n'],['Held','n'],['Free','n'],['Unit cost','n'],['Status']],f.map(i=>({c:[two(i.pn,i.desc)+(i.buy?`<br><span class="mu">Bought as ${esc(i.buy)}</span>`:'')+(i.lot?`<br><span class="mu">Lot ${esc(i.lot)} · exp ${fd(i.exp)}</span>`:''),esc(i.loc),fq(i.onhand,i.uom),i.held,fq(free(i),i.uom),inr(i.cost),pill(istat(i))+(i.exp&&days(TODAY,i.exp)<=45?' '+pill('EXPIRING'):'')]}))))};
+V.count=()=>{const its=[...items()].sort((a,b)=>a.loc<b.loc?-1:1);const s=DB.settings[S.lab];const open=DB.decide.find(d=>d.kind==='COUNT'&&d.lab===S.lab&&d.st==='WAITING');
+ return head(Lab().n,'Stock Take','Quarterly. Count each shelf and type what you see. Differences go to a Manager; stock changes only after approval.',open?'<span class="pill p-amb">Count sent, waiting for a Manager</span>':B('Send Count for Approval','countgo'))+
+ `<div class="note">Next quarterly count due ${fd(s.nextCount)}. Phone view works here: walk the shelves with a phone.</div>`+
+ card('Count sheet · shelf order',tbl([['Part'],['Shelf'],['System','n'],['Counted','n'],['Difference','n']],its.map(i=>{const c=S.cnt&&S.cnt[i.pn]!=null?S.cnt[i.pn]:i.onhand;const df=+(c-i.onhand).toFixed(3);
+ return{c:[two(i.pn,i.desc),esc(i.loc),fq(i.onhand,i.uom),`<input class="q" data-a="cnt" data-x="${esc(i.pn)}" value="${c}" inputmode="decimal" aria-label="Counted ${esc(i.pn)}">`,df?`<b style="color:${df<0?'var(--stop)':'var(--steel)'}">${df>0?'+':''}${df}</b>`:'0']}})))};
+
+/* ---------- purchasing ---------- */
+V.purch=()=>{const P=DB.purch.filter(p=>p.lab===S.lab);const ed=can('purch');const s=DB.settings[S.lab];S.psel=S.psel||{};
+ const act=p=>!ed?'':p.stage==='TO BUY'?`<input type="checkbox" class="ck" data-a="psel" data-x="${p.no}" ${S.psel[p.no]?'checked':''} aria-label="Select ${p.no}">`:p.stage==='RECEIVED'?'':B(['EMAILED','PR RAISED'].includes(p.stage)?'Add PR / PO':'Receive','pnext',p.no,'s sm');
+ return head(Lab().n,'Purchasing','Short lines from approvals and low stock land here. Tick lines, email the purchase team, type the PR / PO numbers, receive deliveries (part deliveries allowed).',ed?B('Email Ticked to Purchase Team','pmail'):'')+
+ (ed?`<div class="mu">Purchase team email (Lab Settings): ${esc(s.purchMail)}</div>`:'')+
+ card('Lines · '+P.length,tbl([[ed?'Pick':''],['Line'],['Qty','n'],['For'],['PR / PO'],['Received','n'],['Stage'],['']],P.map(p=>({c:[act(p).startsWith('<input')?act(p):'',two(p.no,p.pn+' · '+p.desc),fq(p.qty,p.uom),p.req?`<button class="b g" data-a="open" data-x="${p.req}">${p.req}</button>`:esc(p.src),esc([p.pr,p.po].filter(Boolean).join(' · ')||'—')+(p.vendor?`<br><span class="mu">${esc(p.vendor)}</span>`:''),p.recv,pill(p.stage),act(p).startsWith('<input')?'':act(p)]}))))+
+ card('Budget '+esc(Lab().n),`<div class="bd">${inr(DB.spent[S.lab])} spent of ${inr(s.budget)} this financial year.<span class="bar" style="margin-top:6px"><i style="width:${Math.min(100,100*DB.spent[S.lab]/s.budget)}%;background:var(--ok)"></i></span></div>`)};
+
+/* ---------- equipment / licences / print ---------- */
+V.equip=()=>{const E=DB.equip.filter(e=>e.lab===S.lab);const ed=can('equip');
+ return head(Lab().n,'Equipment','Book ahead, borrow, return. Each item has its own loan days. Location is kept while it is out.',ed?B('+ Add Equipment','addeq','','s'):'')+
+ card('Equipment · '+E.length,tbl([['Item'],['Status'],['With / where'],['Due back','n'],['Next booking'],['']],E.map(e=>{const nb=DB.book.filter(b=>b.eq===e.id&&b.to>=TODAY).sort((a,b)=>a.from<b.from?-1:1)[0];const od=e.st==='OUT'&&e.due<TODAY;
+ return{c:[two(e.name,e.id+' · loan '+e.days+' day(s)'),pill(od?'OVERDUE':e.st),e.st==='OUT'?two(e.holder,e.loc):esc(e.loc),e.st==='OUT'?fd(e.due):'—',nb?`${esc(nb.by)}<br><span class="mu">${fd(nb.from)}–${fd(nb.to)}</span>`:'—',
+ (e.st!=='REPAIR'?B('Book','book',e.id,'s sm')+' ':'')+(ed&&e.st==='AVAILABLE'?B('Hand Over','eqout',e.id,'sm')+' ':'')+(ed&&e.st==='OUT'?B('Return','eqin',e.id,'s sm'):'')+(ed&&e.st==='REPAIR'?B('Back from Repair','eqfix',e.id,'s sm'):'')]}})))};
+V.lic=()=>{const L=DB.lic.filter(l=>l.lab===S.lab);const ed=can('lic');const s=DB.settings[S.lab];
+ return head(Lab().n,'Software Licences','Named seat holders and renewals. Licence keys are never stored in the app.',ed?B('+ Add Licence','addlic','','s'):'')+
+ card('Licences',tbl([['Software'],['Seats','n'],['Holders'],['Renews','n'],['Status'],['']],L.map(l=>{const left=l.seats-l.holders.length;const mine=l.holders.includes(S.me.n);const asked=DB.seatReq.some(q=>q.lic===l.id&&q.by===S.me.n);
+ return{c:[two(l.name,l.id),`${l.holders.length} / ${l.seats}`,l.holders.map(h=>esc(h)+(ed?` <button class="b g sm" data-a="seatrm" data-x="${esc(l.id+'|'+h)}" title="Remove">✕</button>`:'')).join('<br>'),fd(l.renew),pill(days(TODAY,l.renew)<=s.renew?'EXPIRING':'ACTIVE'),mine?'<span class="mu">You hold a seat</span>':asked?'<span class="mu">Requested</span>':B('Request Seat','seatask',l.id,'s sm')]}})))+
+ (ed?card('Seat requests',tbl([['Who'],['Software'],['Asked','n'],['']],DB.seatReq.filter(q=>DB.lic.find(l=>l.id===q.lic).lab===S.lab).map(q=>{const l=DB.lic.find(x=>x.id===q.lic);return{c:[esc(q.by),esc(l.name),fd(q.on),l.holders.length<l.seats?B('Give Seat','seatok',q.lic+'|'+q.by,'sm'):'<span class="mu">No free seat</span>']}}),{empty:'No requests'})):'')};
+V.print=()=>{const ed=can('printRun');
+ return head(Lab().n,'Print Jobs','No approval step. Material used comes off stock when a job is marked done; its cost goes to the project.',B('+ New Print Request','newprint'))+
+ card('Jobs',tbl([['Job'],['By'],['Printer · material'],['Needed','n'],['Status'],['']],DB.jobs.map(j=>{const m=item('3DP',j.mat);return{c:[two(j.no,j.name)+`<br><span class="mu">${esc(j.link)}</span>`,esc(j.by),esc((j.printer||'Not set')+' · '+(m?m.desc:j.mat)),fd(j.need),pill(j.st),
+ ed?(j.st==='QUEUED'?B('Start','pjstart',j.no,'s sm'):j.st==='PRINTING'?B('Done','pjdone',j.no,'sm'):j.st==='DONE'?B('Collected','pjcol',j.no,'s sm'):''):'']}})))};
+
+/* ---------- costing / ledger / reports ---------- */
+const reqCost=r=>r.lines.reduce((s,l)=>s+(l.issued-l.returned)*l.cost,0);
+V.cost=()=>{const R=DB.reqs.filter(r=>r.lab===S.lab&&r.lines.some(l=>l.issued>0));const J=S.lab==='3DP'?DB.jobs.filter(j=>j.used>0):[];
+ return head(Lab().n,'Job Costing','Material at unit cost (returns taken off) + labour at the lab rate. Download as PDF.')+
+ card('Requests with material handed over',tbl([['Request'],['Project'],['Material','n'],['']],R.map(r=>({c:[two(r.no,r.by),esc(r.pc),inr(reqCost(r)),B('Job Card','jobcard',r.no,'s sm')]})),{empty:'Nothing handed over yet'}))+
+ (J.length?card('Print jobs (material only)',tbl([['Job'],['Material','n']],J.map(j=>({c:[two(j.no,j.name),inr(j.used*(item('3DP',j.mat)||{cost:0}).cost)]})))):'')};
+V.ledger=()=>{const M=DB.moves.filter(m=>m[1]===S.lab);
+ return head(Lab().n,'Transactions','Every stock change, who made it and why. Rows are never edited or deleted.',B('Export to Excel','export','','s'))+
+ card('Latest '+M.length,tbl([['When'],['Part'],['Type'],['Qty','n'],['Reference'],['By']],M.map(m=>({c:[esc(m[0]),`<b>${esc(m[2])}</b>`,pill(m[3]),(m[4]>0?'+':'')+m[4],esc(m[5])+(m[7]?`<br><span class="mu">${esc(m[7])}</span>`:''),esc(m[6])]}))))};
+V.reports=()=>{const r=S.rep||'value';const lab=S.lab;const its=items();const RP={value:'Stock value by category',proj:'Consumption by project',person:'Consumption by person',over:'Overdue equipment',age:'Purchasing age',slow:'Slow-moving stock',count:'Stock-take differences'};
+ let body='';
+ if(r==='value'){const g={};its.forEach(i=>g[i.cat]=(g[i.cat]||0)+i.onhand*i.cost);body=tbl([['Category'],['Value','n']],Object.entries(g).sort((a,b)=>b[1]-a[1]).map(x=>({c:[esc(x[0]),inr(x[1])]})))}
+ if(r==='proj'||r==='person'){const g={};DB.reqs.filter(x=>x.lab===lab).forEach(x=>{const k=r==='proj'?x.pc:x.by;g[k]=(g[k]||0)+reqCost(x)});body=tbl([[r==='proj'?'Project':'Person'],['Material handed over','n']],Object.entries(g).filter(x=>x[1]>0).map(x=>({c:[esc(x[0]),inr(x[1])]})),{empty:'Nothing handed over yet'})}
+ if(r==='over')body=tbl([['Item'],['With'],['Days late','n']],DB.equip.filter(e=>e.lab===lab&&e.st==='OUT'&&e.due<TODAY).map(e=>({c:[esc(e.name),esc(e.holder),days(e.due,TODAY)]})),{empty:'Nothing overdue'});
+ if(r==='age')body=tbl([['Line'],['Stage'],['Days open','n']],DB.purch.filter(p=>p.lab===lab&&p.stage!=='RECEIVED').map(p=>({c:[two(p.no,p.desc),pill(p.stage),days(p.on,TODAY)]})));
+ if(r==='slow')body=tbl([['Part'],['On hand','n'],['Last moved','n']],its.filter(i=>!DB.moves.some(m=>m[2]===i.pn)).map(i=>({c:[two(i.pn,i.desc),fq(i.onhand,i.uom),'over 90 days']})));
+ if(r==='count')body=tbl([['When'],['Part'],['Difference','n']],DB.moves.filter(m=>m[1]===lab&&/^Count/.test(m[5])).map(m=>({c:[esc(m[0]),esc(m[2]),m[4]]})),{empty:'No stock-take differences yet'});
+ return head(Lab().n,'Reports','Pick a report. Every report exports to Excel.',B('Export to Excel','export'))+`<div class="chips">${Object.entries(RP).map(x=>`<button class="${r===x[0]?'on':''}" data-a="rep" data-x="${x[0]}">${x[1]}</button>`).join('')}</div>`+card(RP[r],body)};
+
+/* ---------- team / settings / check / help ---------- */
+V.team=()=>{const own=S.me.owner;const rows=DB.team.filter(r=>r.lab===S.lab||r.lab==='ALL');
+ return head('Lab admin','Team & Roles','Three roles: Engineer (everyone with a JCB account, no row needed), Lab Admin, Manager. One person can be Lab Admin and Manager together: their powers add up.',B('+ Add Person','addperson'))+
+ `<div class="note">${own?'App Owner: you can change any row, including All-labs rows.':'Lab Admin: you can add and change people <b>for '+esc(Lab().n)+' only</b>. All-labs rows and your own row are changed by the App Owner.'} Every change is written to the history.</div>`+
+ card('People · '+rows.length,tbl([['Person'],['Lab'],['Lab Admin'],['Manager'],['']],rows.map(r=>{const locked=(r.lab==='ALL'&&!own)||(r.e===S.me.e&&!own);const ix=DB.team.indexOf(r);
+ return{c:[two(r.n,r.e),r.lab==='ALL'?'All labs':esc(r.lab),`<input type="checkbox" class="ck" data-a="trole" data-x="${ix}|admin" ${r.admin?'checked':''} ${locked?'disabled':''} aria-label="Lab Admin">`,`<input type="checkbox" class="ck" data-a="trole" data-x="${ix}|mgr" ${r.mgr?'checked':''} ${locked?'disabled':''} aria-label="Manager">`,locked?'<span class="mu">🔒 App Owner only</span>':B('Remove','trm',ix,'d sm')]}})))};
+V.settings=()=>{const s=DB.settings[S.lab];const f=(id,l,v,t='text')=>`<label>${l}<input class="i" id="s_${id}" type="${t}" value="${esc(v)}"></label>`;
+ return head('Lab admin','Lab Settings','Rules live here, not in the app: change them and they apply at once, no new version.',B('Save Settings','ssave'))+
+ `<div class="g2">${card('Rules',`<div class="bd form">${f('low','Low stock warning (% above reorder level)',s.low,'number')}${f('adj','Adjust / scrap above this value needs a Manager (₹)',s.adj,'number')}${f('loan','Default loan days (each item can differ)',s.loan,'number')}${f('renew','Licence renewal warning (days)',s.renew,'number')}${f('close','Close requests after hand-over (days)',s.close,'number')}${f('must','Mandatory on a request',s.must)}</div>`)}
+ ${card('Money and contacts',`<div class="bd form">${f('budget','Budget this financial year (₹)',s.budget,'number')}${f('rate','Labour rate for job cards (₹ / hour)',s.rate,'number')}${f('purchMail','Purchase team email',s.purchMail)}${f('cats','Categories (comma separated)',s.cats)}${f('nextCount','Next stock take',s.nextCount,'date')}</div>`)}</div>
+ ${card('Modules this lab uses',`<div class="bd mu">${esc(Lab().m.join(' · '))}. ${S.me.owner?'App Owner: add a new lab here (one row, appears on the start page).':''}</div>`)}`};
+V.check=()=>head('App Owner','System Check','Every list as this app sees it.')+card('Checks',tbl([['Check'],['Value'],['']],[['Signed in as',S.me.e],['Lists connected','12 of 12'],['Office 365 Users','connected'],['Outlook (Power Automate)','5 flows on'],['Power Fx 1.0','On'],['Data row limit','2000'],['Requests loaded','open + last 12 months'],['Your roles',LABS.map(l=>l.c+': '+roleTxt(S.me,l.c)).join(', ')]].map(r=>({c:[`<b>${esc(r[0])}</b>`,esc(r[1]),pill('OK')]}))));
+V.help=()=>{const G={Engineer:['Open a lab, press New Request.','Add parts: paste from Excel, import a BOM file, or type.','Short or new parts are fine: the Lab Admin buys them.','Fill project details, press Submit. You get emails at each step.','When it says Ready to Collect, go to the store.','Bring unused parts back within 7 days of hand-over.','Borrow equipment: Equipment → Book. Ask for a software seat: Licences → Request Seat.'],
+ 'Lab Admin':['Overview shows what waits for you.','Approve line by line: tick, change quantities, short lines go to Purchasing.','Approved stock is held at once; press Hand Over when the person collects, and say who collected.','Purchasing: tick lines, email the purchase team, type PR / PO, receive deliveries. Received stock is held for the waiting request automatically.','Stock Take each quarter. Adjust / Scrap above the limit waits for a Manager.','Team & Roles: add people for your lab.'],
+ Manager:['Manager Dashboard: approvals, spend against budget, purchasing age, overdue.','Approvals: requests from every lab + stock decisions.','You cannot approve your own request or your own stock change.','Reports export to Excel.']};
+ return head('Help','One page per role','The same text goes into the printed one-page guides.')+`<div class="g3">${Object.entries(G).map(g=>card(g[0],`<div class="bd"><ol style="margin:0;padding-left:20px;font-size:14px">${g[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`)).join('')}</div>`};
+
+/* ============ modals ============ */
+const M=(t,b,f)=>{S.modal={t:esc(t),b,f};render()};
+const val=id=>($(id)||{}).value;
+const listPeople=()=>[...new Set(['Asha Kulkarni','Ravi Patil','Neha Joshi','Vikram Rao','Arjun Mehta','You'])];
+const move=(lab,pn,t,q,ref,why='')=>DB.moves.unshift([stamp(),lab,pn,t,+(+q).toFixed(3),ref,S.me.n,why]);
+
+/* ============ actions ============ */
+const A={
+ who:id=>{S.me=PEOPLE.find(p=>p.id===id);S.draft=null;S.ap=null;S.pg='signin';S.modal=null;render()},
+ go:k=>go(k),lab:c=>{S.lab=c;S.chip='';S.draft=null;S.q='';go('home')},chip:c=>{S.chip=c;render()},chipgo:x=>{const[k,c]=x.split(':');S.chip=c;go(k)},
+ open:no=>{const r=DB.reqs.find(x=>x.no===no);S.lab=r.lab;S.req=no;S.ap=null;S.pg='req';S.modal=null;render()},
+ tab:t=>{S.tab=t;render()},mclose:()=>{S.modal=null;render()},'mclose-bg':(x,e)=>{if(e.target.classList.contains('modal')){S.modal=null;render()}},
+ outbox:()=>M('Emails the app sent ('+DB.mail.length+')',DB.mail.map(m=>`<div class="mail"><div class="s">${esc(m.s)}</div><div class="m">To: ${esc(m.to)} · ${esc(m.at)} · ${m.k==='daily'?'in the 08:00 daily summary':'sent at once'}</div><div>${esc(m.b)}</div></div>`).join('')||'<div class="empty">No emails yet</div>',`<span class="mu" style="margin-right:auto">Request emails go at once; reminders in one 08:00 summary.</span>`+B('Close','mclose','','s')),
+ /* new request */
+ bompaste:()=>addLines(bomParse(val('bomtxt')||''),'Paste'),
+ bomsample:()=>addLines(bomParse('Part No\tDescription\tQty\n7238/0003\t8 way MDK3 housing\t12\nMC00001A5XXXXX001\tWire\t40\n7212/0013\t2 way timer housing\t6\n7243/0799\t21 way Leavyseal cover 0°\t4\n7238/0003\tsame part again\t2'),'Sample BOM'),
+ bomsamplefile:()=>addLines(bomRows([['Sr','Part No','Description','Qty','UOM'],[1,'7210/0100','TS090 seal','30','NO'],[2,'P_CON_GEN_ASLY_002','Insulation tape','5','NO'],[3,'7219/0221','62 way MCP',4,'NO'],[4,'','Sub-total','',''],[5,'MC000RVT1CXX1SQ001','Revine cable','25','M']]),'Sample file BOM_3CX.xlsx'),
+ tplcopy:async()=>{try{await navigator.clipboard.writeText('Part No\tDescription\tQty\tUOM\n');toast('Template headers copied. Paste into cell A1 of a new Excel sheet.')}catch(e){toast('Type these headers in row 1: Part No, Description, Qty, UOM')}},
+ typeadd:()=>{const pn=val('tpn'),q=num(val('tq'));if(!pn||!(q>0)){toast('Type a part number and a quantity above zero.');return}addLines({lines:[{pn,qty:q}],skipped:0},'Typed')},
+ drm:ix=>{S.draft.lines.splice(+ix,1);render()},dclear:()=>{S.draft.lines=[];render()},
+ dsubmit:()=>{const d=S.draft;['pc','mc','hp','need','pri'].forEach(k=>{if($('f_'+k))d[k]=val('f_'+k)});
+  if(!d.lines.length)return toast('Add at least one part.');if(!d.pc.trim())return toast('Project code is required.');if(S.lab==='EDS'&&!d.hp.trim())return toast('Harness part number is required in the EDS Lab.');
+  if(!d.need||d.need<TODAY)return toast('Required-by date must be today or later.');if(d.lines.some(l=>!(l.qty>0)))return toast('Every line needs a quantity above zero.');
+  const lines=d.lines.map(l=>{const i=item(S.lab,l.pn);return{pn:i?i.pn:l.pn,desc:i?i.desc:(l.desc||'New part'),uom:i?i.uom:'NO',cost:i?i.cost:0,asked:l.qty,give:0,buy:0,held:0,issued:0,returned:0,got:0,ok:true,note:''}});
+  let r;if(d.edit){r=DB.reqs.find(x=>x.no===d.edit);Object.assign(r,{pc:d.pc,mc:d.mc,hp:d.hp,need:d.need,pri:d.pri,lines,st:'SUBMITTED'});r.h.push([stamp(),S.me.n,'Changed and resubmitted'])}
+  else{r={no:nextNo(S.lab,'REQ',DB.reqs),lab:S.lab,by:S.me.n,on:TODAY,st:'SUBMITTED',pc:d.pc,mc:d.mc,hp:d.hp,need:d.need,pri:d.pri,lines,h:[[stamp(),S.me.n,'Submitted'+(d.pri==='Urgent'?' (urgent)':'')]]};DB.reqs.unshift(r)}
+  mail(approvers(S.lab).filter(n=>n!==S.me.n),r.no+' needs approval'+(r.pri==='Urgent'?' (URGENT)':''),`${S.me.n} asks for ${lines.length} line(s). Needed by ${fd(r.need)}.`);
+  S.draft=null;S.req=r.no;S.pg='req';toast(r.no+' sent. Approvers got an email.');render()},
+ edit:no=>{S.draft=newDraft(no);S.tab='paste';go('newreq')},
+ rcancel:no=>{const r=DB.reqs.find(x=>x.no===no);r.st='CANCELLED';r.h.push([stamp(),S.me.n,'Cancelled by requester']);toast(no+' cancelled.');render()},
+ sendback:no=>M('Send back '+no,`<label class="fl">What should ${esc(DB.reqs.find(x=>x.no===no).by)} change? *<textarea class="i" id="m_why" rows="3"></textarea></label>`,B('Cancel','mclose','','s')+B('Send Back','sendback2',no)),
+ sendback2:no=>{const w=(val('m_why')||'').trim();if(!w)return toast('Say what to change.');const r=DB.reqs.find(x=>x.no===no);r.st='SENT BACK';r.h.push([stamp(),S.me.n,'Sent back: '+w]);mail(r.by,no+' sent back for changes',w);S.ap=null;S.modal=null;S.pg='req';toast(no+' sent back. '+r.by+' got an email.');render()},
+ reject:no=>M('Reject '+no,`<label class="fl">Reason *<textarea class="i" id="m_why" rows="3"></textarea></label>`,B('Cancel','mclose','','s')+B('Reject','reject2',no,'d')),
+ reject2:no=>{const w=(val('m_why')||'').trim();if(!w)return toast('A reason is required.');const r=DB.reqs.find(x=>x.no===no);r.st='REJECTED';r.h.push([stamp(),S.me.n,'Rejected: '+w]);mail(r.by,no+' rejected',w);S.ap=null;S.modal=null;S.pg='req';toast(no+' rejected.');render()},
+ rclose:no=>{const r=DB.reqs.find(x=>x.no===no);r.st='CLOSED';r.h.push([stamp(),S.me.n,'Closed']);render()},
+ /* approve */
+ aptick:(ix,e)=>{const x=S.ap.rows[+ix];x.tick=e.target.checked;if(!x.tick){x.give=0;x.buy=0}else{const r=DB.reqs.find(q=>q.no===S.ap.no),l=r.lines[+ix],i=item(r.lab,l.pn);x.give=i?Math.min(l.asked,free(i)):0;x.buy=+(l.asked-x.give).toFixed(3)}render()},
+ apall:v=>{const r=DB.reqs.find(q=>q.no===S.ap.no);S.ap.rows.forEach((x,ix)=>{x.tick=v==='1';const l=r.lines[ix],i=item(r.lab,l.pn);x.give=x.tick&&i?Math.min(l.asked,free(i)):0;x.buy=x.tick?+(l.asked-x.give).toFixed(3):0});render()},
+ apfill:()=>{const r=DB.reqs.find(q=>q.no===S.ap.no);S.ap.rows.forEach((x,ix)=>{const l=r.lines[ix],i=item(r.lab,l.pn);if(i&&free(i)>0){x.tick=true;x.give=Math.min(l.asked,free(i));x.buy=Math.max(0,x.buy&&x.buy>l.asked-x.give?l.asked-x.give:x.buy)}});render()},
+ apbuyall:()=>{const r=DB.reqs.find(q=>q.no===S.ap.no);S.ap.rows.forEach((x,ix)=>{const l=r.lines[ix];if(l.asked-x.give>0){x.tick=true;x.buy=+(l.asked-x.give).toFixed(3)}});render()},
+ apgo:()=>{const r=DB.reqs.find(q=>q.no===S.ap.no);const A2=S.ap.rows;if(!A2.some(x=>x.tick))return toast('Nothing is ticked. Tick lines to approve, or use Reject All.');
+  for(let ix=0;ix<A2.length;ix++){const x=A2[ix],l=r.lines[ix],i=item(r.lab,l.pn);
+   if(!x.tick&&!x.note.trim())return toast(`Line ${l.pn}: give a reason for not approving it.`);
+   if(x.tick&&(x.give<0||x.buy<0))return toast('Quantities cannot be negative.');
+   if(x.tick&&i&&x.give>free(i)+1e-9)return toast(`Line ${l.pn}: only ${free(i)} on the shelf. Put the rest in To buy.`);
+   if(x.tick&&x.give+x.buy<=0)return toast(`Line ${l.pn}: ticked but nothing approved. Untick it or enter a quantity.`)}
+  let n=0;const P=[];A2.forEach((x,ix)=>{const l=r.lines[ix],i=item(r.lab,l.pn);l.ok=x.tick;l.note=x.note.trim();if(!x.tick){l.give=0;l.buy=0;return}
+   l.give=x.give;l.buy=x.buy;l.held=x.give;if(i)i.held+=x.give;
+   if(x.buy>0){const no=nextNo(r.lab,'PUR',DB.purch);DB.purch.unshift({no,lab:r.lab,pn:l.pn,desc:l.desc,qty:x.buy,uom:l.uom,req:r.no,stage:'TO BUY',pr:'',po:'',recv:0,src:'Request',on:TODAY,vendor:'',amt:0});P.push(no)}n++});
+  r.st='APPROVED';recalc(r);const held=A2.reduce((s,x)=>s+(x.tick?x.give:0),0);
+  r.h.push([stamp(),S.me.n,`Approved ${n} of ${A2.length} line(s): ${+held.toFixed(2)} held now${P.length?', '+P.length+' line(s) to buy':''}`]);
+  mail(r.by,r.no+(r.st==='READY'?' approved: ready to collect':' approved: waiting for stock'),r.lines.map(l=>`${l.pn}: ${lineSt(r,l)==='NOT APPROVED'?'not approved ('+l.note+')':l.give+' ready'+(l.buy?', '+l.buy+' being bought':'')}`).join(' · '));
+  if(P.length)mail(admins(r.lab),P.length+' new line(s) to buy for '+r.no,'Open Purchasing and email them to the purchase team.');
+  S.ap=null;S.pg='req';toast(r.no+' approved. '+r.by+' got an email.'+(P.length?' '+P.length+' line(s) added to Purchasing.':''));render()},
+ /* hand over / return */
+ handover:no=>{const r=DB.reqs.find(x=>x.no===no);M('Hand over '+no,tbl([['Part'],['Held','n'],['Hand over now','n']],r.lines.map((l,ix)=>l.held>0?{c:[two(l.pn,l.desc),l.held,`<input class="q" id="ho_${ix}" value="${l.held}" inputmode="decimal">`]}:null).filter(Boolean))+
+  `<label class="fl">Collected by *<select class="i" id="m_by">${listPeople().map(p=>`<option ${p===r.by?'selected':''}>${esc(p)}</option>`).join('')}</select></label><span class="mu">Stock goes down only now. Collected-by is written to the history.</span>`,B('Cancel','mclose','','s')+B('Confirm Hand Over','handover2',no))},
+ handover2:no=>{const r=DB.reqs.find(x=>x.no===no);let tot=0;for(const [ix,l] of r.lines.entries()){if(!(l.held>0))continue;const q=num(val('ho_'+ix));if(q<0||q>l.held+1e-9)return toast(`${l.pn}: hand over between 0 and ${l.held}.`)}
+  r.lines.forEach((l,ix)=>{if(!(l.held>0))return;const q=num(val('ho_'+ix));if(!q)return;const i=item(r.lab,l.pn);if(i){i.onhand=+(i.onhand-q).toFixed(3);i.held=+(i.held-q).toFixed(3)}DB.spent[r.lab]+=q*l.cost;l.held=+(l.held-q).toFixed(3);l.issued+=q;tot+=q;move(r.lab,l.pn,'ISSUE',-q,r.no,'Collected by '+val('m_by'))});
+  if(!tot)return toast('Enter at least one quantity.');recalc(r);r.h.push([stamp(),S.me.n,`Handed over ${tot} · collected by ${val('m_by')}`]);
+  if(r.st==='HANDED OVER')mail(r.by,r.no+' fully handed over','Bring unused parts back within '+DB.settings[r.lab].close+' days.');S.modal=null;toast(tot+' unit(s) handed over. Stock reduced by exactly that.');render()},
+ retunused:no=>{const r=DB.reqs.find(x=>x.no===no);M('Return unused · '+no,tbl([['Part'],['Out with person','n'],['Coming back','n']],r.lines.map((l,ix)=>l.issued-l.returned>0?{c:[two(l.pn,l.desc),l.issued-l.returned,`<input class="q" id="rt_${ix}" value="0" inputmode="decimal">`]}:null).filter(Boolean))+'<span class="mu">Stock goes up; the job cost of this request goes down.</span>',B('Cancel','mclose','','s')+B('Record Return','retunused2',no))},
+ retunused2:no=>{const r=DB.reqs.find(x=>x.no===no);let t=0;for(const [ix,l] of r.lines.entries()){const q=num(val('rt_'+ix));if(!q)continue;if(q<0||q>l.issued-l.returned)return toast(l.pn+': too many.');const i=item(r.lab,l.pn);if(i)i.onhand+=q;l.returned+=q;t+=q;move(r.lab,l.pn,'RETURN',q,r.no,'Unused, returned')}
+  if(!t)return toast('Enter a quantity.');r.h.push([stamp(),S.me.n,'Returned unused '+t]);S.modal=null;toast('Returned '+t+'. Stock and job cost updated.');render()},
+ jobcard:no=>{const r=DB.reqs.find(x=>x.no===no),s=DB.settings[r.lab];const mat=reqCost(r),hrs=Math.max(1,Math.round(r.lines.reduce((a,l)=>a+l.issued,0)/10)),lab=hrs*s.rate;
+  M('Job card · '+no,tbl([['Part'],['Net qty','n'],['Unit','n'],['Amount','n']],r.lines.filter(l=>l.issued>0).map(l=>({c:[two(l.pn,l.desc),l.issued-l.returned,inr(l.cost),inr((l.issued-l.returned)*l.cost)]})))+`<div style="display:grid;grid-template-columns:1fr auto;gap:4px 16px;font-size:14px"><span>Material</span><b>${inr(mat)}</b><span>Labour ${hrs} h × ${inr(s.rate)}</span><b>${inr(lab)}</b><span><b>Total</b></span><b>${inr(mat+lab)}</b></div>`,B('Close','mclose','','s')+B('Download PDF','pdf'))},
+ pdf:()=>toast('In the app this downloads the job card as a PDF.'),export:()=>toast('In the app this downloads what is on screen as an .xlsx file.'),
+ /* purchasing */
+ psel:(no,e)=>{S.psel[no]=e.target.checked},
+ pmail:()=>{const sel=DB.purch.filter(p=>p.lab===S.lab&&S.psel[p.no]&&p.stage==='TO BUY');if(!sel.length)return toast('Tick the lines to send first.');
+  sel.forEach(p=>p.stage='EMAILED');mail(DB.settings[S.lab].purchMail,`${Lab().n}: please raise PR for ${sel.length} line(s)`,sel.map(p=>`${p.pn} ${p.desc} × ${p.qty} ${p.uom}${p.req?' (for '+p.req+')':''}`).join(' · '));S.psel={};toast(sel.length+' line(s) emailed to the purchase team.');render()},
+ pnext:no=>{const p=DB.purch.find(x=>x.no===no);if(['EMAILED','PR RAISED'].includes(p.stage))M('PR / PO for '+no,`<div class="form"><label>PR number<input class="i" id="m_pr" value="${esc(p.pr)}"></label><label>PO number<input class="i" id="m_po" value="${esc(p.po)}"></label><label>Vendor<input class="i" id="m_v" value="${esc(p.vendor)}"></label></div>`,B('Cancel','mclose','','s')+B('Save','ppo',no));
+  else M('Receive '+no,`<p style="margin:0">${esc(p.pn)} · ${esc(p.desc)} · ordered ${p.qty} ${esc(p.uom)}, received so far ${p.recv}.</p><label class="fl">Received now<input class="i" id="m_q" value="${p.qty-p.recv}" inputmode="decimal"></label>${p.req?`<span class="mu">Goes straight to ${esc(p.req)} first; the requester gets an email.</span>`:''}`,B('Cancel','mclose','','s')+B('Receive into Stock','precv',no))},
+ ppo:no=>{const p=DB.purch.find(x=>x.no===no);p.pr=val('m_pr').trim();p.po=val('m_po').trim();p.vendor=val('m_v').trim();p.stage=p.po?'PO RAISED':p.pr?'PR RAISED':p.stage;S.modal=null;toast('Saved.');render()},
+ precv:no=>{const p=DB.purch.find(x=>x.no===no);const q=num(val('m_q'));if(!(q>0)||q>p.qty-p.recv+1e-9)return toast('Enter between 0 and '+(p.qty-p.recv)+'.');
+  let i=item(p.lab,p.pn);if(!i){i={pn:p.pn,desc:p.desc,cat:'New',uom:p.uom,loc:'To shelve',cost:0,reorder:0,onhand:0,held:0};DB.items[p.lab].push(i)}
+  i.onhand+=q;p.recv+=q;p.stage=p.recv>=p.qty?'RECEIVED':'PART RECEIVED';move(p.lab,p.pn,'RECEIPT',q,p.po||p.no,p.req?'For '+p.req:'');
+  if(p.req){const r=DB.reqs.find(x=>x.no===p.req);const l=r&&r.lines.find(x=>normPN(x.pn)===normPN(p.pn));if(l){const add=Math.min(q,l.buy-l.got);l.got+=add;l.held+=add;i.held+=add;recalc(r);r.h.push([stamp(),'App',`${add} ${l.pn} received and held`]);mail(r.by,r.no+': '+l.pn+' arrived, ready to collect',add+' '+l.uom+' held for you in the store.')}}
+  S.modal=null;toast('Received '+q+'. Stock updated'+(p.req?' and held for '+p.req:'')+'.');render()},
+ buylow:pn=>{const i=item(S.lab,pn);const q=Math.max(1,Math.ceil(i.reorder*1.5-i.onhand));DB.purch.unshift({no:nextNo(S.lab,'PUR',DB.purch),lab:S.lab,pn:i.pn,desc:i.desc,qty:q,uom:i.uom,req:'',stage:'TO BUY',pr:'',po:'',recv:0,src:'Low stock',on:TODAY,vendor:'',amt:0});toast(i.pn+' × '+q+' added to Purchasing.');render()},
+ buyalllow:()=>{let n=0;items().filter(i=>istat(i)!=='IN STOCK'&&!DB.purch.some(p=>p.lab===S.lab&&normPN(p.pn)===normPN(i.pn)&&p.stage!=='RECEIVED')).forEach(i=>{A.buylow(i.pn);n++});if(!n)toast('Every low item is already on the purchase list.')},
+ /* stock */
+ additem:()=>M('New item',`<div class="form"><label>Part number *<input class="i" id="m_pn"></label><label>Description *<input class="i" id="m_d"></label><label>Category<select class="i" id="m_cat">${DB.settings[S.lab].cats.split(',').map(c=>`<option>${esc(c.trim())}</option>`).join('')}</select></label><label>Unit<select class="i" id="m_u"><option>NO</option><option>M</option><option>KG</option><option>L</option></select></label><label>Bought as (optional)<input class="i" id="m_b" placeholder="Reel 500 M"></label><label>Shelf<input class="i" id="m_l"></label><label>Unit cost ₹<input class="i" id="m_c" inputmode="decimal"></label><label>Reorder level<input class="i" id="m_r" inputmode="decimal"></label><label>Track lot and expiry<select class="i" id="m_lot"><option>No</option><option>Yes</option></select></label></div>`,B('Cancel','mclose','','s')+B('Add Item','additem2')),
+ additem2:()=>{const pn=normPN(val('m_pn'));if(!pn||!val('m_d').trim())return toast('Part number and description are required.');if(item(S.lab,pn))return toast(pn+' is already in this lab.');
+  const b=val('m_b').trim(),f=num((b.match(/[\d.]+/)||[0])[0]);DB.items[S.lab].push({pn,desc:val('m_d').trim(),cat:val('m_cat'),uom:val('m_u'),loc:val('m_l'),cost:num(val('m_c')),reorder:num(val('m_r')),onhand:0,held:0,...(b?{buy:b,f}:{}),...(val('m_lot')==='Yes'?{lot:'—',exp:''}:{})});S.modal=null;toast(pn+' added. Stock starts at 0: receive goods to add stock.');render()},
+ receive:()=>M('Receive goods (not on a purchase line)',`<div class="form"><label>Part<select class="i" id="m_p">${items().map(i=>`<option value="${esc(i.pn)}">${esc(i.pn+' · '+i.desc)}</option>`).join('')}</select></label><label>Quantity<input class="i" id="m_q" inputmode="decimal"></label><label>In<select class="i" id="m_in"><option value="1">Stock unit</option><option value="buy">Bought unit (reel, bag…)</option></select></label><label>Reference<input class="i" id="m_ref" placeholder="Delivery note / PO"></label><label>Lot (if tracked)<input class="i" id="m_lt"></label><label>Expiry (if tracked)<input class="i" type="date" id="m_ex"></label></div>`,B('Cancel','mclose','','s')+B('Receive','receive2')),
+ receive2:()=>{const i=item(S.lab,val('m_p'));let q=num(val('m_q'));if(!(q>0))return toast('Enter a quantity.');if(val('m_in')==='buy'){if(!i.f)return toast(i.pn+' has no bought unit set.');q*=i.f}
+  i.onhand=+(i.onhand+q).toFixed(3);if(val('m_lt'))i.lot=val('m_lt');if(val('m_ex'))i.exp=val('m_ex');move(S.lab,i.pn,'RECEIPT',q,val('m_ref')||'Goods in');S.modal=null;toast(`Received ${q} ${i.uom} of ${i.pn}.`);render()},
+ adjust:()=>M('Adjust or scrap',`<div class="form"><label>Part<select class="i" id="m_p">${items().map(i=>`<option value="${esc(i.pn)}">${esc(i.pn+' · '+i.desc)}</option>`).join('')}</select></label><label>Type<select class="i" id="m_t"><option value="ADJUST+">Adjust +</option><option value="ADJUST-">Adjust −</option><option value="SCRAP">Scrap</option></select></label><label>Quantity<input class="i" id="m_q" inputmode="decimal"></label><label>Reason *<input class="i" id="m_w"></label></div><span class="mu">Above ${inr(DB.settings[S.lab].adj)} a Manager decides before stock changes.</span>`,B('Cancel','mclose','','s')+B('Save','adjust2')),
+ adjust2:()=>{const i=item(S.lab,val('m_p')),t=val('m_t'),q=num(val('m_q')),w=val('m_w').trim();if(!(q>0)||!w)return toast('Quantity and reason are required.');const sg=t==='ADJUST+'?1:-1;
+  if(sg<0&&q>free(i))return toast('Only '+free(i)+' free; the rest is held for requests.');const v=q*i.cost;
+  if(v>DB.settings[S.lab].adj){DB.decide.unshift({id:Date.now(),kind:'ADJUST',lab:S.lab,by:S.me.n,on:TODAY,pn:i.pn,qty:sg*q,t,why:w,val:v,st:'WAITING'});mail(['Vikram Rao','Neha Joshi'],'Stock change needs a decision: '+i.pn,`${S.me.n}: ${t} ${q} (${inr(v)}). ${w}`);toast('Above the limit: sent to a Manager. Stock not changed yet.')}
+  else{i.onhand=+(i.onhand+sg*q).toFixed(3);move(S.lab,i.pn,t,sg*q,'Adjustment',w);toast('Saved. On hand now '+i.onhand+'.')}S.modal=null;render()},
+ cnt:(pn,e)=>{S.cnt=S.cnt||{};S.cnt[pn]=num(e.target.value)},
+ countgo:()=>{const df=items().map(i=>({pn:i.pn,d:S.cnt&&S.cnt[i.pn]!=null?+(S.cnt[i.pn]-i.onhand).toFixed(3):0,c:i.cost})).filter(x=>x.d);if(!df.length)return toast('No differences: nothing to approve. Count recorded.');
+  DB.decide.unshift({id:Date.now(),kind:'COUNT',lab:S.lab,by:S.me.n,on:TODAY,lines:df,val:df.reduce((s,x)=>s+Math.abs(x.d*x.c),0),st:'WAITING'});S.cnt={};mail(['Vikram Rao','Neha Joshi'],Lab().n+' stock take: '+df.length+' difference(s)','Open Approvals to decide.');toast('Sent to a Manager: '+df.length+' difference(s).');render()},
+ decok:id=>{const d=DB.decide.find(x=>x.id==id);const L=d.kind==='ADJUST'?[{pn:d.pn,d:d.qty}]:d.lines;L.forEach(x=>{const i=item(d.lab,x.pn);i.onhand=+(i.onhand+x.d).toFixed(3);move(d.lab,x.pn,x.d>0?'ADJUST+':'ADJUST-',x.d,d.kind==='COUNT'?'Count '+fd(d.on):'Adjustment','Approved by '+S.me.n)});d.st='APPROVED';mail(d.by,'Stock change approved','Applied by '+S.me.n+'.');toast('Approved. Stock changed.');render()},
+ decno:id=>{const d=DB.decide.find(x=>x.id==id);d.st='REFUSED';mail(d.by,'Stock change refused','Talk to '+S.me.n+'.');toast('Refused. Stock unchanged.');render()},
+ /* equipment */
+ book:id=>{const e=DB.equip.find(x=>x.id===id);M('Book '+e.name,`<div class="form"><label>From<input class="i" type="date" id="m_f" value="${addD(TODAY,1)}"></label><label>To<input class="i" type="date" id="m_t" value="${addD(TODAY,1+e.days-1)}"></label><label>Purpose *<input class="i" id="m_w"></label><label>Where will it be? *<input class="i" id="m_loc" placeholder="Test track, vehicle, lab"></label></div><span class="mu">Loan limit for this item: ${e.days} day(s). Lab Admin hands it over on the first day.</span>`,B('Cancel','mclose','','s')+B('Book','book2',id))},
+ book2:id=>{const e=DB.equip.find(x=>x.id===id),f=val('m_f'),t=val('m_t');if(!f||!t||t<f)return toast('Pick valid dates.');if(days(f,t)+1>e.days)return toast('Longer than this item’s loan limit ('+e.days+' days).');if(!val('m_w').trim()||!val('m_loc').trim())return toast('Purpose and place are required.');
+  const clash=DB.book.find(b=>b.eq===id&&!(t<b.from||f>b.to))||(e.st==='OUT'&&f<=e.due?{by:e.holder,from:'now',to:e.due}:null);if(clash)return toast('Already taken by '+clash.by+' until '+fd(clash.to)+'.');
+  DB.book.push({id:Date.now(),eq:id,by:S.me.n,from:f,to:t,why:val('m_w'),where:val('m_loc')});mail(admins(e.lab),'Booking: '+e.name,`${S.me.n} ${fd(f)}–${fd(t)}: ${val('m_w')}`);S.modal=null;toast('Booked '+fd(f)+'–'+fd(t)+'.');render()},
+ eqout:id=>{const e=DB.equip.find(x=>x.id===id);const b=DB.book.find(x=>x.eq===id&&x.from<=addD(TODAY,1)&&x.to>=TODAY);M('Hand over '+e.name,`<div class="form"><label>To<select class="i" id="m_who">${listPeople().map(p=>`<option ${b&&b.by===p?'selected':''}>${esc(p)}</option>`).join('')}</select></label><label>Due back<input class="i" type="date" id="m_due" value="${b?b.to:addD(TODAY,e.days)}"></label><label>Location while out<input class="i" id="m_loc" value="${esc(b?b.where:'')}"></label><label>Condition out<input class="i" id="m_c" value="${esc(e.cond)}"></label></div>`,B('Cancel','mclose','','s')+B('Hand Over','eqout2',id))},
+ eqout2:id=>{const e=DB.equip.find(x=>x.id===id);Object.assign(e,{st:'OUT',holder:val('m_who'),due:val('m_due'),loc:val('m_loc')||'Not given',cond:val('m_c')});DB.book=DB.book.filter(b=>!(b.eq===id&&b.by===e.holder&&b.from<=addD(TODAY,1)));mail(e.holder,e.name+' is with you','Due back '+fd(e.due)+'.');S.modal=null;toast('Handed over to '+e.holder+'.');render()},
+ eqin:id=>{const e=DB.equip.find(x=>x.id===id);M('Return '+e.name,`<label class="fl">Condition in<input class="i" id="m_c" value="Good"></label><label class="fl">Needs repair?<select class="i" id="m_r"><option>No</option><option>Yes</option></select></label>`,B('Cancel','mclose','','s')+B('Return','eqin2',id))},
+ eqin2:id=>{const e=DB.equip.find(x=>x.id===id);const rep=val('m_r')==='Yes';Object.assign(e,{st:rep?'REPAIR':'AVAILABLE',holder:'',due:'',loc:rep?'Repair':'Lab',cond:val('m_c')});S.modal=null;toast('Returned.');render()},
+ eqfix:id=>{const e=DB.equip.find(x=>x.id===id);Object.assign(e,{st:'AVAILABLE',loc:'Lab',cond:'Good'});render()},
+ addeq:()=>toast('Opens a form: asset no., name, loan days, shelf.'),addlic:()=>toast('Opens a form: software, seats, renewal date, cost.'),
+ seatask:id=>{DB.seatReq.push({lic:id,by:S.me.n,on:TODAY});const l=DB.lic.find(x=>x.id===id);mail(admins(l.lab),'Seat request: '+l.name,S.me.n+' asks for a seat.');toast('Seat requested. The Lab Admin got an email.');render()},
+ seatok:x=>{const[id,who]=x.split('|');const l=DB.lic.find(q=>q.id===id);l.holders.push(who);DB.seatReq=DB.seatReq.filter(q=>!(q.lic===id&&q.by===who));mail(who,'You have a '+l.name+' seat','Renews '+fd(l.renew)+'.');toast('Seat given to '+who+'.');render()},
+ seatrm:x=>{const[id,who]=x.split('|');const l=DB.lic.find(q=>q.id===id);l.holders=l.holders.filter(h=>h!==who);toast('Seat freed.');render()},
+ /* print */
+ newprint:()=>{if(S.lab!=='3DP'){S.lab='3DP'}M('New print request',`<div class="form"><label>What to print *<input class="i" id="m_n"></label><label>Model file link *<input class="i" id="m_l" placeholder="SharePoint / OneDrive link"></label><label>Material<select class="i" id="m_m">${items('3DP').filter(i=>/Filament|Resin/.test(i.cat)).map(i=>`<option value="${i.pn}">${esc(i.desc)} · ${fq(free(i),i.uom)} free</option>`).join('')}</select></label><label>Estimated material (kg / L)<input class="i" id="m_e" value="0.2"></label><label>Needed by<input class="i" type="date" id="m_d" value="${addD(TODAY,3)}"></label></div>`,B('Cancel','mclose','','s')+B('Send to Queue','newprint2'))},
+ newprint2:()=>{if(!val('m_n').trim()||!val('m_l').trim())return toast('Name and file link are required.');const no=nextNo('3DP','PJ',DB.jobs);DB.jobs.unshift({no,name:val('m_n'),by:S.me.n,printer:'',mat:val('m_m'),est:num(val('m_e')),used:0,st:'QUEUED',need:val('m_d'),link:val('m_l')});mail(admins('3DP'),'New print job '+no,val('m_n'));S.modal=null;S.pg='print';toast(no+' is in the queue.');render()},
+ pjstart:no=>{const j=DB.jobs.find(x=>x.no===no);M('Start '+no,`<label class="fl">Printer<select class="i" id="m_p"><option>Prusa MK4</option><option>Form 3+</option></select></label>`,B('Cancel','mclose','','s')+B('Start','pjstart2',no))},
+ pjstart2:no=>{const j=DB.jobs.find(x=>x.no===no);j.printer=val('m_p');j.st='PRINTING';S.modal=null;render()},
+ pjdone:no=>{const j=DB.jobs.find(x=>x.no===no);M('Done · '+no,`<label class="fl">Material used (kg / L)<input class="i" id="m_u" value="${j.est}" inputmode="decimal"></label><span class="mu">Comes off stock now; cost goes to the project.</span>`,B('Cancel','mclose','','s')+B('Mark Done','pjdone2',no))},
+ pjdone2:no=>{const j=DB.jobs.find(x=>x.no===no),u=num(val('m_u')),i=item('3DP',j.mat);if(i&&u>free(i))return toast('Only '+free(i)+' free.');if(i)i.onhand=+(i.onhand-u).toFixed(3);j.used=u;j.st='DONE';move('3DP',j.mat,'PRINT',-u,no,'Material used');mail(j.by,no+' is done','Collect it from the 3D Printing Lab.');S.modal=null;toast('Done. '+u+' taken off stock. '+j.by+' got an email.');render()},
+ pjcol:no=>{DB.jobs.find(x=>x.no===no).st='COLLECTED';render()},
+ /* reports / team / settings */
+ rep:r=>{S.rep=r;render()},
+ trole:(x,e)=>{const[ix,k]=x.split('|');const r=DB.team[+ix];r[k]=e.target.checked;toast(r.n+': '+(k==='admin'?'Lab Admin':'Manager')+(r[k]?' added.':' removed.'));render()},
+ trm:ix=>{const r=DB.team[+ix];DB.team.splice(+ix,1);toast(r.n+' removed. They can still use the app as an Engineer.');render()},
+ addperson:()=>M('Add a person',`<div class="form"><label>Name (searches Office 365)<input class="i" id="m_n" placeholder="Start typing a name"></label><label>Work email *<input class="i" id="m_e" placeholder="name@jcb.com"></label><label>Lab<select class="i" id="m_l"><option value="${S.lab}">${esc(Lab().n)}</option>${S.me.owner?'<option value="ALL">All labs</option>':''}</select></label><label>Roles<span style="display:flex;gap:14px;font-weight:400"><span><input type="checkbox" class="ck" id="m_a"> Lab Admin</span><span><input type="checkbox" class="ck" id="m_m"> Manager</span></span></label></div>`,B('Cancel','mclose','','s')+B('Add','addperson2')),
+ addperson2:()=>{const e=(val('m_e')||'').trim().toLowerCase();if(!/^[^@\s]+@jcb\.com$/.test(e))return toast('Use a JCB work email (name@jcb.com).');const lab=val('m_l');if(DB.team.some(r=>r.e===e&&r.lab===lab))return toast('Already listed. Change roles in the table.');
+  DB.team.push({e,n:val('m_n').trim()||e.split('@')[0],lab,admin:$('m_a').checked,mgr:$('m_m').checked});S.modal=null;toast('Added.');render()},
+ ssave:()=>{const s=DB.settings[S.lab];['low','adj','loan','renew','close','budget','rate'].forEach(k=>s[k]=num(val('s_'+k)));['must','purchMail','cats','nextCount'].forEach(k=>s[k]=val('s_'+k));toast('Saved. Applies now, no new app version.');render()}
+};
+const inputs={dq:(ix,e)=>{S.draft.lines[+ix].qty=num(e.target.value);drSum()},
+ apgive:(ix,e)=>{const r=DB.reqs.find(q=>q.no===S.ap.no),l=r.lines[+ix],x=S.ap.rows[+ix];x.give=Math.max(0,num(e.target.value));x.buy=+Math.max(0,l.asked-x.give).toFixed(3);const b=e.target.closest('tr').querySelector('[data-a=apbuy]');if(b)b.value=x.buy;apSum()},
+ apbuy:(ix,e)=>{S.ap.rows[+ix].buy=Math.max(0,num(e.target.value));apSum()},apnote:(ix,e)=>{S.ap.rows[+ix].note=e.target.value},cnt:(pn,e)=>A.cnt(pn,e)};
+
+/* ============ events ============ */
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t||t.disabled)return;const a=t.dataset.a;
+ if(t.tagName==='INPUT'&&t.type!=='checkbox')return;if(t.tagName==='INPUT'&&!['aptick','apall','psel','trole'].includes(a))return;if(A[a])A[a](t.dataset.x,e)});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='sq'){S.q=t.value;const p=t.selectionStart;render();const n=$('sq');n.focus();n.setSelectionRange(p,p);return}const a=t.dataset&&t.dataset.a;if(a&&inputs[a])inputs[a](t.dataset.x,e)});
+document.addEventListener('change',async e=>{const t=e.target;if(t.id==='phone'){S.phone=t.checked;render();return}if(t.id==='bomfile'&&t.files[0])readFile(t.files[0]);});
+document.addEventListener('dragover',e=>{const d=e.target.closest&&e.target.closest('#drop');if(d){e.preventDefault();d.classList.add('hot')}});
+document.addEventListener('drop',e=>{const d=e.target.closest&&e.target.closest('#drop');if(d){e.preventDefault();if(e.dataTransfer.files[0])readFile(e.dataTransfer.files[0])}});
+async function readFile(f){try{if(/\.csv$/i.test(f.name)){const txt=await f.text();addLines(bomRows(txt.split(/\r?\n/).map(r=>r.split(/,|;|\t/))),f.name);return}
+ if(!window.XLSX)return toast('The Excel reader did not load. Save the BOM as CSV and try again.');const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:''});addLines(bomRows(rows),f.name)}catch(err){toast('Could not read '+f.name+'. Is it an Excel or CSV file?')}}
+$('reset').addEventListener('click',()=>{DB=seed();S.draft=null;S.ap=null;S.lab=null;S.pg='signin';toast('Demo data reset.');render()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.modal){S.modal=null;render()}});
+
+/* ============ how it works / decisions ============ */
+const how=`<h2>What happens after the Lab Admin approves</h2><p class="lead">Approval and reserve are now one step. Approving puts the stock on hold for the engineer at once, so nobody else can take it. Stock goes down only when the parts are physically handed over. Anything short is bought and, when it arrives, held for the same request automatically.</p>
+<div class="doc"><h3>Material request</h3><div class="flow">${[['Submitted','Engineer: paste, import Excel or type; short and new parts allowed'],['Approved line by line','Lab Admin or Manager, never the requester: tick lines, change quantities'],['Ready to collect','Approved stock is held at once; email to engineer'],['Handed over','Lab Admin, records who collected; stock goes down now'],['Closed','Automatically 7 days after hand-over']].map((s,i)=>`${i?'<span class="ar">›</span>':''}<div class="st"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>
+<p class="mu">Side paths: Send back (engineer changes, same number) · Reject with reason · Cancel before approval · To buy → Purchasing → received → held → Ready to collect again → hand over the rest · Return unused within 7 days (stock up, job cost down).</p></div>
+<div class="doc"><h3>Why keep a hand-over step at all?</h3><p style="margin:0">Approval is a decision; hand-over is the parts leaving the shelf. If stock went down at approval, the shelf and the app would disagree every time an engineer collected late, collected less, or never came. With hold-then-hand-over, Free stock is always right and the history shows who physically took what.</p></div>
+<div class="doc"><h3>The approval screen</h3><table><tr><th>Column</th><th>What it does</th></tr>
+<tr><td>Tick (with Select all)</td><td>Ticked = line approved. Unticked = not approved, reason required.</td></tr>
+<tr><td>Approve now</td><td>Pre-filled with what is on the shelf (max the asked qty). Change it to give less. Held at once.</td></tr>
+<tr><td>To buy</td><td>Pre-filled with the rest. Becomes a Purchasing line linked to the request. New parts: all of it.</td></tr>
+<tr><td>Quick buttons</td><td>Tick all · Untick all · Approve all that is on the shelf · Send every short and new line to Purchasing.</td></tr></table></div>
+<div class="doc"><h3>Import BOM from Excel</h3><p>Engineer picks a file: .xlsx, .xls or .csv. Row 1 holds headers: <b>Part No</b>, <b>Qty</b>, optional Description and UOM, in any order. Repeated parts are added together; rows without part or quantity are skipped and counted. Paste and typing still work.</p>
+<p class="mu" style="margin:0">How the real app does it: Power Apps cannot open an Excel file by itself. The file goes to a BOM Uploads folder on the SharePoint site; a Power Automate flow runs an Office Script that reads the first sheet and sends the lines back to the app in about 5 seconds. Both are standard-licence features (no premium).</p></div>
+<div class="doc"><h3>Roles: three, and they add up</h3><table><tr><th></th><th>Engineer</th><th>Lab Admin</th><th>Manager</th><th>You (App Owner)</th></tr>
+${[['Raise requests, book equipment, print jobs, seats','✓','✓','✓','✓'],['Approve requests (never own)','','✓','✓','✓'],['Hand over, receive, adjust, stock take, purchasing work','','✓','','✓'],['See purchasing and budget','','✓','✓','✓'],['Decide big adjustments and stock-take differences (never own)','','','✓','✓'],['Manager Dashboard across labs','','','✓','✓'],['Team & Roles, Lab Settings for own lab','','✓','','✓'],['All-labs roles, new labs, System Check','','','','✓']].map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(c=>`<td style="text-align:center;font-weight:900;color:var(--ok)">${c}</td>`).join('')}</tr>`).join('')}</table>
+<p class="mu" style="margin:8px 0 0">Everyone with a JCB account is an Engineer without being listed. A person can be Lab Admin and Manager together (see Neha): powers add up. Roles are per lab; Manager is usually "All labs".</p></div>`;
+const D=[['Sign-in','JCB Microsoft 365 only, automatic, no passwords','A2'],['Users','50–150 a month','A1'],['Roles','Engineer, Lab Admin, Manager + you as App Owner; powers add up','new message, A3'],
+ ['Who gives roles','Lab Admin for own lab; All-labs rows only App Owner (you + one backup)','A4, A5, A6'],['Manager','All labs; view and approve only, no store work','A7, A8'],['View As','Kept for App Owner (System Check)','A9'],
+ ['Leavers','List of their loans, seats, open requests','A10'],['Approval','Any Lab Admin or Manager of the lab, one level, never own; per-line quantities','B1–B4'],['Reject / send back','Reason required; send back keeps the number; edit only before approval','B5–B7'],
+ ['Request fields','Keep v3 mandatory fields','B8'],['After approval','Held at once → hand over records collected-by → return unused → auto-close after 7 days','B9, B10, B14'],['Request types','Material + equipment borrow now; more later','B11'],
+ ['Priority','Urgent shows first everywhere','B12'],['Privacy','Engineers see only their own requests','B13'],['Stock','One shelf per item; bought-unit conversion; lot + expiry on chosen items','C1–C3'],
+ ['Stock take','Quarterly; a Manager approves differences (you said Lab Lead; that role is gone)','C4, C5'],['Adjust / scrap','Above a ₹ limit (Lab Settings, default ₹2,000) a Manager decides','C6'],
+ ['Transfers','None between labs','C7'],['Price','Last purchase price','C8'],['Low stock','Suggest on Overview + one-click Buy','C9'],['Barcodes / photos','Later / no','C10, C11'],['New items','Lab Admin adds','C12'],['Prices visible','To everyone','C13'],
+ ['Equipment','Booking yes; loan days per item; anyone can borrow; no calibration; location while out; text condition','D1–D6'],['Licences','Named seat holders; 60-day renewal warning; engineers request seats; keys never stored','E1–E4'],
+ ['3D printing','No approval; material deducted when done; material cost only; file as a SharePoint link; printer list from you','F1–F5'],
+ ['Purchasing','App emails the purchase team; Lab Admins + Managers see it; part deliveries; free-text vendor; budget per lab per year','G1–G5'],['Job costing','All labs; rates in Lab Settings; PDF','H1–H3'],
+ ['Emails','Outlook; all events; requests instant, reminders in one 08:00 summary','I1–I3'],['Reports','All six + Excel export + Manager Dashboard','J1–J3'],['Devices','PC + phone (store work on phone), look B, Wi-Fi fine','K1–K3'],
+ ['Data','History forever; IT owns site, you are site owner; you send E&C / 3DP Excel; EDS pilot first','L2–L5'],['Settings, not code','Approval limits, loan days, reminders, mandatory fields, categories, rates, budget, purchase email','L6'],['Release','No date; one tester per role; one-page guide per role','M1–M3']];
+const OPENQ=[['L1 · Direct list editing','You chose “decide later”. Everyone needs Edit on the site, so anyone can change stock in the SharePoint list directly. Before go-live: accept with a weekly check, or lock the lists and let Power Automate write.'],
+ ['C5 / C6 · “Lab Lead” approvals','You removed Lab Lead. I gave stock-take and big-adjustment decisions to Managers. Say if you want another Lab Admin to decide instead.'],
+ ['A4 · Who gives roles','You picked “any Lab Lead, anything” but also “All-labs only by App Owner”. I built: Lab Admin manages own lab; All-labs only you.'],
+ ['E3 vs B11','Seat requests are on the Licences page (E3 yes) though B11 says material + equipment only. Keep?'],['F1 · Printers and materials','Send the list; the prototype uses Prusa MK4 and Form 3+.'],['G5 · Budgets','Send the yearly budget per lab; the prototype uses samples.']];
+$('how').innerHTML=how;
+$('dec').innerHTML=`<h2>Your answers, built into the prototype</h2><p class="lead">Each row is a rule the prototype follows. Six points still need you (below).</p><div class="doc scroll"><table class="st2"><thead><tr><th>Topic</th><th>What the app does</th><th>From</th></tr></thead><tbody>${D.map(d=>`<tr><td><b>${esc(d[0])}</b></td><td>${esc(d[1])}</td><td class="mu">${esc(d[2])}</td></tr>`).join('')}</tbody></table></div>
+<h2 style="margin-top:22px">Still open</h2>${OPENQ.map(q=>`<div class="warnbox" style="margin-bottom:8px"><b>${esc(q[0])}</b><br>${esc(q[1])}</div>`).join('')}`;
+function tab(){const h=location.hash.slice(1);const t=['app','how','decisions'].includes(h)?h:'app';document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+t))}
+window.addEventListener('hashchange',tab);tab();render();
+}
+</script>
+</body></html>
